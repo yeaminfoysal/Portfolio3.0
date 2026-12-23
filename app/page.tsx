@@ -1,0 +1,118 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import { ArrowUpRight, Command, Menu, Search } from 'lucide-react'
+import { MotionConfig } from 'framer-motion'
+import { sections } from '@/content/portfolio'
+import dynamic from 'next/dynamic'
+import Hero from '@/components/hero'
+import { About, Contact, Projects } from '@/components/sections'
+import Assistant, { Sphere } from '@/components/assistant'
+import Overlay, { type Panel } from '@/components/overlay'
+
+const PageMotion = dynamic(() => import('@/components/page-motion'), { ssr: false })
+
+function Header({ open }: { open: (next: Panel) => void }) {
+  const [current, setCurrent] = useState('home')
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const nodes = sections.map((s) => document.getElementById(s.id)!)
+    const track = () => {
+      setScrolled(scrollY > 24)
+      const id = nodes.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.38).pop()?.id
+      setCurrent(
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 5 ? 'contact' : id || 'home',
+      )
+    }
+    track()
+    window.addEventListener('scroll', track, { passive: true })
+    window.addEventListener('resize', track)
+    return () => {
+      window.removeEventListener('scroll', track)
+      window.removeEventListener('resize', track)
+    }
+  }, [])
+  return (
+    <header className={scrolled ? 'scrolled' : ''}>
+      <div className="wrap bar">
+        <a href="#home" aria-label="YF home" className="brand">
+          <Image src="/yf.svg" width={54} height={36} alt="YF" priority />
+        </a>
+        <nav aria-label="Main navigation">
+          {sections
+            .filter((s) => !['assistant', 'contact', 'services'].includes(s.id))
+            .map((s) => (
+              <a
+                key={s.id}
+                href={'#' + s.id}
+                aria-current={
+                  (current === 'services' ? 'about' : current) === s.id ? 'location' : undefined
+                }
+              >
+                {s.label}
+              </a>
+            ))}
+        </nav>
+        <div className="bar-actions flex items-center">
+          <button
+            className="shortcut"
+            onClick={() => open('palette')}
+            aria-label="Open command palette"
+            aria-keyshortcuts="Meta+K Control+K"
+          >
+            <Command size={15} />
+            <span>K</span>
+            <Search size={20} />
+          </button>
+          <a className="talk" href="#contact">
+            Let’s talk <ArrowUpRight size={17} />
+          </a>
+          <button aria-label="Open navigation" className="hamburger" onClick={() => open('menu')}>
+            <Menu size={23} />
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export default function Home() {
+  const [panel, setPanel] = useState<Panel>(null)
+  useEffect(() => {
+    const shortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        if (!e.repeat) setPanel((prev) => (prev === 'palette' ? null : 'palette'))
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
+  return (
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#projects">
+        Skip to work
+      </a>
+      <PageMotion locked={!!panel} />
+      <Header open={setPanel} />
+      <main>
+        <Hero />
+        <Projects open={setPanel} />
+        <About />
+        <Assistant openProject={setPanel} />
+      </main>
+      <Contact />
+      <a
+        href="#assistant"
+        className="ask-float"
+        onClick={() => document.getElementById('question')?.focus({ preventScroll: true })}
+      >
+        <Sphere small /> Ask YF <ArrowUpRight size={15} />
+      </a>
+      {panel && (
+        <Overlay key={typeof panel === 'string' ? panel : panel.name} panel={panel} open={setPanel} />
+      )}
+    </MotionConfig>
+  )
+}

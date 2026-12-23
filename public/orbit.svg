@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071334"/><stop offset=".52" stop-color="#3055e4"/><stop offset="1" stop-color="#051445"/></linearGradient>
+<linearGradient id="area" x2="0" y2="1"><stop stop-color="#3d9aff" stop-opacity=".68"/><stop offset="1" stop-color="#1934ff" stop-opacity="0"/></linearGradient>
+<path id="line" d="M161 340C222 295 222 352 261 299S337 339 378 270S430 358 481 275S546 312 609 216S670 314 739 205"/>
+</defs>
+<rect width="900" height="540" fill="url(#bg)"/>
+<g transform="rotate(-5 450 270)" font-family="Arial,sans-serif">
+<rect x="110" y="50" width="680" height="440" rx="24" fill="#0a1022" stroke="#6478ac" stroke-width="2"/>
+<g fill="#fff"><ellipse cx="161" cy="94" rx="17" ry="9" transform="rotate(-38 161 94)" fill="none" stroke="white" stroke-width="3"/><circle cx="161" cy="94" r="4"/>
+<text x="188" y="101" font-size="22" font-weight="600">Orbit</text>
+<text x="614" y="99" font-size="16" fill="#c4cde3">Last 7 days  ⌄</text>
+<text x="159" y="160" font-size="16" fill="#c4cde3">Unique visitors</text>
+<text x="158" y="209" font-size="42" font-weight="bold">24,806</text>
+<text x="305" y="205" font-size="19" fill="#64e3bc">↗ 18.6%</text>
+<path d="M160 253H740M160 304H740M160 355H740M160 406H740" fill="none" stroke="#252d44"/>
+<path d="M161 340C222 295 222 352 261 299S337 339 378 270S430 358 481 275S546 312 609 216S670 314 739 205V410H161Z" fill="url(#area)"/>
+<use href="#line" fill="none" stroke="#69acff" stroke-width="4"/>
+<circle cx="609" cy="216" r="8" stroke="#479cff" stroke-width="4"/>
+<text fill="#b3bfd9" x="160" y="447" font-size="16" word-spacing="55">Mon Tue Wed Thu Fri Sat Sun</text></g></g></svg>

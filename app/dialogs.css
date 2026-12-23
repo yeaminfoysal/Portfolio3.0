@@ -1,0 +1,126 @@
+dialog {
+  margin: auto;
+  width: min(92vw, 700px);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+  border-radius: 24px;
+  background: #0d101a;
+  color: #f8f9ff;
+  border: 1px solid #97b4ff38;
+  box-shadow: 0 20px 100px #000c;
+}
+dialog::backdrop {
+  background: #01030aba;
+  backdrop-filter: blur(14px);
+}
+.dismiss {
+  background: #0a0c14bc;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  backdrop-filter: blur(12px);
+  width: 38px;
+  height: 38px;
+}
+.dismiss:hover {
+  background: #314370;
+}
+.case > img {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.case-content {
+  padding: clamp(23px, 4vw, 42px);
+}
+.case-content h2 {
+  font-size: clamp(36px, 5vw, 60px);
+}
+.case-content .tags {
+  margin-top: 20px;
+}
+.case-content h3 {
+  margin: 28px 0 6px;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+.case-content .flex:not(:empty) {
+  margin-top: 24px;
+}
+.menu-modal {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(160deg, #111d39, #050508 55%);
+}
+.mobile-links {
+  padding: 8vh 8vw;
+}
+.mobile-links h2 {
+  margin-bottom: 32px;
+}
+.mobile-links button {
+  width: 100%;
+  font-size: clamp(20px, 4svh, 36px);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  padding: 1.6svh 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile-links button svg {
+  color: #73a7ff;
+}
+.palette-modal {
+  width: min(92vw, 580px);
+  border-radius: 19px;
+}
+.palette-input,
+.palette-foot,
+.commands button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.palette-input {
+  padding: 21px 64px 21px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-input svg {
+  color: #89bfff;
+}
+.commands {
+  max-height: 50dvh;
+  overflow: auto;
+  padding: 9px;
+}
+.commands button {
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+  letter-spacing: -0.016em;
+  border-radius: 10px;
+}
+.commands button[aria-selected='true'] {
+  background: #213868;
+  color: #fff;
+}
+.commands small,
+.palette-foot span {
+  margin-left: auto;
+}
+.commands small,
+.palette-foot {
+  font-size: 12px;
+  color: #aab4ca;
+}
+.palette-foot {
+  border-top: 1px solid var(--line);
+  padding: 16px 22px;
+}

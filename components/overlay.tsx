@@ -1,0 +1,220 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, ArrowRight, X, CornerDownLeft, Search, Github } from 'lucide-react'
+import { profile, projects, sections, type Project } from '@/content/portfolio'
+
+export type Panel = 'menu' | 'palette' | Project | null
+
+function ProjectDetails({ project: p }: { project: Project }) {
+  return (
+    <article className="case">
+      <Image width={900} height={540} src={p.cover} alt={p.alt} />
+      <div className="case-content">
+        <p className="kicker">
+          {p.concept ? 'Concept project' : 'Project'} / {p.category}
+        </p>
+        <h2 id="dialog-title">{p.name}</h2>
+        <div className="tags">
+          {p.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+        {(['challenge', 'approach', 'outcome'] as const).map((key) => (
+          <div key={key}>
+            <h3>{key}</h3>
+            <p className="muted">{p[key]}</p>
+          </div>
+        ))}
+        <div className="flex flex-wrap gap-4">
+          {p.website && (
+            <a href={p.website} className="action secondary" target="_blank" rel="noopener noreferrer">
+              Live site <ArrowUpRight size={16} />
+            </a>
+          )}
+          {p.source && (
+            <a href={p.source} className="action secondary" target="_blank" rel="noopener noreferrer">
+              Source <Github size={16} />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+type Props = { panel: NonNullable<Panel>; open: (next: Panel) => void }
+
+export default function Overlay({ panel, open }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [query, setQuery] = useState('')
+  const [index, setIndex] = useState(0)
+  const [copied, setCopied] = useState('')
+  const palette = panel === 'palette'
+  const menu = panel === 'menu'
+  const actions = [
+    ...sections.map((s) => ({ name: s.label, kind: 'Section', run: () => jump(s.id) })),
+    ...projects.map((p) => ({ name: p.name, kind: 'Project', run: () => open(p) })),
+    ...(profile.email
+      ? [
+          {
+            name: 'Copy email',
+            kind: 'Action',
+            run: async () => {
+              try {
+                await navigator.clipboard.writeText(profile.email)
+                setCopied('Email copied')
+              } catch {
+                setCopied(profile.email)
+              }
+            },
+          },
+        ]
+      : []),
+    ...profile.socials.map((s) => ({
+      name: s.name,
+      kind: 'Social',
+      run: () => window.open(s.href, '_blank', 'noopener,noreferrer'),
+    })),
+    ...(profile.resume
+      ? [
+          {
+            name: 'Download résumé',
+            kind: 'Action',
+            run: () => {
+              const a = document.createElement('a')
+              a.href = profile.resume
+              a.download = ''
+              a.click()
+            },
+          },
+        ]
+      : []),
+  ].filter((a) => (a.name + ' ' + a.kind).toLowerCase().includes(query.toLowerCase().trim()))
+  useEffect(() => {
+    const el = dialog.current!
+    el.showModal()
+    if (palette) el.querySelector('input')?.focus()
+    return () => el.close()
+  }, [palette])
+  useEffect(() => {
+    dialog.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
+  }, [index])
+  function jump(id: string) {
+    open(null)
+    requestAnimationFrame(() => {
+      const dest = document.getElementById(id)
+      if (!dest) return
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+      dest.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })
+      history.pushState(null, '', '#' + id)
+      const focus = id === 'assistant' ? document.getElementById('question') : dest
+      if (focus === dest) dest.tabIndex = -1
+      focus?.focus({ preventScroll: true })
+    })
+  }
+  return (
+    <dialog
+      ref={dialog}
+      data-lenis-prevent
+      aria-labelledby="dialog-title"
+      className={menu ? 'menu-modal' : palette ? 'palette-modal' : 'project-modal'}
+      onCancel={(e) => {
+        e.preventDefault()
+        open(null)
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) open(null)
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24 }}
+      >
+        <button aria-label="Close dialog" className="dismiss" onClick={() => open(null)}>
+          <X size={19} />
+        </button>
+        {menu ? (
+          <nav className="mobile-links">
+            <h2 id="dialog-title" className="kicker">
+              Navigation
+            </h2>
+            {sections.map((s) => (
+              <button key={s.id} onClick={() => jump(s.id)}>
+                {s.label}
+                <ArrowUpRight />
+              </button>
+            ))}
+          </nav>
+        ) : palette ? (
+          <div>
+            <h2 id="dialog-title" className="sr-only">
+              Command palette
+            </h2>
+            <div className="palette-input">
+              <Search size={20} />
+              <input
+                placeholder="Search projects and actions…"
+                aria-label="Search commands"
+                role="combobox"
+                aria-controls="commands"
+                aria-expanded
+                aria-autocomplete="list"
+                aria-activedescendant={actions.length ? 'item-' + index : undefined}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setIndex(0)
+                  setCopied('')
+                }}
+                onKeyDown={(e) => {
+                  if (!actions.length || e.nativeEvent.isComposing) return
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    actions[index]?.run()
+                  }
+                  if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+                    e.preventDefault()
+                    setIndex(
+                      (index + (e.key === 'ArrowDown' ? 1 : -1) + actions.length) % actions.length,
+                    )
+                  }
+                }}
+              />
+            </div>
+            <div id="commands" role="listbox" aria-label="Commands" className="commands">
+              {actions.map((a, i) => (
+                <button
+                  key={a.kind + a.name}
+                  id={'item-' + i}
+                  role="option"
+                  aria-selected={i === index}
+                  tabIndex={-1}
+                  onMouseMove={() => setIndex(i)}
+                  onClick={a.run}
+                >
+                  <ArrowRight size={16} />
+                  {a.name}
+                  <small>{a.kind}</small>
+                </button>
+              ))}
+            </div>
+            {!actions.length && <p className="px-6 pb-5">No matching commands.</p>}
+            <div className="palette-foot" role="status">
+              {copied || (
+                <>
+                  ↑ ↓ Navigate <CornerDownLeft size={13} /> Select <span>Esc Close</span>
+                </>
+              )}
+            </div>
+          </div>
+        ) : (
+          <ProjectDetails project={panel} />
+        )}
+      </motion.div>
+    </dialog>
+  )
+}
