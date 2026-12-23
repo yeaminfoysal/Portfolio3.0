@@ -22,43 +22,13 @@ import {
 import { profile, statistics } from '@/content/portfolio'
 import { Heading } from './sections'
 import { Tilt } from './motion'
+import { MotionCanvas } from './ambient'
 
 const metrics = [
-  { name: 'Clients', value: statistics.clients, color: '#619aff' },
-  { name: 'Projects delivered', value: statistics.projects, color: '#65e1f7' },
-  { name: 'Coding hours', value: statistics.hours, color: '#a696ff' },
-]
-
-// Each drawing is a family of cross sections through a different solid.
-function Wireframe({ shape }: { shape: number }) {
-  const slices = Array.from({ length: 19 }, (_, i) => i - 9)
-  return (
-    <svg viewBox="-90 -90 180 180" className="wireframe" aria-hidden fill="none" stroke="currentColor">
-      <g transform={shape === 1 ? undefined : 'rotate(-25)'}>
-        {slices.map((i) => {
-          if (shape === 0) {
-            const radius = Math.sqrt(65 ** 2 - (i * 7) ** 2).toFixed(2)
-            return (
-              <g key={i}>
-                <ellipse
-                  rx={radius}
-                  ry={radius}
-                  transform={'translate(0 ' + i * 6.65 + ') scale(1 .31)'}
-                />
-                {i > 0 && <ellipse rx={i * 7} ry="65" />}
-              </g>
-            )
-          }
-          if (shape === 1)
-            return (
-              <path key={i} d="M-71 0 0-34 71 0 0 34Z" transform={'translate(0 ' + i * 4.15 + ')'} />
-            )
-          return <ellipse key={i} cy={i * 6.7} rx={15 + i * i * 0.48} ry={6 + i * i * 0.13} />
-        })}
-      </g>
-    </svg>
-  )
-}
+  { name: 'Clients', value: statistics.clients, color: '#619aff', shape: 'globe' },
+  { name: 'Projects delivered', value: statistics.projects, color: '#65e1f7', shape: 'layers' },
+  { name: 'Coding hours', value: statistics.hours, color: '#a696ff', shape: 'twist' },
+] as const
 
 export function Statistics() {
   return (
@@ -69,10 +39,10 @@ export function Statistics() {
         {statistics.sample && <span className="sample">Sample figures</span>}
       </div>
       <div className="metric-grid">
-        {metrics.map(({ name, value, color }, i) => (
+        {metrics.map(({ name, value, color, shape }) => (
           <Tilt className="metric" key={name}>
             <div className="metric-inner" style={{ '--tone': color } as CSSProperties}>
-              <Wireframe shape={i} />
+              <MotionCanvas shape={shape} />
               <p className="metric-value">
                 <span data-count={value} aria-hidden>
                   {value.toLocaleString('en-US')}
@@ -115,13 +85,14 @@ const tints: Record<string, string> = {
   Figma: '#ff826f',
 }
 
-function Technology({ name }: { name: string }) {
+function Technology({ name, copy }: { name: string; copy: boolean }) {
   const icon = icons[name]
+  const id = 'tool-' + icon?.slug
   return (
     <li>
       {icon ? (
         <svg viewBox="0 0 24 24" aria-hidden fill={tints[name] || '#' + icon.hex}>
-          <path d={icon.path} />
+          {copy ? <use href={'#' + id} /> : <path id={id} d={icon.path} />}
         </svg>
       ) : (
         <CodeXml aria-hidden />
@@ -166,7 +137,7 @@ export function TechStack() {
               {[0, 1].map((copy) => (
                 <ul aria-hidden={copy === 1} key={copy}>
                   {names.map((name) => (
-                    <Technology key={name} name={name} />
+                    <Technology key={name} name={name} copy={copy === 1} />
                   ))}
                 </ul>
               ))}

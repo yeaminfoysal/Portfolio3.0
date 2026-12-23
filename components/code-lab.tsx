@@ -218,7 +218,7 @@ export default function CodeLab({ sources }: { sources: string[] }) {
           <div className="preview">
             <div className="pane-title">
               <span>
-                <i className="live-light" />
+                <i className={paused || reduced ? 'live-light' : 'live-light loop'} />
                 {paused || reduced ? 'Preview' : 'Live preview'}
               </span>
               {!reduced && (

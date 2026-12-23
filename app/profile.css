@@ -4,9 +4,9 @@
   bottom: -2%;
   width: 100%;
   height: 53%;
-  opacity: 0.28;
+  opacity: 0.68;
   pointer-events: none;
-  mask-image: linear-gradient(transparent, black 35%, #0009 85%, transparent);
+  mask-image: linear-gradient(transparent, black 36% 80%, transparent);
 }
 .sample {
   display: inline-block;
@@ -99,6 +99,7 @@
   letter-spacing: -0.022em;
 }
 .wireframe {
+  aspect-ratio: 1;
   position: absolute;
   pointer-events: none;
   z-index: -1;
@@ -108,7 +109,6 @@
   width: 43%;
   color: var(--tone);
   opacity: 0.9;
-  stroke-width: 0.85px;
   filter: drop-shadow(0 0 6px var(--tone));
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -203,7 +203,7 @@
   width: 1.7em;
   height: 1.7em;
 }
-.stack-rails:is([data-paused='true'], [data-visible='false']) ul {
+.stack-rails:is([data-paused='true'], :not([data-visible='true'])) ul {
   animation-play-state: paused;
 }
 @media (hover: hover) {
@@ -501,10 +501,9 @@
     gap: 8px;
   }
   .contours {
-    width: 172%;
-    left: -40%;
-    bottom: 1%;
-    height: 39%;
+    bottom: 2%;
+    height: 43%;
+    opacity: 0.55;
   }
   .metric-grid {
     grid-template-columns: 1fr;

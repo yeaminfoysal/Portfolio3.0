@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Mark from './mark'
 import { ArrowUpRight, Command, Menu, Search } from 'lucide-react'
 import { MotionConfig } from 'framer-motion'
+import { AmbientPaused, Backdrop } from './ambient'
 import { sections } from '@/content/portfolio'
 import dynamic from 'next/dynamic'
 import Hero from '@/components/hero'
@@ -87,6 +88,8 @@ function Header({ open }: { open: (next: Panel) => void }) {
 
 export default function Portfolio({ children }: { children: React.ReactNode }) {
   const [panel, setPanel] = useState<Panel>(null)
+  const [still, setStill] = useState(false)
+  const toggleEffects = () => setStill((value) => !value)
   useEffect(() => {
     const shortcut = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -99,34 +102,42 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
   }, [])
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip" href="#projects">
-        Skip to work
-      </a>
-      <PageMotion locked={!!panel} />
-      <Header open={setPanel} />
-      <main>
-        <Hero />
-        <Statistics />
-        <Projects open={setPanel} />
-        {children}
-        <About />
-        <TechStack />
-        <Services />
-        <Background />
-        <Feedback />
-        <Assistant openProject={setPanel} />
-      </main>
-      <Contact />
-      <a
-        href="#assistant"
-        className="ask-float"
-        onClick={() => document.getElementById('question')?.focus({ preventScroll: true })}
-      >
-        <Sphere small /> Ask YF <ArrowUpRight size={15} />
-      </a>
-      {panel && (
-        <Overlay key={typeof panel === 'string' ? panel : panel.name} panel={panel} open={setPanel} />
-      )}
+      <AmbientPaused.Provider value={still}>
+        <a className="skip" href="#projects">
+          Skip to work
+        </a>
+        <PageMotion locked={!!panel} />
+        <Header open={setPanel} />
+        <Backdrop />
+        <main>
+          <Hero />
+          <Statistics />
+          <Projects open={setPanel} />
+          {children}
+          <About />
+          <TechStack />
+          <Services />
+          <Background />
+          <Feedback />
+          <Assistant openProject={setPanel} />
+        </main>
+        <Contact toggleEffects={toggleEffects} />
+        <a
+          href="#assistant"
+          className="ask-float"
+          onClick={() => document.getElementById('question')?.focus({ preventScroll: true })}
+        >
+          <Sphere small /> Ask YF <ArrowUpRight size={15} />
+        </a>
+        {panel && (
+          <Overlay
+            key={typeof panel === 'string' ? panel : panel.name}
+            panel={panel}
+            open={setPanel}
+            toggleEffects={toggleEffects}
+          />
+        )}
+      </AmbientPaused.Provider>
     </MotionConfig>
   )
 }

@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { AmbientPaused } from './ambient'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ArrowRight, X, CornerDownLeft, Search, Github } from 'lucide-react'
 import { profile, projects, sections, type Project } from '@/content/portfolio'
 
@@ -52,9 +53,11 @@ function ProjectDetails({ project: p }: { project: Project }) {
   )
 }
 
-type Props = { panel: NonNullable<Panel>; open: (next: Panel) => void }
+type Props = { panel: NonNullable<Panel>; open: (next: Panel) => void; toggleEffects: () => void }
 
-export default function Overlay({ panel, open }: Props) {
+export default function Overlay({ panel, open, toggleEffects }: Props) {
+  const still = useContext(AmbientPaused)
+  const reduced = useReducedMotion()
   const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
@@ -69,6 +72,19 @@ export default function Overlay({ panel, open }: Props) {
       aliases: s.id === 'feedback' ? 'feedback testimonials reviews' : s.id,
     })),
     ...projects.map((p) => ({ name: p.name, kind: 'Project', run: () => open(p) })),
+    ...(reduced
+      ? []
+      : [
+          {
+            name: still ? 'Resume ambient effects' : 'Pause ambient effects',
+            aliases: 'animation motion background',
+            kind: 'Action',
+            run: () => {
+              toggleEffects()
+              open(null)
+            },
+          },
+        ]),
     ...(profile.email
       ? [
           {
@@ -124,7 +140,6 @@ export default function Overlay({ panel, open }: Props) {
     requestAnimationFrame(() => {
       const dest = document.getElementById(id)
       if (!dest) return
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       dest.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })
       history.pushState(null, '', '#' + id)
       const focus = id === 'assistant' ? document.getElementById('question') : dest

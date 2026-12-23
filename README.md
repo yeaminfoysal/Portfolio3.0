@@ -31,4 +31,6 @@ The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers shar
 
 The original monogram, dashboard graphic, particle system and interactive trefoil are built with SVG, Canvas, and Three.js. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for the source images. The live shader approximates refraction with studio reflections. The static art remains visible with reduced motion or unavailable WebGL.
 
-The technology marks come from Simple Icons and are bundled locally. The hero contours, wireframe illustrations, graduation cap, and quote graphic are inline SVG. With reduced motion enabled, both technology rows wrap to show all items and the statistics appear at their final values.
+The technology marks come from Simple Icons and are bundled locally. The orbit trails, commit graph, service sketches, graduation cap, and quote graphic use inline SVG. The moving wave and rotating wireframes use Canvas 2D. Edit their geometry and speeds in [components/geometry.ts](components/geometry.ts).
+
+Use **Pause ambient effects** in the footer or command palette to stop the decorative loops. The hero rotation, tech stack, and Code Lab have their own controls. The hero pause button also freezes its orbit and wave. With reduced motion enabled, the illustrations stay still, the technology rows wrap to show all items, and the statistics appear at their final values.

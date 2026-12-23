@@ -32,15 +32,17 @@ function Mortarboard() {
           <ellipse key={i} cx="200" cy="167" rx={92 + i * 32} ry={17 + i * 7} opacity={0.45 - i * 0.1} />
         ))}
         <path d="M200 2V204M48 75H352" strokeDasharray="3 5" opacity=".4" />
-        <path d="M127 88v48Q200 189 273 136V88" fill="url(#cap-band)" />
-        <path d="M127 126Q200 178 273 126M127 131Q200 184 273 131" opacity=".55" />
-        <use href="#brim" y="7" fill="url(#cap-band)" />
-        <use href="#brim" fill="url(#cap-top)" stroke="#b1e0ff" strokeWidth="1.5" />
-        <use href="#brim" transform="translate(16 6) scale(.92)" stroke="#e2faff" opacity=".5" />
-        <path d="M200 75 293 93V146" stroke="#e7faff" strokeWidth="2" />
-        <ellipse cx="200" cy="75" rx="10" ry="5" fill="url(#cap-band)" stroke="#c9e6ff" />
-        <path d="M285 171 291 146H295L301 171Q293 176 285 171Z" fill="url(#cap-band)" />
-        <circle cx="293" cy="146" r="4" fill="#daf7ff" />
+        <g className="floating-cap loop">
+          <path d="M127 88v48Q200 189 273 136V88" fill="url(#cap-band)" />
+          <path d="M127 126Q200 178 273 126M127 131Q200 184 273 131" opacity=".55" />
+          <use href="#brim" y="7" fill="url(#cap-band)" />
+          <use href="#brim" fill="url(#cap-top)" stroke="#b1e0ff" strokeWidth="1.5" />
+          <use href="#brim" transform="translate(16 6) scale(.92)" stroke="#e2faff" opacity=".5" />
+          <path d="M200 75 293 93V146" stroke="#e7faff" strokeWidth="2" />
+          <ellipse cx="200" cy="75" rx="10" ry="5" fill="url(#cap-band)" stroke="#c9e6ff" />
+          <path d="M285 171 291 146H295L301 171Q293 176 285 171Z" fill="url(#cap-band)" />
+          <circle cx="293" cy="146" r="4" fill="#daf7ff" />
+        </g>
       </g>
       <path
         d="m102 43 2 9 9 2-9 2-2 9-2-9-9-2 9-2Zm208-21 1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"
@@ -79,6 +81,7 @@ export function Background() {
           </p>
           <div className="timeline">
             <div className="timeline-progress" />
+            <div className="timeline-beam loop" aria-hidden />
             {experience.map((item, i) => (
               <article key={item.place} data-enter>
                 <div className="employer" aria-hidden>
@@ -131,17 +134,21 @@ function Quotation() {
         />
       </defs>
       <g className="quote-rings" fill="none" stroke="#669eff">
-        {Array.from({ length: 30 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx="180"
-            cy="180"
-            rx="174"
-            ry="118"
-            transform={'rotate(' + i * 6 + ' 180 180)'}
-            opacity={0.13 + (0.24 * i) / 30}
-          />
-        ))}
+        <g className="turntable loop">
+          {Array.from({ length: 30 }, (_, i) => (
+            <ellipse
+              key={i}
+              cx="180"
+              cy="180"
+              rx="174"
+              ry="118"
+              transform={'rotate(' + i * 6 + ' 180 180)'}
+              opacity={0.13 + (0.24 * i) / 30}
+            />
+          ))}
+          <circle cx="180" cy="6" r="4" fill="#d3f3ff" />
+          <circle cx="335" cy="180" r="2.5" fill="#a7cfff" />
+        </g>
       </g>
       {[0, 98].map((x) => (
         <g key={x} transform={'translate(' + x + ' 8)'}>

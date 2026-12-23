@@ -1,0 +1,438 @@
+/* Start each effect only when its section reaches the viewport. */
+:is([data-still], .hero[data-paused='true'], :is(main > section, footer):not([data-in-view])) .loop,
+:is([data-still], :is(main > section, footer):not([data-in-view])) .loop:before,
+:is([data-still], :is(main > section, footer):not([data-in-view])) .loop:after {
+  animation-play-state: paused !important;
+}
+/* The opaque hero has its own sky. Avoid painting the fixed circuits underneath it. */
+header:not(.scrolled) + .backdrop {
+  display: none;
+}
+.backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse 75% 65% at 54% 52%, #06133330, transparent);
+}
+.dust {
+  position: absolute;
+  inset: -130px -75px;
+  background:
+    radial-gradient(1px 1px at 36px 18px, #b2d9ffbf, transparent) 0 0/139px 186px,
+    radial-gradient(1.45px 1.45px at 125px 132px, #85b6ffbd, transparent) 0 0/311px 325px,
+    radial-gradient(1px 1px at 102px 97px, #88abffb5, transparent) 0 0/173px 143px;
+  opacity: 0.55;
+  animation: drift 25s ease-in-out infinite alternate;
+}
+.traces {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: min(6.7%, 150px);
+  color: #77a1ff2b;
+  opacity: 0.64;
+  mask-image: linear-gradient(transparent, black 18% 78%, transparent);
+}
+.traces.left {
+  left: 0;
+}
+.traces.right {
+  right: 0;
+  transform: rotate(180deg);
+}
+.packet {
+  stroke: #b3ddff;
+  stroke-dasharray: 5 95;
+  animation: transmit 4s linear infinite;
+}
+.traces .packet {
+  stroke: #639dff;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 97;
+  animation-duration: 14s;
+}
+.traces.right .packet {
+  animation-duration: 17s;
+}
+.traces g:nth-child(2) .packet {
+  animation-delay: -9s;
+}
+.traces g:nth-child(3) .packet {
+  animation-delay: -5s;
+}
+@keyframes transmit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-30px, 58px, 0);
+  }
+  to {
+    transform: translate3d(30px, -58px, 0);
+  }
+}
+
+.sky.loop {
+  inset: -76px -48px;
+  animation: drift 15s ease-in-out infinite alternate-reverse;
+}
+.orbit-rails {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: precess 14s ease-in-out infinite alternate;
+}
+@media (max-width: 1120px) {
+  .orbit-rails {
+    scale: 0.9;
+  }
+}
+.comet {
+  animation: circuit-flight 14s linear infinite;
+  animation-delay: -5s;
+}
+.outer .comet {
+  animation-duration: 19s;
+  animation-delay: -13.5s;
+  opacity: 0.83;
+}
+@keyframes circuit-flight {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes precess {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+.spark {
+  animation: twinkle 4s ease-in-out infinite;
+}
+.spark.s2 {
+  animation-delay: -2.7s;
+}
+.spark.s3 {
+  animation-delay: -1.4s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: scale(0.6) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(36deg);
+  }
+}
+
+.project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: clamp(30px, 3.8vw, 56px);
+}
+.project-heading .section-head {
+  margin: 0;
+}
+.project-heading > div:last-child {
+  width: min(37%, 400px);
+}
+.branches {
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent, black 13% 88%, transparent);
+}
+.branches .packet {
+  stroke-dasharray: 13 87;
+  animation-duration: 5.6s;
+}
+.branches g:nth-child(2) .packet {
+  animation-delay: -3.1s;
+  stroke: #93edff;
+}
+.branches g:nth-child(3) .packet {
+  animation-delay: -1.4s;
+  stroke: #b9a0ff;
+}
+.commit {
+  animation: blink 5.6s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,
+  32%,
+  100% {
+    opacity: 0.03;
+  }
+  12% {
+    opacity: 1;
+  }
+}
+.project .circle-arrow {
+  position: relative;
+}
+.project .circle-arrow:before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  border-top-color: #7db9ffad;
+  border-radius: inherit;
+  animation: turn 6s linear infinite;
+}
+.project:nth-child(2) .circle-arrow:before {
+  animation-delay: -1.4s;
+}
+.project:nth-child(3) .circle-arrow:before {
+  animation-delay: -3.6s;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.live-light.loop {
+  animation: breathe 2.5s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.48;
+    transform: scale(0.83);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait .halo {
+    background: radial-gradient(circle at 50% 38%, #8fcaff26, transparent 56%);
+  }
+}
+.portrait .halo i {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  translate: -50% -50%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #8ad5ff;
+  box-shadow:
+    0 0 18px #2394ffcf,
+    inset 0 0 28px #7fdfff85;
+  opacity: 0;
+  animation: ripple 7.75s cubic-bezier(0.2, 0.28, 0.57, 0.89) infinite;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.17);
+    opacity: 0;
+  }
+  29% {
+    opacity: 0.78;
+  }
+  54% {
+    opacity: 0.41;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+.now .loop {
+  animation: turn 10s linear infinite;
+}
+.flowing-signal {
+  stroke: #cbf7ff;
+  stroke-width: 3;
+  stroke-dasharray: 0.047 0.953;
+  filter: drop-shadow(0 0 5px #419dff);
+  animation: signal-flow 5.7s linear infinite;
+}
+@keyframes signal-flow {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.services .sketch-icon {
+  position: absolute;
+  top: clamp(14px, 1.75vw, 30px);
+  right: clamp(16px, 2.3vw, 38px);
+  width: min(40%, 142px);
+  opacity: 0.9;
+  overflow: visible;
+  color: #72adff;
+}
+.pen-cursor {
+  transform: translate(22px, 56px);
+  animation: plot 4s ease-in-out infinite;
+}
+@keyframes plot {
+  0%,
+  100% {
+    transform: translate(21px, 58px);
+  }
+  38% {
+    transform: translate(69px, 42px);
+  }
+  78% {
+    transform: translate(116px, 25px);
+  }
+}
+.typing-lines {
+  stroke-dasharray: 100;
+  animation: typing 5s steps(20) infinite;
+}
+@keyframes typing {
+  0%,
+  7% {
+    stroke-dashoffset: 100;
+  }
+  67%,
+  86% {
+    stroke-dashoffset: 0;
+  }
+  98%,
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+.terminal-cursor {
+  animation: cursor 1.1s step-end infinite;
+}
+.plane {
+  animation: suspend 3.8s ease-in-out infinite;
+}
+.sketch-icon g:nth-child(2) .plane {
+  animation-delay: -0.6s;
+}
+.sketch-icon g:nth-child(3) .plane {
+  animation-delay: -1.2s;
+  stroke: #c1edff;
+}
+@keyframes suspend {
+  0%,
+  100% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.timeline-beam {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  overflow: clip;
+  filter: drop-shadow(0 0 4px #168dff);
+}
+.timeline-beam:after {
+  content: '';
+  display: block;
+  height: 21%;
+  background: linear-gradient(transparent, #4e8eff 68%, #d2f6ff);
+  animation: descend 6.5s ease-in-out infinite;
+}
+@keyframes descend {
+  from {
+    transform: translateY(-105%);
+  }
+  to {
+    transform: translateY(495%);
+  }
+}
+.floating-cap {
+  animation: suspend 5s ease-in-out infinite;
+}
+.turntable {
+  transform-origin: 180px 180px;
+  animation: turn 21s linear infinite;
+}
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.horizon {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 5% 0 0;
+  perspective: 290px;
+  perspective-origin: 50% 43%;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 38%, black 77%, transparent 99%);
+}
+.horizon i {
+  position: absolute;
+  inset: -36% -45%;
+  transform: rotateX(69deg);
+  background:
+    linear-gradient(#6792ff40 1px, transparent 1px),
+    linear-gradient(90deg, #6792ff40 1px, transparent 1px);
+  background-size: 58px 58px;
+  animation: advance 3.5s linear infinite;
+}
+@keyframes advance {
+  from {
+    transform: rotateX(69deg) translateY(-58px);
+  }
+  to {
+    transform: rotateX(69deg) translateY(0);
+  }
+}
+.effects {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .traces {
+    opacity: 0.46;
+    width: 5.6%;
+  }
+  .traces.right {
+    display: none;
+  }
+  .project-heading {
+    display: block;
+  }
+  .project-heading > div:last-child {
+    width: min(86%, 320px);
+    margin-top: 22px;
+  }
+  .branches {
+    max-height: 62px;
+    mask-image: none;
+  }
+  .services .sketch-icon {
+    width: 98px;
+    top: 9px;
+  }
+  .end {
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .effects {
+    order: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .effects {
+    display: none;
+  }
+  .packet,
+  .flowing-signal {
+    opacity: 0;
+  }
+}

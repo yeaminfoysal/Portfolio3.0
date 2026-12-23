@@ -3,6 +3,7 @@
 @import './dialogs.css';
 @import './lab.css';
 @import './profile.css';
+@import './ambient.css';
 
 :root {
   --bg: #050508;
@@ -20,6 +21,7 @@ html {
   scrollbar-color: #353c50 var(--bg);
 }
 body {
+  isolation: isolate;
   color: var(--ink);
   font-family: 'Manrope Variable', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -431,58 +433,6 @@ h1 span,
 .orbit-plane {
   pointer-events: none;
 }
-.orbit {
-  position: absolute;
-  width: 125%;
-  height: 45%;
-  top: 30%;
-  left: -11%;
-  border: 1px solid #789aff39;
-  transform: rotate(-25deg);
-  border-radius: 50%;
-  box-shadow: inset 0 0 20px #3c70ff06;
-}
-.orbit2 {
-  width: 110%;
-  height: 82%;
-  transform: rotate(36deg);
-  top: 10%;
-  left: -3%;
-  border-style: dashed;
-  border-color: #8eb1ff23;
-}
-.orbit i,
-.orbit b {
-  position: absolute;
-  background: radial-gradient(
-    circle at 36% 26%,
-    #eefaff,
-    #568fff 24%,
-    #112ca1 51%,
-    #040921 70%,
-    #88c5ff
-  );
-  box-shadow: 0 0 26px #2e72ff96;
-  border-radius: 50%;
-  width: 12px;
-  aspect-ratio: 1;
-  left: 6.6%;
-  bottom: 22.8%;
-}
-.orbit b {
-  left: auto;
-  right: 6.15%;
-  bottom: auto;
-  top: 24%;
-  width: 8px;
-  background: #b4d9ff;
-  box-shadow: 0 0 14px 4px #347aff;
-}
-.orbit2 i {
-  left: 16%;
-  top: 12%;
-  width: 7px;
-}
 .spark {
   background: #c2e5ff;
   width: 14px;
@@ -513,10 +463,14 @@ h1 span,
 .object-controls {
   position: absolute;
   bottom: -16px;
-  color: #949eb4;
+  color: #c3cde1;
   font-size: 10px;
   letter-spacing: 0.1em;
   gap: 10px;
+  border-radius: 99px;
+  background: #050919a8;
+  box-shadow: 0 0 12px 6px #05091999;
+  backdrop-filter: blur(6px);
 }
 .object-controls > span {
   display: block;
@@ -639,9 +593,6 @@ h1 span,
   .code-orbit i + i {
     animation-delay: -2s;
     animation-duration: 6.7s;
-  }
-  .hero-stage[data-paused='true'] .code-orbit i {
-    animation-play-state: paused;
   }
 }
 .touch-only {

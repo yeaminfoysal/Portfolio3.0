@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { AmbientPaused } from './ambient'
+import { Branches, Sketch } from './diagrams'
 import Image from 'next/image'
 import {
   ArrowUpRight,
@@ -15,6 +17,8 @@ import {
   Copy,
   Check,
   Sparkle,
+  Pause,
+  Play,
 } from 'lucide-react'
 import { Tilt } from './motion'
 import Mark from './mark'
@@ -45,7 +49,12 @@ export function Heading({ index, label, title }: { index: string; label: string;
 export function Projects({ open }: { open: (project: Project) => void }) {
   return (
     <section className="section wrap" id="projects" data-reveal>
-      <Heading index="01" label="Projects" title="Selected work" />
+      <div className="project-heading">
+        <Heading index="01" label="Projects" title="Selected work" />
+        <div data-enter>
+          <Branches />
+        </div>
+      </div>
       <div className="project-grid">
         {projects.map((p) => (
           <Tilt key={p.name} className="project">
@@ -67,7 +76,7 @@ export function Projects({ open }: { open: (project: Project) => void }) {
                   </strong>
                   <span>{p.category}</span>
                 </span>
-                <span className="circle-arrow">
+                <span className="circle-arrow loop">
                   <ArrowUpRight size={22} />
                 </span>
               </span>
@@ -113,7 +122,11 @@ export function About() {
       <div className={profile.portrait ? 'bento with-portrait' : 'bento'}>
         {profile.portrait && (
           <Tilt className="portrait">
-            <span className="halo" aria-hidden />
+            <span className="halo" aria-hidden>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <i key={i} className="loop" style={{ animationDelay: -i * 1.55 + 's' }} />
+              ))}
+            </span>
             <Image
               className="headshot"
               src={profile.portrait}
@@ -158,7 +171,7 @@ export function About() {
         <Tilt className="now">
           <div>
             <h3>
-              <Sparkle size={20} /> Right now
+              <Sparkle className="loop" size={20} /> Right now
             </h3>
             <p className="muted">{profile.interests}</p>
           </div>
@@ -182,6 +195,7 @@ export function Services() {
         </defs>
         <use href="#signal" />
         <use href="#signal" className="signal-line" />
+        <use href="#signal" className="flowing-signal loop" />
         {[196, 600, 1004].map((x) => (
           <circle className="signal-node" key={x} cx={x} cy="38" r="5" />
         ))}
@@ -193,6 +207,7 @@ export function Services() {
             <Tilt key={s.name}>
               <div>
                 <Icon size={30} strokeWidth={1.5} />
+                <Sketch index={i} />
                 <h3>{s.name}</h3>
                 <p className="muted">{s.text}</p>
               </div>
@@ -204,7 +219,8 @@ export function Services() {
   )
 }
 
-export function Contact() {
+export function Contact({ toggleEffects }: { toggleEffects: () => void }) {
+  const still = useContext(AmbientPaused)
   const [status, setStatus] = useState('')
   useEffect(() => {
     if (!status) return
@@ -221,6 +237,9 @@ export function Contact() {
   }
   return (
     <footer id="contact" data-reveal>
+      <div className="horizon" aria-hidden>
+        <i className="loop" />
+      </div>
       <div className="wrap">
         <div className="contact-copy">
           <p className="kicker" data-enter>
@@ -264,6 +283,10 @@ export function Contact() {
             </a>{' '}
             © {new Date().getFullYear()} {profile.name}
           </div>
+          <button className="text-link effects" onClick={toggleEffects}>
+            {still ? <Play size={14} /> : <Pause size={14} />}
+            {still ? 'Resume ambient effects' : 'Pause ambient effects'}
+          </button>
           <a href="#home" className="text-link">
             Back to top <ArrowUp size={15} />
           </a>
