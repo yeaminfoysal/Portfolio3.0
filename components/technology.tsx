@@ -17,6 +17,12 @@ import {
   siHtml5,
   siCss,
   siFramer,
+  siMapbox,
+  siSanity,
+  siPostgresql,
+  siShopify,
+  siGraphql,
+  siStripe,
   type SimpleIcon,
 } from 'simple-icons'
 import { profile, statistics } from '@/content/portfolio'
@@ -74,6 +80,12 @@ const icons: Record<string, SimpleIcon> = {
   CSS: siCss,
   WebGL: siWebgl,
   'Framer Motion': siFramer,
+  Mapbox: siMapbox,
+  Sanity: siSanity,
+  PostgreSQL: siPostgresql,
+  Shopify: siShopify,
+  GraphQL: siGraphql,
+  Stripe: siStripe,
 }
 const tints: Record<string, string> = {
   'Next.js': '#f6f8ff',
@@ -83,22 +95,23 @@ const tints: Record<string, string> = {
   TypeScript: '#519bff',
   'Framer Motion': '#b69cff',
   Figma: '#ff826f',
+  Mapbox: '#f6f8ff',
+  Sanity: '#ff7669',
+  PostgreSQL: '#80b8ff',
+  GraphQL: '#ff77c5',
+  Stripe: '#aba5ff',
 }
 
-function Technology({ name, copy }: { name: string; copy: boolean }) {
+export function TechnologyIcon({ name, copy }: { name: string; copy?: boolean }) {
   const icon = icons[name]
-  const id = 'tool-' + icon?.slug
+  if (!icon) return <CodeXml aria-hidden />
+
+  // Only the original row in the moving tech stack defines reusable SVG paths.
+  const id = 'tool-' + icon.slug
   return (
-    <li>
-      {icon ? (
-        <svg viewBox="0 0 24 24" aria-hidden fill={tints[name] || '#' + icon.hex}>
-          {copy ? <use href={'#' + id} /> : <path id={id} d={icon.path} />}
-        </svg>
-      ) : (
-        <CodeXml aria-hidden />
-      )}
-      {name}
-    </li>
+    <svg viewBox="0 0 24 24" aria-hidden fill={tints[name] || '#' + icon.hex}>
+      {copy ? <use href={'#' + id} /> : <path id={copy === false ? id : undefined} d={icon.path} />}
+    </svg>
   )
 }
 
@@ -137,7 +150,10 @@ export function TechStack() {
               {[0, 1].map((copy) => (
                 <ul aria-hidden={copy === 1} key={copy}>
                   {names.map((name) => (
-                    <Technology key={name} name={name} copy={copy === 1} />
+                    <li key={name}>
+                      <TechnologyIcon name={name} copy={copy === 1} />
+                      {name}
+                    </li>
                   ))}
                 </ul>
               ))}

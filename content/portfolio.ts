@@ -35,7 +35,10 @@ export const profile = {
 
 export type Project = {
   name: string
+  group: 'Web apps' | 'E-commerce' | 'Websites'
   category: string
+  summary: string
+  color: string
   tags: string[]
   cover: string
   mobileCover?: string
@@ -50,45 +53,106 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Forma Studio',
-    category: 'Architecture portfolio',
-    tags: ['Figma', 'Next.js', 'GSAP'],
-    mobileCover: '/forma-small.webp',
-    cover: '/forma.webp',
-    alt: 'Sunlight across the stone façade of a courtyard house',
+    name: 'Orbit',
+    group: 'Web apps',
+    category: 'Analytics dashboard',
+    summary: 'Compare weekly traffic and see where visitors come from.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    color: '#779fff',
+    cover: '/projects/orbit.webp',
+    mobileCover: '/projects/orbit-small.webp',
+    alt: 'Orbit dashboard comparing two weeks of traffic alongside a chart of visitor sources',
     concept: true,
-    challenge: 'How can an architecture archive feel as spacious as the buildings it shows?',
+    challenge: 'Did traffic grow this week, and where did the extra visitors come from?',
     approach:
-      'Let a single photograph set the scale. Pair each image with a short caption and keep the project index one click away.',
+      'Use one date range for the entire dashboard. Plot both weeks on the same chart and break down visits by source beside it.',
     outcome:
-      'A gallery concept that moves from a wide architectural view to close material studies, with room for the photography to breathe.',
+      'The Orbit concept puts daily trends, traffic sources and session length on one screen.',
   },
   {
     name: 'Echo Audio',
-    category: 'Product experience',
-    tags: ['React', 'Three.js'],
-    mobileCover: '/echo-small.webp',
-    cover: '/echo.webp',
-    alt: 'Graphite studio headphones on a lavender background',
+    group: 'E-commerce',
+    category: 'Headphone store',
+    summary: 'Explore wireless headphones in 3D and preview each finish.',
+    tags: ['React', 'Three.js', 'Stripe'],
+    color: '#bc9dff',
+    cover: '/projects/echo.webp',
+    mobileCover: '/projects/echo-small.webp',
+    alt: 'Lavender Echo store with graphite headphones and three color swatches',
     concept: true,
-    challenge: 'Show how a pair of headphones feels before a listener tries them on.',
+    challenge: 'Help shoppers judge the fit and finish of headphones they can’t try on.',
     approach:
-      'Bring the ear cushions and brushed metal into close focus, then introduce fit, weight, and listening controls alongside each detail.',
+      'Pair a rotatable product model with close-ups of the ear cushions. Keep the selected color in sync with the cart and checkout.',
     outcome:
-      'An immersive product page concept with an interactive product view and a compact comparison panel.',
+      'The storefront concept lets a listener inspect the controls, compare three finishes and order a pair in the chosen color.',
   },
   {
-    name: 'Orbit',
-    category: 'Analytics dashboard',
-    tags: ['TypeScript', 'Tailwind CSS'],
-    cover: '/orbit.svg',
-    alt: 'Dark analytics dashboard with a blue traffic chart',
+    name: 'Ridgeline',
+    group: 'Websites',
+    category: 'Travel guide',
+    summary: 'Plan a mountain trek with daily routes and elevation profiles.',
+    tags: ['Next.js', 'Mapbox', 'Sanity'],
+    color: '#9bdab3',
+    cover: '/projects/ridgeline.webp',
+    mobileCover: '/projects/ridgeline-small.webp',
+    alt: 'Dolomites hiking guide with a sunrise view of the mountains and route details',
     concept: true,
-    challenge: 'Make a week of traffic data easy to read at a glance.',
+    challenge: 'A six-day hike can look manageable until you see how much climbing falls on one day.',
     approach:
-      'Give the trend line the most space. Keep totals and the comparison period visible while the visitor inspects each day.',
+      'Pair each day’s route with its distance, ascent and overnight stop. Let guides edit trail notes and publish seasonal updates from a shared CMS.',
     outcome:
-      'A compact dashboard prototype with selectable date ranges and a single view of daily activity.',
+      'In the Ridgeline concept, hikers can compare stages and find the toughest climb before choosing a route.',
+  },
+  {
+    name: 'Relay',
+    group: 'Web apps',
+    category: 'Team workspace',
+    summary: 'Assign tasks and track a product launch on a shared board.',
+    tags: ['React', 'Node.js', 'PostgreSQL'],
+    color: '#64ded5',
+    cover: '/projects/relay.webp',
+    mobileCover: '/projects/relay-small.webp',
+    alt: 'Relay task board with columns for upcoming, active and completed work',
+    concept: true,
+    challenge: 'Two teammates can update the same task while looking at different views of a launch.',
+    approach:
+      'Give each task a single record. Sync changes across the board, list and timeline, and show who owns each deadline.',
+    outcome:
+      'The Relay concept lets a team follow a launch from the first design review through the final checkout test.',
+  },
+  {
+    name: 'Zest',
+    group: 'E-commerce',
+    category: 'Subscription store',
+    summary: 'Build a custom soda pack and choose a delivery schedule.',
+    tags: ['Next.js', 'Shopify', 'GraphQL'],
+    color: '#ffb368',
+    cover: '/projects/zest.webp',
+    mobileCover: '/projects/zest-small.webp',
+    alt: 'Zest storefront featuring an orange soda can and a Shop the pack button',
+    concept: true,
+    challenge: 'Shoppers need to know how many cans still fit in a mixed pack and what it will cost.',
+    approach:
+      'Update the pack total as flavors change. Show the delivery interval and price together before passing the selection to Shopify checkout.',
+    outcome:
+      'The Zest store concept gives shoppers a running count of their picks and a choice between a single box and repeat deliveries.',
+  },
+  {
+    name: 'Forma Studio',
+    group: 'Websites',
+    category: 'Architecture portfolio',
+    summary: 'Browse residential projects by location, materials and year.',
+    tags: ['Next.js', 'GSAP', 'Sanity'],
+    color: '#e4be9d',
+    cover: '/projects/forma.webp',
+    mobileCover: '/projects/forma-small.webp',
+    alt: 'Forma Studio project gallery featuring a sunlit stone courtyard house',
+    concept: true,
+    challenge: 'Let visitors move between a studio’s full archive and the details of one house without losing their place.',
+    approach:
+      'Keep filters in the URL, load the next photograph on demand and restore the visitor’s position when they return to the index.',
+    outcome:
+      'The gallery concept pairs full-width architectural photography with a searchable archive the studio can update itself.',
   },
 ]
 

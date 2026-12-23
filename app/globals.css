@@ -3,6 +3,7 @@
 @import './dialogs.css';
 @import './lab.css';
 @import './profile.css';
+@import './projects.css';
 @import './ambient.css';
 
 :root {
@@ -237,8 +238,7 @@ header.scrolled {
 .kicker,
 .scroll-prompt,
 .object-controls,
-.date,
-.concept {
+.date {
   font: 500 11px/1.45 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.15em;

@@ -119,7 +119,7 @@ export default function PageMotion({ locked }: { locked: boolean }) {
                 x: (_, el) => (el.matches('.timeline article, .tools, .now') ? (mobile ? 12 : 38) : 0),
                 scale: (_, el) =>
                   el.matches(
-                    '.project, .metric, .lab-frame, .portrait, .orb-wrap, .stack-stage, .review-frame',
+                    '.metric, .lab-frame, .portrait, .orb-wrap, .stack-stage, .review-frame',
                   )
                     ? 0.945
                     : 1,
@@ -234,24 +234,13 @@ export default function PageMotion({ locked }: { locked: boolean }) {
             scrub: 0.55,
           },
         })
-        gsap.utils.toArray<HTMLElement>('.project-art').forEach((art) => {
-          gsap.fromTo(
-            art,
-            { yPercent: -3 },
-            {
-              yPercent: 3,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: art.parentElement,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.6,
-              },
-            },
-          )
-        })
       })
+      // Filtering projects moves the scroll triggers for all later sections.
+      const grid = document.querySelector('.project-grid')
+      const resize = new ResizeObserver(() => ScrollTrigger.refresh(true))
+      if (grid) resize.observe(grid)
       return () => {
+        resize.disconnect()
         events.abort()
         desktop.revert()
         observer.disconnect()

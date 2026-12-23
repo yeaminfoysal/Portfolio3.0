@@ -26,19 +26,32 @@ dialog::backdrop {
 .dismiss:hover {
   background: #314370;
 }
-.case > img {
-  width: 100%;
-  aspect-ratio: 2;
-  object-fit: cover;
+.project-modal {
+  width: min(92vw, 720px);
+  overflow: hidden;
+}
+.case {
+  max-height: calc(88dvh - 2px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .case-content {
-  padding: clamp(23px, 4vw, 42px);
+  padding: clamp(20px, 4vw, 36px);
+  container-type: inline-size;
 }
 .case-content h2 {
-  font-size: clamp(36px, 5vw, 60px);
+  font-size: clamp(36px, 5vw, 48px);
 }
 .case-content .tags {
-  margin-top: 20px;
+  margin-top: 16px;
+}
+@container (min-width: 600px) {
+  .case-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
 }
 .case-content h3 {
   margin: 28px 0 6px;

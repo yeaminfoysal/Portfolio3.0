@@ -59,8 +59,7 @@ h2 .reveal-word {
     display: none;
   }
 }
-h3,
-.project-info strong {
+h3 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -121,79 +120,10 @@ h3,
     opacity: 1;
   }
 }
-.project-grid,
 .bento {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: 24px;
-}
-.project:first-child:nth-last-child(odd) {
-  grid-column: 1/-1;
-}
-.project-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  text-align: left;
-  padding: 12px 12px 26px;
-  border-radius: inherit;
-}
-/* The project name labels the button. Its hit area covers the whole card. */
-.project-link button:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-.project-image {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 17px;
-  aspect-ratio: 1.63;
-  background: #131629;
-}
-.project:first-child:nth-last-child(odd) .project-image {
-  aspect-ratio: 2.72;
-}
-.project-art {
-  position: absolute;
-  inset: -5% 0;
-  display: block;
-}
-.project-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.project-link:hover img {
-  transform: scale(1.045);
-}
-.concept {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  background: #080c19b8;
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff30;
-  padding: 6px 11px;
-  border-radius: 20px;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-.project-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 22px 14px 17px;
-}
-.project-info strong + span {
-  display: block;
-  font-size: 14px;
-  color: var(--soft);
-  margin-top: 4px;
 }
 .circle-arrow,
 .dismiss {
@@ -206,19 +136,11 @@ h3,
   border: 1px solid var(--line);
   transition: 0.3s;
 }
-.project-link:hover .circle-arrow {
-  background: white;
-  color: black;
-  transform: rotate(10deg);
-}
 .tags,
 .suggestions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.project .tags {
-  margin-inline: 14px;
 }
 .tags span,
 .suggestions button {
@@ -229,9 +151,6 @@ h3,
   border-radius: 22px;
   padding: 6px 12px;
   color: #c1c9dd;
-}
-.bento {
-  grid-template-columns: 1.1fr 1fr;
 }
 .bio {
   grid-row: span 2;
@@ -526,6 +445,18 @@ h3,
   border-color: #97cdff;
   box-shadow: 0 0 32px #1a52fb59;
 }
+/* Keep the floating assistant in the side margin while browsing project cards. */
+@media (min-width: 761px) {
+  header:has(nav a[href='#projects'][aria-current]) ~ .ask-float {
+    right: max(6px, (100vw - min(85vw, 1280px)) / 4 - 26px);
+    padding: 5px;
+    font-size: 0;
+    gap: 0;
+  }
+  header:has(nav a[href='#projects'][aria-current]) ~ .ask-float svg {
+    display: none;
+  }
+}
 /* Keep the assistant clear of the lab controls, education card and carousel. */
 header:has(nav a:is([href='#lab'], [href='#experience'])[aria-current]) ~ .ask-float {
   opacity: 0;
@@ -606,13 +537,8 @@ footer {
   .portrait .headshot {
     object-position: 50% 0;
   }
-  .bento,
-  .project-grid {
+  .bento {
     gap: 16px;
-  }
-  .project-info,
-  .project .tags {
-    margin-inline: 6px;
   }
   .chat {
     padding-right: 7%;
@@ -629,34 +555,12 @@ footer {
     object-fit: cover;
     object-position: 50% 3%;
   }
-  .project-grid,
   .bento,
   .ask-shell {
     grid-template-columns: 1fr;
   }
-  .project:first-child:nth-last-child(odd) .project-image {
-    aspect-ratio: 1.63;
-  }
-  .project-image {
-    border-radius: 14px;
-  }
-  .project-link {
-    padding: 8px 8px 20px;
-  }
-  .project-info,
-  .project .tags {
-    margin-inline: 10px;
-  }
-  .project-info {
-    margin-top: 16px;
-  }
   .tags span {
     font-size: 11px;
-  }
-  .concept {
-    left: 12px;
-    top: 12px;
-    font-size: 9px;
   }
   .bio {
     grid-row: auto;

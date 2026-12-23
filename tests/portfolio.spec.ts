@@ -101,3 +101,44 @@ test('live sculpture renders and pauses', async ({ page }) => {
   await page.getByLabel('Resume rotation').click()
   await expect(pause).toBeVisible()
 })
+
+test('web project filters, previews and case studies', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/#projects')
+  const section = page.locator('#projects')
+  const filters = section.getByRole('group', { name: 'Filter projects' })
+  const cards = section.getByRole('article')
+  await expect(cards).toHaveCount(6)
+
+  for (const [group, names] of [
+    ['Web apps', ['Orbit', 'Relay']],
+    ['E-commerce', ['Echo Audio', 'Zest']],
+    ['Websites', ['Ridgeline', 'Forma Studio']],
+  ] as const) {
+    const filter = filters.getByRole('button', { name: group })
+    await filter.click()
+    await expect(filter).toHaveAttribute('aria-pressed', 'true')
+    await expect(cards).toHaveCount(names.length)
+    await expect(section.getByRole('status')).toHaveText('02 projects')
+    for (const [i, name] of names.entries()) {
+      const card = cards.nth(i)
+      await expect(card.getByRole('button')).toHaveAccessibleName('View ' + name)
+      await card.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => card.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
+    }
+    await cards.last().getByRole('button').press('Enter')
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toHaveAccessibleName(names[1])
+    await expect(dialog).toContainText('Concept project')
+    await expect(dialog.getByRole('link')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect(cards.last().getByRole('button')).toBeFocused()
+    await expect(filter).toHaveAttribute('aria-pressed', 'true')
+  }
+  await filters.getByRole('button', { name: 'All' }).click()
+  await expect(cards).toHaveCount(6)
+})

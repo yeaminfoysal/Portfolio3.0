@@ -207,7 +207,7 @@ export function Feedback() {
               <motion.figure
                 key={name}
                 aria-hidden={index !== i}
-                initial={false}
+                initial={{ opacity: i === 0 ? 1 : 0, x: 0 }}
                 animate={{
                   opacity: index === i ? 1 : 0,
                   x: index === i || reduce ? 0 : i < index ? -25 : 25,

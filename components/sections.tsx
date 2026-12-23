@@ -2,7 +2,7 @@
 
 import { useContext, useEffect, useState } from 'react'
 import { AmbientPaused } from './ambient'
-import { Branches, Sketch } from './diagrams'
+import { Sketch } from './diagrams'
 import Image from 'next/image'
 import {
   ArrowUpRight,
@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import { Tilt } from './motion'
 import Mark from './mark'
-import { projects, profile, services, type Project } from '@/content/portfolio'
+import { profile, services } from '@/content/portfolio'
 
 export function Heading({ index, label, title }: { index: string; label: string; title: string }) {
   return (
@@ -43,53 +43,6 @@ export function Heading({ index, label, title }: { index: string; label: string;
         ))}
       </h2>
     </div>
-  )
-}
-
-export function Projects({ open }: { open: (project: Project) => void }) {
-  return (
-    <section className="section wrap" id="projects" data-reveal>
-      <div className="project-heading">
-        <Heading index="01" label="Projects" title="Selected work" />
-        <div data-enter>
-          <Branches />
-        </div>
-      </div>
-      <div className="project-grid">
-        {projects.map((p) => (
-          <Tilt key={p.name} className="project">
-            <div className="project-link">
-              <span className="project-image">
-                <picture className="project-art">
-                  {p.mobileCover && <source media="(max-width: 760px)" srcSet={p.mobileCover} />}
-                  <Image width={1280} height={853} src={p.cover} alt={p.alt} />
-                </picture>
-                {p.concept && <span className="concept">Concept</span>}
-              </span>
-              <span className="project-info">
-                <span>
-                  <strong>
-                    <button onClick={() => open(p)} aria-haspopup="dialog">
-                      <span className="sr-only">View </span>
-                      {p.name}
-                    </button>
-                  </strong>
-                  <span>{p.category}</span>
-                </span>
-                <span className="circle-arrow loop">
-                  <ArrowUpRight size={22} />
-                </span>
-              </span>
-              <span className="tags">
-                {p.tags.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </span>
-            </div>
-          </Tilt>
-        ))}
-      </div>
-    </section>
   )
 }
 

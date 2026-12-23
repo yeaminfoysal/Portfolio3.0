@@ -1,8 +1,8 @@
 'use client'
 
-import { useContext, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AmbientPaused } from './ambient'
-import Image from 'next/image'
+import { ProjectCover, ProjectTags } from './projects'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ArrowRight, X, CornerDownLeft, Search, Github } from 'lucide-react'
 import { profile, projects, sections, type Project } from '@/content/portfolio'
@@ -19,16 +19,14 @@ const paletteSections = [
 function ProjectDetails({ project: p }: { project: Project }) {
   return (
     <article className="case">
-      <Image width={900} height={540} src={p.cover} alt={p.alt} />
+      <ProjectCover project={p} />
       <div className="case-content">
         <p className="kicker">
           {p.concept ? 'Concept project' : 'Project'} / {p.category}
         </p>
-        <h2 id="dialog-title">{p.name}</h2>
-        <div className="tags">
-          {p.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
+        <div className="case-title">
+          <h2 id="dialog-title">{p.name}</h2>
+          <ProjectTags tags={p.tags} />
         </div>
         {(['challenge', 'approach', 'outcome'] as const).map((key) => (
           <div key={key}>
@@ -126,7 +124,8 @@ export default function Overlay({ panel, open, toggleEffects }: Props) {
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   )
-  useEffect(() => {
+  // Close before React removes the dialog so the browser can restore focus.
+  useLayoutEffect(() => {
     const el = dialog.current!
     el.showModal()
     if (palette) el.querySelector('input')?.focus()
