@@ -15,19 +15,23 @@ export const profile = {
   site: process.env.NEXT_PUBLIC_SITE_URL || '',
   email: '',
   socials: [] as { name: string; href: string }[],
-  tools: ['Figma', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Three.js'],
+  tools: [
+    'React',
+    'TypeScript',
+    'Next.js',
+    'Tailwind CSS',
+    'Node.js',
+    'JavaScript',
+    'Git',
+    'Figma',
+    'Three.js',
+    'GSAP',
+    'HTML5',
+    'CSS',
+    'WebGL',
+    'Framer Motion',
+  ],
 }
-
-export const sections = [
-  { id: 'home', label: 'Home' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'lab', label: 'Code Lab' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'assistant', label: 'Ask YF' },
-  { id: 'contact', label: 'Contact' },
-]
 
 export type Project = {
   name: string
@@ -103,28 +107,88 @@ export const services = [
   },
 ]
 
-type Milestone = { date: string; title: string; place: string; text: string; sample?: boolean }
+// Starter content. Set sample to false when you've replaced each example.
+export const statistics = {
+  sample: true,
+  clients: 24,
+  projects: 38,
+  hours: 4800,
+}
+
+type Milestone = {
+  date: string
+  title: string
+  place: string
+  text: string
+  tags: string[]
+  sample: boolean
+}
+
 export const experience: Milestone[] = [
   {
-    date: '2026',
-    title: 'YF Portfolio',
-    place: 'Personal project',
-    text: 'A space to bring together web design, creative coding, and interactive 3D.',
-  },
-  {
-    date: '2025',
-    title: 'Interactive interfaces',
-    place: 'Design studies',
-    text: 'Prototyping product pages, visual archives, and dashboards for different screen sizes.',
+    date: '2024 — Present',
+    title: 'Software Engineer',
+    place: 'Northline Software',
+    text: 'Built a shared component library and redesigned the analytics workspace so teams could compare reports side by side.',
+    tags: ['React', 'TypeScript', 'Next.js'],
     sample: true,
   },
   {
-    date: '2024',
-    title: 'Design & development',
-    place: 'Independent study',
-    text: 'Building a foundation in typography, layouts, and front-end development.',
+    date: '2022 — 2024',
+    title: 'Frontend Developer',
+    place: 'Pixelwave Systems',
+    text: 'Worked with designers and backend engineers to turn checkout prototypes into accessible, responsive storefronts.',
+    tags: ['JavaScript', 'Tailwind CSS', 'GSAP'],
     sample: true,
   },
+]
+
+export const education: Milestone = {
+  date: '2018 — 2022',
+  title: 'B.Sc. in Computer Science and Engineering',
+  place: 'Westbridge University',
+  text: 'Studied algorithms, databases, and computer graphics. For my final project, I built a browser tool that visualizes how pathfinding algorithms work.',
+  tags: ['Data structures', 'Graphics', 'Algorithms'],
+  sample: true,
+}
+
+export const recommendations = [
+  {
+    name: 'Mira Shah',
+    role: 'Product Lead, Northline Software',
+    quote:
+      'YF noticed our customers were switching tabs just to compare two reports. A week later, we had a working split view. It’s the first thing I show in every demo.',
+    sample: true,
+  },
+  {
+    name: 'Julian Park',
+    role: 'Design Director, Forma Studio',
+    quote:
+      'We wanted the photography to lead. YF gave the images room to breathe and made the transition from a floor plan to a finished room feel effortless.',
+    sample: true,
+  },
+  {
+    name: 'Nadia Rahman',
+    role: 'Engineering Manager, Pixelwave Systems',
+    quote:
+      'YF brought a keyboard to our checkout review and walked us through the entire flow without a mouse. That changed how our team tests every release.',
+    sample: true,
+  },
+]
+
+export const sections = [
+  { id: 'home', label: 'Home' },
+  { id: 'stats', label: 'Statistics' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'lab', label: 'Code Lab' },
+  { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Tech stack' },
+  { id: 'services', label: 'Services' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  ...(recommendations.length ? [{ id: 'feedback', label: 'Recommendations' }] : []),
+  { id: 'assistant', label: 'Ask YF' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export const questions = [
@@ -148,7 +212,7 @@ export const questions = [
     keywords:
       'stack tools skill skills tech technology technologies framework frameworks language languages code use',
     answer: 'My toolkit includes ' + profile.tools.join(', ') + '.',
-    section: 'about',
+    section: 'stack',
   },
   {
     prompt: 'How can I contact you?',
@@ -182,12 +246,41 @@ export const questions = [
   },
   {
     prompt: 'What experience do you have?',
-    keywords: 'experience career history education timeline resume cv studies',
+    keywords: 'experience career history timeline resume cv employer company companies industry jobs',
     answer:
       experience
         .filter((e) => !e.sample)
         .map((e) => e.title + ' — ' + e.text)
-        .join(' ') || 'Check the experience timeline for details.',
+        .join(' ') ||
+      'I’ve worked at two software companies. The timeline currently shows sample roles and dates.',
     section: 'experience',
   },
-]
+  {
+    prompt: 'Where did you study?',
+    keywords: 'education university college study studies degree school cse computer science',
+    answer: education.sample
+      ? 'My field is Computer Science and Engineering. The university details are examples for now.'
+      : education.title + ' at ' + education.place + '. ' + education.text,
+    section: 'education',
+  },
+  {
+    prompt: 'How many clients and projects have you worked with?',
+    keywords: 'clients statistics stats numbers hours coding many totals',
+    answer: statistics.sample
+      ? 'The statistics currently show example client, project and coding hour totals.'
+      : [
+          statistics.clients + ' clients',
+          statistics.projects + ' projects',
+          statistics.hours + ' coding hours',
+        ].join(', ') + '.',
+    section: 'stats',
+  },
+  {
+    prompt: 'Can I read your recommendations?',
+    keywords: 'feedback reviews recommendations recommendation say testimonials references',
+    answer: recommendations.every((item) => item.sample)
+      ? 'The recommendations currently show sample feedback.'
+      : 'You can read feedback from people I’ve worked with in Recommendations.',
+    section: 'feedback',
+  },
+].filter((q) => sections.some((s) => s.id === q.section))

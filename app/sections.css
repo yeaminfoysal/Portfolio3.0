@@ -138,8 +138,12 @@ h3,
   padding: 12px 12px 26px;
   border-radius: inherit;
 }
-.project-link:focus-visible {
-  outline-offset: -3px;
+/* The project name labels the button. Its hit area covers the whole card. */
+.project-link button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 .project-image {
   display: block;
@@ -217,8 +221,7 @@ h3,
   margin-inline: 14px;
 }
 .tags span,
-.suggestions button,
-.date span {
+.suggestions button {
   font-size: 12px;
   line-height: 1.4;
   border: 1px solid var(--line);
@@ -324,23 +327,21 @@ h3,
 .bento .muted {
   font-size: clamp(16px, 1.34vw, 20px);
 }
-.tools .tags {
-  margin-top: 24px;
-}
-.tools .tags span {
+.tools .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 14px;
-  padding: 7px 14px;
+  margin-top: 16px;
+  color: #9fc7ff;
 }
 .services h3 {
   margin-top: 42px;
 }
-.history {
-  display: grid;
-  grid-template-columns: 42% 58%;
-}
 .timeline {
   position: relative;
-  padding-left: 36px;
+  margin-left: 25px;
+  padding-left: 52px;
   border-left: 1px solid var(--line);
 }
 .timeline-progress {
@@ -351,8 +352,8 @@ h3,
 }
 .timeline article {
   position: relative;
-  padding-bottom: 44px;
-  margin-bottom: 43px;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
   border-bottom: 1px solid var(--line);
 }
 .timeline article:last-child {
@@ -360,33 +361,18 @@ h3,
   padding-bottom: 0;
   margin-bottom: 0;
 }
-.timeline article:before {
-  content: '';
-  position: absolute;
-  left: -41px;
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #85c2ff;
-  box-shadow:
-    0 0 16px #276bff,
-    0 0 0 5px #112552;
-}
 .date {
   display: flex;
-  gap: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
   align-items: center;
   color: #8dbaff;
   margin-bottom: 12px;
 }
-.date span {
-  font-size: 9px;
-  padding: 2px 8px;
-}
 .place {
-  font-size: 14px;
-  color: #babfcf;
+  font-size: 17px;
+  font-weight: 550;
+  color: #ccd9f3;
   margin: 6px 0 16px;
 }
 .ask-shell {
@@ -540,6 +526,11 @@ h3,
   border-color: #97cdff;
   box-shadow: 0 0 32px #1a52fb59;
 }
+/* Keep the assistant clear of the lab controls, education card and carousel. */
+header:has(nav a:is([href='#lab'], [href='#experience'])[aria-current]) ~ .ask-float {
+  opacity: 0;
+  visibility: hidden;
+}
 .ask-float svg {
   color: #abbadd;
 }
@@ -614,12 +605,6 @@ footer {
   }
   .portrait .headshot {
     object-position: 50% 0;
-  }
-  .history {
-    display: block;
-  }
-  .timeline {
-    margin-left: 8px;
   }
   .bento,
   .project-grid {
@@ -709,12 +694,6 @@ footer {
   }
   .end {
     font-size: 12px;
-  }
-  .timeline {
-    padding-left: 22px;
-  }
-  .timeline article:before {
-    left: -27px;
   }
   .muted {
     font-size: 15px;

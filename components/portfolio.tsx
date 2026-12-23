@@ -7,11 +7,23 @@ import { MotionConfig } from 'framer-motion'
 import { sections } from '@/content/portfolio'
 import dynamic from 'next/dynamic'
 import Hero from '@/components/hero'
-import { About, Contact, Projects } from '@/components/sections'
+import { About, Contact, Projects, Services } from '@/components/sections'
+import { Statistics, TechStack } from '@/components/technology'
+import { Background, Feedback } from '@/components/background'
 import Assistant, { Sphere } from '@/components/assistant'
 import Overlay, { type Panel } from '@/components/overlay'
 
 const PageMotion = dynamic(() => import('@/components/page-motion'), { ssr: false })
+
+const navItems = sections.filter(({ id }) =>
+  ['home', 'projects', 'lab', 'about', 'stack', 'experience'].includes(id),
+)
+const navGroup: Record<string, string> = {
+  stats: 'home',
+  services: 'stack',
+  education: 'experience',
+  feedback: 'experience',
+}
 
 function Header({ open }: { open: (next: Panel) => void }) {
   const [current, setCurrent] = useState('home')
@@ -40,19 +52,15 @@ function Header({ open }: { open: (next: Panel) => void }) {
           <Mark />
         </a>
         <nav aria-label="Main navigation">
-          {sections
-            .filter((s) => !['assistant', 'contact', 'services'].includes(s.id))
-            .map((s) => (
-              <a
-                key={s.id}
-                href={'#' + s.id}
-                aria-current={
-                  (current === 'services' ? 'about' : current) === s.id ? 'location' : undefined
-                }
-              >
-                {s.label}
-              </a>
-            ))}
+          {navItems.map((s) => (
+            <a
+              key={s.id}
+              href={'#' + s.id}
+              aria-current={(navGroup[current] ?? current) === s.id ? 'location' : undefined}
+            >
+              {s.label}
+            </a>
+          ))}
         </nav>
         <div className="bar-actions flex items-center">
           <button
@@ -98,9 +106,14 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
       <Header open={setPanel} />
       <main>
         <Hero />
+        <Statistics />
         <Projects open={setPanel} />
         {children}
         <About />
+        <TechStack />
+        <Services />
+        <Background />
+        <Feedback />
         <Assistant openProject={setPanel} />
       </main>
       <Contact />

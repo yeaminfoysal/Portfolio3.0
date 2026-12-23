@@ -93,10 +93,36 @@ export default function PageMotion({ locked }: { locked: boolean }) {
                 })
               }
               const cards = group.querySelectorAll<HTMLElement>('[data-enter]')
+              // Keep the final, formatted number in the static HTML and for screen readers.
+              group.querySelectorAll<HTMLElement>('[data-count]').forEach((node, i) => {
+                const counter = { value: 0 }
+                const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+                const show = () => {
+                  node.textContent = format.format(counter.value)
+                }
+                const final = node.textContent
+                show()
+                gsap.to(counter, {
+                  value: Number(node.dataset.count),
+                  ease: 'power3.out',
+                  duration: 1.4,
+                  delay: mobile ? 0 : i * 0.09,
+                  scrollTrigger: { trigger: node, start: 'top 94%', once: true },
+                  onUpdate: show,
+                })
+                reveals.add(() => () => {
+                  node.textContent = final
+                })
+              })
               gsap.set(cards, {
                 y: mobile ? 15 : 32,
                 x: (_, el) => (el.matches('.timeline article, .tools, .now') ? (mobile ? 12 : 38) : 0),
-                scale: (_, el) => (el.matches('.project, .lab-frame, .portrait, .orb-wrap') ? 0.945 : 1),
+                scale: (_, el) =>
+                  el.matches(
+                    '.project, .metric, .lab-frame, .portrait, .orb-wrap, .stack-stage, .review-frame',
+                  )
+                    ? 0.945
+                    : 1,
                 opacity: 0,
               })
               ScrollTrigger.batch(Array.from(cards), {
@@ -170,6 +196,28 @@ export default function PageMotion({ locked }: { locked: boolean }) {
       document.querySelectorAll('[data-reveal]').forEach((section) => observer.observe(section))
       const desktop = gsap.matchMedia()
       desktop.add('(min-width: 761px)', () => {
+        gsap.fromTo(
+          '.cap',
+          { yPercent: 5 },
+          {
+            yPercent: -4,
+            ease: 'none',
+            scrollTrigger: { trigger: '#education', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+          },
+        )
+        const rings = document.querySelector('.quote-rings')
+        if (rings)
+          gsap.to(rings, {
+            rotation: 65,
+            transformOrigin: 'center',
+            ease: 'none',
+            scrollTrigger: { trigger: '#feedback', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+          })
+        gsap.to('.contours', {
+          yPercent: 18,
+          ease: 'none',
+          scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: 0.6 },
+        })
         gsap.to('.code-orbit', {
           yPercent: -9,
           rotate: -7,

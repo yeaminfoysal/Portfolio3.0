@@ -22,6 +22,29 @@ import { TouchSculpture } from './touch-sculpture'
 
 const Sculpture = dynamic(() => import('./sculpture'), { ssr: false })
 
+function Contours() {
+  return (
+    <svg className="contours" aria-hidden viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="wave-ink">
+          <stop stopColor="#4579ff" />
+          <stop offset=".31" stopColor="#609fff" stopOpacity=".22" />
+          <stop offset=".64" stopColor="#3759ff" />
+          <stop offset="1" stopColor="#7bdfff" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#wave-ink)" strokeWidth=".8">
+        {Array.from({ length: 32 }, (_, i) => (
+          <path
+            key={i}
+            d={`M-60 ${145 + i * 8} C260 ${580 - i * 7} 515 ${120 + i * 12} 820 ${316 + i * 3} S1240 ${370 - i * 9} 1510 ${20 + i * 9}`}
+          />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
 export default function Hero() {
   const reduced = useReducedMotion()
   const [ready, setReady] = useState(false)
@@ -61,6 +84,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="sky" aria-hidden="true" />
+      <Contours />
       <div className="wrap hero-layout">
         <div className="hero-copy">
           <p className="kicker prompt">

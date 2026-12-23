@@ -14,7 +14,9 @@ Edit [content/portfolio.ts](content/portfolio.ts).
 - Set a public email to enable mail and copy actions. Add public profiles to `socials`, for example `{ name: 'GitHub', href: 'https://github.com/your-handle' }`. An empty value keeps that link hidden.
 - Use only files intended for publication in `public`. Set `portrait` and `resume` to approved paths starting with `/`. The existing local portrait files are excluded from the static export by the postbuild script. A local Next development server can still serve files in `public` directly.
 - Replace the three concept projects, including the cover paths and descriptions. Set `concept` to false for actual work. Use `website` and `source` for the live and repository links. The optional `mobileCover` should show the same subject at a smaller size.
-- Replace sample milestones with real positions, education, or certifications. Remove the `sample` flag only for verified entries. The assistant omits those marked as samples.
+- Replace the totals in `statistics` with whole numbers for clients, projects delivered, and coding hours. The site adds thousands separators and a plus sign. Set `statistics.sample` to `false` when all three totals are ready.
+- Edit the two positions in `experience`, the university entry in `education`, and the quotes in `recommendations`. Set each entry's `sample` to `false` after replacing it with verified information. Get permission to share each quote. Setting `profile.email` also enables a feedback link that opens the visitor's email app.
+- Change `profile.tools` to update the moving tech stack and the assistant together. The first half of the list runs left and the second runs right. Adjust the logo map in [components/technology.tsx](components/technology.tsx) for new brands. Unmapped tools get a code icon.
 - Update the suggested questions and keywords as needed. Use the palette with Ctrl+K on Windows or Command+K on macOS.
 
 ## Verify and publish
@@ -28,3 +30,5 @@ Set `NEXT_PUBLIC_SITE_URL` to the final origin including https in the hosting bu
 The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers share the shader for both the solid surface and its wireframe view. The interactive Code Lab displays the actual drawing functions from `sketches/`. Each function takes a position and layer between 0 and 1, a time in radians, and a frequency. The static build embeds its source code with the page.
 
 The original monogram, dashboard graphic, particle system and interactive trefoil are built with SVG, Canvas, and Three.js. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for the source images. The live shader approximates refraction with studio reflections. The static art remains visible with reduced motion or unavailable WebGL.
+
+The technology marks come from Simple Icons and are bundled locally. The hero contours, wireframe illustrations, graduation cap, and quote graphic are inline SVG. With reduced motion enabled, both technology rows wrap to show all items and the statistics appear at their final values.

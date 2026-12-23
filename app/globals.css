@@ -2,6 +2,7 @@
 @import './sections.css';
 @import './dialogs.css';
 @import './lab.css';
+@import './profile.css';
 
 :root {
   --bg: #050508;
@@ -693,7 +694,8 @@ h1 span,
     width: 89%;
   }
   .bar nav {
-    left: 46%;
+    left: 43%;
+    gap: 20px;
   }
   .bar-actions {
     gap: 15px;

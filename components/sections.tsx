@@ -8,6 +8,7 @@ import {
   Download,
   Layers,
   Globe2,
+  GraduationCap,
   CodeXml,
   Box,
   PencilRuler,
@@ -17,7 +18,7 @@ import {
 } from 'lucide-react'
 import { Tilt } from './motion'
 import Mark from './mark'
-import { projects, profile, services, experience, type Project } from '@/content/portfolio'
+import { projects, profile, services, type Project } from '@/content/portfolio'
 
 export function Heading({ index, label, title }: { index: string; label: string; title: string }) {
   return (
@@ -48,7 +49,7 @@ export function Projects({ open }: { open: (project: Project) => void }) {
       <div className="project-grid">
         {projects.map((p) => (
           <Tilt key={p.name} className="project">
-            <button onClick={() => open(p)} aria-label={'View ' + p.name} className="project-link">
+            <div className="project-link">
               <span className="project-image">
                 <picture className="project-art">
                   {p.mobileCover && <source media="(max-width: 760px)" srcSet={p.mobileCover} />}
@@ -58,7 +59,12 @@ export function Projects({ open }: { open: (project: Project) => void }) {
               </span>
               <span className="project-info">
                 <span>
-                  <strong>{p.name}</strong>
+                  <strong>
+                    <button onClick={() => open(p)} aria-haspopup="dialog">
+                      <span className="sr-only">View </span>
+                      {p.name}
+                    </button>
+                  </strong>
                   <span>{p.category}</span>
                 </span>
                 <span className="circle-arrow">
@@ -70,7 +76,7 @@ export function Projects({ open }: { open: (project: Project) => void }) {
                   <span key={t}>{t}</span>
                 ))}
               </span>
-            </button>
+            </div>
           </Tilt>
         ))}
       </div>
@@ -102,114 +108,99 @@ function Location() {
 
 export function About() {
   return (
-    <>
-      <section id="about" className="section wrap" data-reveal>
-        <Heading index="03" label="About" title="A little about me" />
-        <div className={profile.portrait ? 'bento with-portrait' : 'bento'}>
-          {profile.portrait && (
-            <Tilt className="portrait">
-              <span className="halo" aria-hidden />
-              <Image
-                className="headshot"
-                src={profile.portrait}
-                width={840}
-                height={1119}
-                alt={'Portrait of ' + profile.name}
-              />
-              <Image className="photo-mark" src="/yf.svg" width={45} height={30} alt="" />
-            </Tilt>
-          )}
-          <Tilt className="bio">
-            <div>
-              {!profile.portrait && (
-                <div className="avatar">
-                  <Image src="/yf.svg" width={46} height={30} alt="YF" />
-                </div>
-              )}
-              <h3>{profile.name}</h3>
-              <p className="muted">{profile.about}</p>
-              <div className="flex flex-wrap items-center gap-5 mt-6">
-                {profile.location && <Location />}
-                {profile.availability && <span>{profile.availability}</span>}
-                {profile.resume && (
-                  <a href={profile.resume} className="text-link" download>
-                    Download résumé <Download size={16} />
-                  </a>
-                )}
-              </div>
-            </div>
-          </Tilt>
-          <Tilt className="tools">
-            <div>
-              <h3>
-                <Layers size={21} /> My toolkit
-              </h3>
-              <div className="tags">
-                {profile.tools.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-            </div>
-          </Tilt>
-          <Tilt className="now">
-            <div>
-              <h3>
-                <Sparkle size={20} /> Right now
-              </h3>
-              <p className="muted">{profile.interests}</p>
-            </div>
-          </Tilt>
-        </div>
-      </section>
-      <section id="services" className="section wrap" data-reveal>
-        <Heading index="04" label="Expertise" title="What I do" />
-        <svg className="circuit" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden>
-          <defs>
-            <path
-              id="signal"
-              d="M0 16H158L180 38H213L235 16H554L576 38H624L646 16H965L987 38H1020L1042 16H1200"
-              pathLength="1"
+    <section id="about" className="section wrap" data-reveal>
+      <Heading index="03" label="About" title="A little about me" />
+      <div className={profile.portrait ? 'bento with-portrait' : 'bento'}>
+        {profile.portrait && (
+          <Tilt className="portrait">
+            <span className="halo" aria-hidden />
+            <Image
+              className="headshot"
+              src={profile.portrait}
+              width={840}
+              height={1119}
+              alt={'Portrait of ' + profile.name}
             />
-          </defs>
-          <use href="#signal" />
-          <use href="#signal" className="signal-line" />
-          {[196, 600, 1004].map((x) => (
-            <circle className="signal-node" key={x} cx={x} cy="38" r="5" />
-          ))}
-        </svg>
-        <div className="services grid md:grid-cols-3 gap-5">
-          {services.map((s, i) => {
-            const Icon = [PencilRuler, CodeXml, Box][i] ?? Layers
-            return (
-              <Tilt key={s.name}>
-                <div>
-                  <Icon size={30} strokeWidth={1.5} />
-                  <h3>{s.name}</h3>
-                  <p className="muted">{s.text}</p>
-                </div>
-              </Tilt>
-            )
-          })}
-        </div>
-      </section>
-      <section id="experience" className="section wrap history" data-reveal>
-        <Heading index="05" label="Experience" title="My journey" />
-        <div className="timeline">
-          <div className="timeline-progress" />
-          {experience.map((e) => (
-            <article key={e.title} data-enter>
-              <p className="date">
-                {e.date}
-                {e.sample && <span>Sample</span>}
-              </p>
-              <h3>{e.title}</h3>
-              <p className="place">{e.place}</p>
-              <p className="muted">{e.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
+            <Image className="photo-mark" src="/yf.svg" width={45} height={30} alt="" />
+          </Tilt>
+        )}
+        <Tilt className="bio">
+          <div>
+            {!profile.portrait && (
+              <div className="avatar">
+                <Image src="/yf.svg" width={46} height={30} alt="YF" />
+              </div>
+            )}
+            <h3>{profile.name}</h3>
+            <p className="muted">{profile.about}</p>
+            <div className="flex flex-wrap items-center gap-5 mt-6">
+              {profile.location && <Location />}
+              {profile.availability && <span>{profile.availability}</span>}
+              {profile.resume && (
+                <a href={profile.resume} className="text-link" download>
+                  Download résumé <Download size={16} />
+                </a>
+              )}
+            </div>
+          </div>
+        </Tilt>
+        <Tilt className="tools">
+          <div>
+            <h3>
+              <GraduationCap size={23} /> My background
+            </h3>
+            <p className="muted">Computer Science and Engineering</p>
+            <a className="text-link" href="#education">
+              Education <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </Tilt>
+        <Tilt className="now">
+          <div>
+            <h3>
+              <Sparkle size={20} /> Right now
+            </h3>
+            <p className="muted">{profile.interests}</p>
+          </div>
+        </Tilt>
+      </div>
+    </section>
+  )
+}
+
+export function Services() {
+  return (
+    <section id="services" className="section wrap" data-reveal>
+      <Heading index="05" label="Expertise" title="What I do" />
+      <svg className="circuit" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden>
+        <defs>
+          <path
+            id="signal"
+            d="M0 16H158L180 38H213L235 16H554L576 38H624L646 16H965L987 38H1020L1042 16H1200"
+            pathLength="1"
+          />
+        </defs>
+        <use href="#signal" />
+        <use href="#signal" className="signal-line" />
+        {[196, 600, 1004].map((x) => (
+          <circle className="signal-node" key={x} cx={x} cy="38" r="5" />
+        ))}
+      </svg>
+      <div className="services grid md:grid-cols-3 gap-5">
+        {services.map((s, i) => {
+          const Icon = [PencilRuler, CodeXml, Box][i] ?? Layers
+          return (
+            <Tilt key={s.name}>
+              <div>
+                <Icon size={30} strokeWidth={1.5} />
+                <h3>{s.name}</h3>
+                <p className="muted">{s.text}</p>
+              </div>
+            </Tilt>
+          )
+        })}
+      </div>
+    </section>
   )
 }
 
@@ -233,7 +224,7 @@ export function Contact() {
       <div className="wrap">
         <div className="contact-copy">
           <p className="kicker" data-enter>
-            06 <i /> Contact
+            08 <i /> Contact
           </p>
           <h2>
             Let’s build something <span>together.</span>

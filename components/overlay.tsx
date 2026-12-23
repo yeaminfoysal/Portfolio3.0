@@ -8,6 +8,13 @@ import { profile, projects, sections, type Project } from '@/content/portfolio'
 
 export type Panel = 'menu' | 'palette' | Project | null
 
+// Keep the two most common destinations first when the search field is empty.
+const quickLinks = ['home', 'projects']
+const paletteSections = [
+  ...sections.filter((s) => quickLinks.includes(s.id)),
+  ...sections.filter((s) => !quickLinks.includes(s.id)),
+]
+
 function ProjectDetails({ project: p }: { project: Project }) {
   return (
     <article className="case">
@@ -55,7 +62,12 @@ export default function Overlay({ panel, open }: Props) {
   const palette = panel === 'palette'
   const menu = panel === 'menu'
   const actions = [
-    ...sections.map((s) => ({ name: s.label, kind: 'Section', run: () => jump(s.id) })),
+    ...paletteSections.map((s) => ({
+      name: s.label,
+      kind: 'Section',
+      run: () => jump(s.id),
+      aliases: s.id === 'feedback' ? 'feedback testimonials reviews' : s.id,
+    })),
     ...projects.map((p) => ({ name: p.name, kind: 'Project', run: () => open(p) })),
     ...(profile.email
       ? [
@@ -92,7 +104,12 @@ export default function Overlay({ panel, open }: Props) {
           },
         ]
       : []),
-  ].filter((a) => (a.name + ' ' + a.kind).toLowerCase().includes(query.toLowerCase().trim()))
+  ].filter((a) =>
+    [a.name, a.kind, 'aliases' in a ? a.aliases : '']
+      .join(' ')
+      .toLowerCase()
+      .includes(query.toLowerCase().trim()),
+  )
   useEffect(() => {
     const el = dialog.current!
     el.showModal()

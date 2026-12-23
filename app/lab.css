@@ -9,11 +9,6 @@
   margin: 0;
   flex-shrink: 0;
 }
-/* Keep the floating assistant clear of the frequency and copy controls. */
-header:has(nav a[href='#lab'][aria-current]) ~ .ask-float {
-  opacity: 0;
-  visibility: hidden;
-}
 #lab {
   padding-top: clamp(46px, 5vw, 80px);
 }

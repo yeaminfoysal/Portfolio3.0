@@ -30,3 +30,20 @@ test('swiping over the sculpture preserves vertical page scrolling', async ({ pa
   await swipe(0, -160)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40)
 })
+
+test('swiping between recommendations leaves vertical scrolling available', async ({ page }) => {
+  await page.goto('/#feedback')
+  const frame = page.locator('.review-frame')
+  await expect(frame).toBeInViewport()
+  await expect(frame).toHaveCSS('opacity', '1')
+  const client = await page.context().newCDPSession(page)
+  const box = await frame.boundingBox()
+  if (!box) throw new Error('Missing recommendation')
+  const x = box.x + box.width * 0.75
+  const y = box.y + box.height * 0.4
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 120, y }] })
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(page.locator('.review-steps button').nth(1)).toHaveAttribute('aria-pressed', 'true')
+  await expect(frame).toHaveCSS('touch-action', 'pan-y pinch-zoom')
+})

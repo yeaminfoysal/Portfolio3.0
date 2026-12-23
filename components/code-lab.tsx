@@ -1,12 +1,17 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check, Copy, FileCode2, Pause, Play, RotateCcw, Waves, Dna, Flower2 } from 'lucide-react'
-import { useReducedMotion } from 'framer-motion'
 import { sketches } from '@/sketches'
 import { Heading } from './sections'
 
 const icons = [Waves, Dna, Flower2]
+const reducedMotion = '(prefers-reduced-motion: reduce)'
+function watchMotion(update: () => void) {
+  const query = window.matchMedia(reducedMotion)
+  query.addEventListener('change', update)
+  return () => query.removeEventListener('change', update)
+}
 const tokens =
   /(\b(?:const|function|return)\b|\b(?:Math|PI|sin|cos|wave|helix|bloom)\b|\b\d+(?:\.\d+)?\b)/g
 
@@ -179,7 +184,12 @@ export default function CodeLab({ sources }: { sources: string[] }) {
   const [index, setIndex] = useState(0)
   const [frequency, setFrequency] = useState(3)
   const [paused, setPaused] = useState(false)
-  const reduced = useReducedMotion()
+  // Match the exported HTML during hydration, then follow the device preference.
+  const reduced = useSyncExternalStore(
+    watchMotion,
+    () => window.matchMedia(reducedMotion).matches,
+    () => true,
+  )
   const code = sources[index].replace('k = 3', 'k = ' + frequency)
 
   return (
