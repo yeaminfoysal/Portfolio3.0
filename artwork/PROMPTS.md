@@ -6,7 +6,9 @@ These assets were generated with the built-in image generation tool. The PNG ori
 
 Square asset, transparent background. A single stunning luxury CGI sculpture in the shape of a voluptuous tubular trefoil knot, with three flowing open loops interweaving in three dimensions and an elegant asymmetric diagonal silhouette. Made of a continuous thick winding ribbon of extremely polished mirror liquid silver chrome melting into a ribbon of translucent, deeply saturated electric sapphire blue glass. Substantial chunky rounded curves, ice blue refraction, a few intricate flowing striations, crisp long white strip light reflections against black mirror reflections, vivid blue caustics. A mix of fluid chrome silver and sapphire blue in equal amounts. Hyperrealistic dramatic 3D render, abstract industrial art for a premium dark website. Slight oblique front view. The entire object is centered and fills 90% of the image with every edge visible and a little transparent margin. No extra elements, no floor, no cast shadow, no lettering, no logos, no frame, no text.
 
-The original knot remains in the social preview. The current banner uses the Three.js YF emblem in `components/emblem.ts`. The transparent WebP posters in `public/hero.webp` and `public/hero-small.webp` are renders of its opening frame at 1200 and 640 pixels respectively.
+The original knot image appears in the social preview. The banner uses renders of the first frame from `components/knot.ts`. Run `node scripts/render-hero.mjs` with Playwright Chromium installed to refresh `public/hero.webp` and `public/hero-small.webp` after changing the model, camera or shader.
+
+The alternate YF emblem posters in `artwork/emblem.webp` and `artwork/emblem-small.webp` are renders of the opening frame from `components/emblem.ts` at 1200 and 640 pixels respectively.
 
 ## forma.png
 

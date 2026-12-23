@@ -156,7 +156,7 @@ function Track({ secondary = false }: { secondary?: boolean }) {
 }
 
 // Split the same ellipse around the WebGL canvas so the comet disappears
-// behind the emblem on the far half of its orbit.
+// behind the knot on the far half of its orbit.
 export function Orbits({ front = false }: { front?: boolean }) {
   const clip = front ? 'near-orbit' : 'far-orbit'
   return (

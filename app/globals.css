@@ -385,12 +385,10 @@ h1 span,
 .hero-depth:before {
   content: '';
   position: absolute;
-  inset: 1%;
+  inset: 10%;
   border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 53% 45%, #106bff59, #032aa52e 43%, transparent 63%),
-    radial-gradient(circle, transparent 40%, #1654f32b 58%, transparent 70%);
-  filter: blur(12px);
+  background: #1046fe33;
+  filter: blur(75px);
   pointer-events: none;
 }
 .sculpture,
@@ -405,14 +403,11 @@ h1 span,
 .poster {
   object-fit: contain;
   pointer-events: none;
-  transition: opacity 0.5s;
-  filter: drop-shadow(0 24px 46px #00155754);
 }
 .webgl {
   touch-action: pan-y pinch-zoom;
   cursor: grab;
   opacity: 0;
-  transition: opacity 0.55s;
 }
 .webgl:active {
   cursor: grabbing;
@@ -458,14 +453,14 @@ h1 span,
   scale: 0.5;
 }
 .object-controls,
-.object-controls > span,
 .scroll-prompt {
   display: flex;
   align-items: center;
 }
 .object-controls {
   position: absolute;
-  bottom: -16px;
+  bottom: -22px;
+  width: max-content;
   color: #c3cde1;
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -475,48 +470,71 @@ h1 span,
   box-shadow: 0 0 12px 6px #05091999;
   backdrop-filter: blur(6px);
 }
-.object-controls > span {
-  display: block;
-}
-.object-controls svg {
+.object-controls > span svg {
   display: inline-block;
   vertical-align: middle;
   margin-right: 5px;
 }
 .object-controls button {
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition: 0.2s;
-}
-.object-controls button:hover {
-  color: white;
-  background: #ffffff18;
-}
-.object-controls button svg {
-  margin: 0;
-}
-.object-controls button.mesh-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 118px;
-  height: 37px;
-  border-radius: 24px;
-  background: linear-gradient(#99b6ff18, #274ec916);
-  color: #c3d8ff;
-  border-color: #91adff3b;
-  font: 500 11px var(--mono);
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid #91adff61;
+  border-radius: 99px;
+  background: #101a32;
+  color: #fff;
+  transition: transform 0.18s, box-shadow 0.2s, border-color 0.2s;
 }
-.object-controls .mesh-toggle:hover,
+.object-controls .mesh-toggle {
+  padding: 0 13px 0 16px;
+  background: linear-gradient(#234eac, #12317b);
+  border-color: #709eff;
+  box-shadow: inset 0 1px #c6e5ff57, 0 4px 18px #1256ff36;
+  font: 700 14px 'Manrope Variable', sans-serif;
+  letter-spacing: -0.01em;
+}
+.mesh-switch {
+  width: 32px;
+  height: 18px;
+  padding: 3px;
+  margin-left: 2px;
+  background: #071534;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #b1ccff91;
+  transition: background-color 0.2s;
+}
+.mesh-switch::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s, background-color 0.2s;
+}
 .object-controls .mesh-toggle[aria-pressed='true'] {
-  color: #ecfaff;
-  border-color: #63b4ff91;
-  box-shadow:
-    inset 0 1px #b4caff36,
-    0 0 22px #3c7aff2b;
+  background: linear-gradient(#295feb, #163db3);
+  border-color: #75e4ff;
+}
+.mesh-toggle[aria-pressed='true'] .mesh-switch {
+  background: #8af2ff;
+}
+.mesh-toggle[aria-pressed='true'] .mesh-switch::before {
+  background: #062056;
+  transform: translateX(14px);
+}
+@media (hover: hover) {
+  .object-controls button:hover {
+    transform: translateY(-2px);
+    border-color: #cbe8ff;
+    box-shadow: inset 0 1px #e3f4ff80, 0 4px 22px #357aff70;
+  }
+}
+.object-controls button:active {
+  transform: scale(0.96);
 }
 .code-orbit {
   position: absolute;
@@ -528,10 +546,10 @@ h1 span,
   position: absolute;
   display: grid;
   place-items: center;
-  width: clamp(38px, 3.7vw, 58px);
+  width: clamp(44px, 4.3vw, 66px);
   aspect-ratio: 1;
-  top: 13%;
-  left: 3%;
+  top: 18%;
+  left: 5%;
   rotate: var(--angle);
   background: linear-gradient(140deg, #a3c5ff42, #244b9d50 44%, #0e2149a3 70%, #92b5ff35);
   border: 1px solid #b6dcff56;
@@ -551,8 +569,8 @@ h1 span,
   --angle: 13deg;
   width: clamp(38px, 3.65vw, 58px);
   left: auto;
-  top: 74%;
-  right: 0;
+  top: 63%;
+  right: 2%;
 }
 @keyframes bob {
   0%,
@@ -737,15 +755,15 @@ h1 span,
     text-align: left;
   }
   .code-orbit i {
-    width: 35px;
-    left: 4%;
-    top: 10%;
+    width: 40px;
+    left: 8%;
+    top: 15%;
   }
   .code-orbit i + i {
-    width: 31px;
-    right: 2%;
+    width: 34px;
+    right: 3%;
     left: auto;
-    top: 75%;
+    top: 60%;
   }
   h1 {
     font-size: clamp(56px, 15vw, 92px);
@@ -783,10 +801,6 @@ h1 span,
     gap: 7px;
     white-space: nowrap;
   }
-  .object-controls button.mesh-toggle {
-    width: 103px;
-    font-size: 10px;
-  }
   .desktop-only {
     display: none;
   }
@@ -816,6 +830,30 @@ h1 span,
     gap: 8px;
   }
 }
+@media (max-width: 500px), (min-width: 761px) and (max-width: 900px) {
+  .object-controls {
+    display: grid;
+    grid-template-columns: auto auto;
+    bottom: -48px;
+    gap: 10px;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .object-controls > span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+}
+@media (max-width: 500px) {
+  .hero-layout {
+    padding-bottom: 92px;
+  }
+  .object-controls {
+    bottom: -65px;
+  }
+}
 @media (max-width: 400px) {
   .hero-layout {
     width: 94%;
@@ -827,6 +865,15 @@ h1 span,
   }
   .hero-stage {
     width: 90%;
+  }
+}
+@media (max-width: 380px) {
+  /* Leave space for the floating assistant beside the rotation controls. */
+  .object-controls {
+    padding-right: max(0px, 360px - 100vw);
+  }
+  .mesh-toggle svg {
+    display: none;
   }
 }
 @media (max-width: 350px) {

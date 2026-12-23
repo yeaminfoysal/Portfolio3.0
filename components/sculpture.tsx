@@ -3,7 +3,18 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import { createEmblem, type Aim } from './emblem'
+import type { Mesh, ShaderMaterial } from 'three'
+import {
+  createKnot,
+  fragment,
+  knotCamera,
+  knotRotation,
+  rotateKnot,
+  updateMesh,
+  vertex,
+  type Aim,
+} from './knot'
+// import { createEmblem, type Aim as EmblemAim } from './emblem'
 
 interface Props {
   paused: boolean
@@ -25,12 +36,48 @@ class Boundary extends Component<{ children: ReactNode; onFail: Props['onFail'] 
   }
 }
 
-function Emblem({
+function Knot({
   paused,
   wireframe,
   aim,
   onReady,
 }: Pick<Props, 'paused' | 'wireframe' | 'onReady'> & { aim: React.RefObject<Aim> }) {
+  const knot = useRef<Mesh>(null)
+  const material = useRef<ShaderMaterial>(null)
+  const geometry = useMemo(() => createKnot(), [])
+  const uniforms = useMemo(() => ({ meshMix: { value: 0 } }), [])
+  const clock = useRef(0)
+  const started = useRef(false)
+  useFrame((_, delta) => {
+    if (!knot.current) return
+    const dt = started.current ? Math.min(delta, 0.05) : 0
+    if (!paused) clock.current += dt
+    if (material.current) updateMesh(material.current.uniforms.meshMix, wireframe, dt)
+    rotateKnot(knot.current.rotation, aim.current, dt, clock.current)
+    if (!started.current) {
+      started.current = true
+      onReady(true)
+    }
+  })
+  return (
+    <mesh geometry={geometry} ref={knot} rotation={knotRotation}>
+      <shaderMaterial
+        ref={material}
+        uniforms={uniforms}
+        vertexShader={vertex}
+        fragmentShader={fragment}
+      />
+    </mesh>
+  )
+}
+
+/* Alternate YF banner. Enable the renderer in emblem.ts alongside this component.
+function Emblem({
+  paused,
+  wireframe,
+  aim,
+  onReady,
+}: Pick<Props, 'paused' | 'wireframe' | 'onReady'> & { aim: React.RefObject<EmblemAim> }) {
   const emblem = useMemo(() => createEmblem(), [])
   const started = useRef(false)
   useEffect(() => emblem.dispose, [emblem])
@@ -43,6 +90,7 @@ function Emblem({
   })
   return <primitive object={emblem.root} />
 }
+*/
 
 export default function Sculpture({ paused, wireframe, onReady, onFail }: Props) {
   const box = useRef<HTMLDivElement>(null)
@@ -100,13 +148,14 @@ export default function Sculpture({ paused, wireframe, onReady, onFail }: Props)
           frameloop={active ? 'always' : 'never'}
           gl={{ alpha: true, antialias: true }}
           dpr={dpr}
-          camera={{ position: [0, 0, 12.6], fov: 36 }}
+          camera={knotCamera}
           onCreated={({ gl }) => {
             gl.domElement.addEventListener('webglcontextlost', () => onFail(true), { once: true })
           }}
         >
           <PerformanceMonitor bounds={() => [32, 55]} onDecline={() => setDpr(1)} />
-          <Emblem aim={aim} onReady={onReady} paused={paused} wireframe={wireframe} />
+          <Knot aim={aim} onReady={onReady} paused={paused} wireframe={wireframe} />
+          {/* <Emblem aim={aim} onReady={onReady} paused={paused} wireframe={wireframe} /> */}
         </Canvas>
       </Boundary>
     </div>

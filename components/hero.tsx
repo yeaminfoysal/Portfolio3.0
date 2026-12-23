@@ -11,7 +11,6 @@ import {
   Play,
   Braces,
   CodeXml,
-  Box,
   Grid3X3,
   Terminal,
 } from 'lucide-react'
@@ -95,9 +94,9 @@ export default function Hero() {
                 <source media="(max-width: 760px)" srcSet="/hero-small.webp" />
                 <Image
                   src="/hero.webp"
-                  width={1200}
-                  height={1200}
-                  alt="The silver and sapphire YF monogram suspended inside two rotating rings"
+                  width={1080}
+                  height={1080}
+                  alt="A trefoil knot of liquid chrome and sapphire glass"
                   loading="eager"
                   fetchPriority="high"
                   className="poster"
@@ -133,18 +132,18 @@ export default function Hero() {
               </span>
               <button
                 className="mesh-toggle"
-                aria-label="Wireframe"
                 aria-pressed={wireframe}
                 onClick={() => setWireframe((value) => !value)}
               >
-                {wireframe ? <Box size={15} /> : <Grid3X3 size={15} />}
-                {wireframe ? 'Solid' : 'Wireframe'}
+                <Grid3X3 size={17} aria-hidden />
+                Wireframe
+                <span className="mesh-switch" aria-hidden />
               </button>
               <button
                 onClick={() => setPaused((v) => !v)}
                 aria-label={paused ? 'Resume rotation' : 'Pause rotation'}
               >
-                {paused ? <Play size={12} /> : <Pause size={12} />}
+                {paused ? <Play size={15} /> : <Pause size={15} />}
               </button>
             </div>
           )}

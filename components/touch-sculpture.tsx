@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import type { DrawMessage } from './emblem.worker'
+import type { DrawMessage } from './knot.worker'
+// import type { DrawMessage } from './emblem.worker'
 
 type Props = {
   paused: boolean
@@ -21,7 +22,8 @@ export function TouchSculpture({ paused, wireframe, onReady, onFallback }: Props
     const canvas = document.createElement('canvas')
     let thread: Worker
     try {
-      thread = new Worker(new URL('./emblem.worker.ts', import.meta.url), { type: 'module' })
+      thread = new Worker(new URL('./knot.worker.ts', import.meta.url), { type: 'module' })
+      // thread = new Worker(new URL('./emblem.worker.ts', import.meta.url), { type: 'module' })
     } catch {
       onFallback(true)
       return
@@ -71,7 +73,7 @@ export function TouchSculpture({ paused, wireframe, onReady, onFallback }: Props
       onPointerDown={(e) => {
         if (!e.isPrimary) return
         drag.current = e.clientX
-        worker.current?.postMessage({ dragging: true })
+        // worker.current?.postMessage({ dragging: true })
         e.currentTarget.setPointerCapture(e.pointerId)
       }}
       onPointerMove={(e) => {
@@ -81,7 +83,7 @@ export function TouchSculpture({ paused, wireframe, onReady, onFallback }: Props
       }}
       onLostPointerCapture={() => {
         drag.current = null
-        worker.current?.postMessage({ dragging: false })
+        // worker.current?.postMessage({ dragging: false })
       }}
     />
   )

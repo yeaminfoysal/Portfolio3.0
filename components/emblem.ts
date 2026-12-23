@@ -1,3 +1,4 @@
+/* Alternate YF banner, disabled while the trefoil knot is active.
 import {
   AdditiveBlending,
   BoxGeometry,
@@ -326,3 +327,4 @@ export function createEmblem(compact = false) {
   }
   return { root, update, dispose, meshMix }
 }
+*/

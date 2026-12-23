@@ -13,7 +13,7 @@ export function Tilt({ children, className = '', reveal = true }: HoverProps & {
   const lightY = useMotionValue(50)
   const rotateX = useSpring(x, { stiffness: 220, damping: 24 })
   const rotateY = useSpring(y, { stiffness: 220, damping: 24 })
-  const glare = useMotionTemplate`radial-gradient(340px circle at ${lightX}% ${lightY}%, #adcaff2b, transparent 80%)`
+  const glare = useMotionTemplate`radial-gradient(220px circle at ${lightX}% ${lightY}%, #4b8bff42, #2464eb20 48%, transparent)`
   function move(e: PointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()

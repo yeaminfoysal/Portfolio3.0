@@ -1,3 +1,4 @@
+/* Alternate YF banner, disabled while the trefoil knot is active.
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three'
 import { createEmblem } from './emblem'
 
@@ -59,3 +60,4 @@ self.onmessage = ({ data }: MessageEvent<DrawMessage>) => {
   visible = data.visible ?? visible
   if (!frame && visible && renderer) frame = requestAnimationFrame(render)
 }
+*/
