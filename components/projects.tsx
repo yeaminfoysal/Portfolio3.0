@@ -47,7 +47,7 @@ export default function Projects({ open }: { open: (project: Project) => void })
   return (
     <section className="section wrap" id="projects" data-reveal>
       <div className="project-heading">
-        <Heading index="01" label="Selected work" title="Web projects" />
+        <Heading index="02" label="Selected work" title="Web projects" />
         <div data-enter>
           <Branches />
         </div>

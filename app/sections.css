@@ -105,33 +105,15 @@ h3 {
   background: linear-gradient(90deg, transparent, #b7d5ff3b, transparent);
   pointer-events: none;
 }
-.glass:hover,
 .glass:focus-within {
   border-color: #84acff66;
 }
-.glass::after,
 .glare {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s;
-}
-.glass::after {
-  content: '';
-  z-index: -1;
-  background: linear-gradient(125deg, #2352aa59, #112f7052);
-}
-.glare {
-  mix-blend-mode: screen;
-}
-.glass:has(:focus-visible)::after {
-  opacity: 1;
-}
-@media (hover: hover) {
-  .tilt-space:hover .glass::after {
-    opacity: 1;
-  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tilt-space:hover .glare {

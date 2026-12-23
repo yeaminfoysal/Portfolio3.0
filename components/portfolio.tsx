@@ -18,7 +18,7 @@ import Overlay, { type Panel } from '@/components/overlay'
 const PageMotion = dynamic(() => import('@/components/page-motion'), { ssr: false })
 
 const navItems = sections.filter(({ id }) =>
-  ['home', 'projects', 'lab', 'about', 'stack', 'experience'].includes(id),
+  ['home', 'about', 'projects', 'lab', 'stack', 'experience'].includes(id),
 )
 const navGroup: Record<string, string> = {
   stats: 'home',
@@ -113,9 +113,9 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
         <main>
           <Hero />
           <Statistics />
+          <About />
           <Projects open={setPanel} />
           {children}
-          <About />
           <TechStack />
           <Services />
           <Background />

@@ -195,7 +195,7 @@ export default function CodeLab({ sources }: { sources: string[] }) {
   return (
     <section id="lab" className="section wrap" data-reveal>
       <div className="lab-heading">
-        <Heading index="02" label="Creative coding" title="Code Lab" />
+        <Heading index="03" label="Creative coding" title="Code Lab" />
         <p data-enter className="muted">
           A few lines of JavaScript draw each of these shapes. Change the frequency to see how the curves
           respond.

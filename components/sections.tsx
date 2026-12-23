@@ -71,7 +71,7 @@ function Location() {
 export function About() {
   return (
     <section id="about" className="section wrap" data-reveal>
-      <Heading index="03" label="About" title="A little about me" />
+      <Heading index="01" label="About" title="A little about me" />
       <div className={profile.portrait ? 'bento with-portrait' : 'bento'}>
         {profile.portrait && (
           <Tilt className="portrait">

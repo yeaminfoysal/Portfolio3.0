@@ -243,9 +243,9 @@ export const recommendations = [
 export const sections = [
   { id: 'home', label: 'Home' },
   { id: 'stats', label: 'Statistics' },
+  { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'lab', label: 'Code Lab' },
-  { id: 'about', label: 'About' },
   { id: 'stack', label: 'Tech stack' },
   { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
