@@ -3,7 +3,18 @@
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { ArrowDown, ArrowUpRight, MoveHorizontal, Pause, Play } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUpRight,
+  MoveHorizontal,
+  Pause,
+  Play,
+  Braces,
+  CodeXml,
+  Box,
+  Grid3X3,
+  Terminal,
+} from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import { profile } from '@/content/portfolio'
 import { Magnetic } from './motion'
@@ -15,6 +26,7 @@ export default function Hero() {
   const reduced = useReducedMotion()
   const [ready, setReady] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [wireframe, setWireframe] = useState(false)
   const [failed, setFailed] = useState(false)
   const [enabled, setEnabled] = useState(false)
   const [worker, setWorker] = useState(false)
@@ -51,9 +63,9 @@ export default function Hero() {
       <div className="sky" aria-hidden="true" />
       <div className="wrap hero-layout">
         <div className="hero-copy">
-          <p className="kicker">
-            <span />
-            Personal Portfolio
+          <p className="kicker prompt">
+            <Terminal size={19} aria-hidden />
+            <b>Design + Engineering</b>
           </p>
           <h1 className={profile.name.length > 4 ? 'long-name' : ''}>
             Hi, I’m <span>{profile.name}.</span>
@@ -68,7 +80,7 @@ export default function Hero() {
             </Magnetic>
           </div>
         </div>
-        <div className="hero-stage">
+        <div className="hero-stage" data-paused={paused}>
           <div className="hero-depth">
             <div className="orbit-plane" aria-hidden>
               <div className="orbit">
@@ -96,11 +108,24 @@ export default function Hero() {
                 />
               </picture>
               {!reduced && worker && !fallback && (
-                <TouchSculpture paused={paused} onReady={setReady} onFallback={setFallback} />
+                <TouchSculpture
+                  paused={paused}
+                  wireframe={wireframe}
+                  onReady={setReady}
+                  onFallback={setFallback}
+                />
               )}
               {enabled && !failed && !reduced && (!worker || fallback) && (
-                <Sculpture paused={paused} onReady={setReady} onFail={setFailed} />
+                <Sculpture paused={paused} wireframe={wireframe} onReady={setReady} onFail={setFailed} />
               )}
+            </div>
+            <div className="code-orbit" aria-hidden>
+              <i>
+                <CodeXml strokeWidth={1.7} />
+              </i>
+              <i>
+                <Braces strokeWidth={1.75} />
+              </i>
             </div>
           </div>
           {live && (
@@ -109,6 +134,15 @@ export default function Hero() {
                 <MoveHorizontal size={16} /> <span className="desktop-only">Drag</span>
                 <span className="touch-only">Swipe</span> to rotate
               </span>
+              <button
+                className="mesh-toggle"
+                aria-label="Wireframe"
+                aria-pressed={wireframe}
+                onClick={() => setWireframe((value) => !value)}
+              >
+                {wireframe ? <Box size={15} /> : <Grid3X3 size={15} />}
+                {wireframe ? 'Solid' : 'Wireframe'}
+              </button>
               <button
                 onClick={() => setPaused((v) => !v)}
                 aria-label={paused ? 'Resume rotation' : 'Pause rotation'}

@@ -1,10 +1,11 @@
 import { Mesh, PerspectiveCamera, Scene, ShaderMaterial, WebGLRenderer } from 'three'
-import { createKnot, fragment, rotateKnot, vertex } from './knot'
+import { createKnot, fragment, rotateKnot, updateMesh, vertex } from './knot'
 
 export type DrawMessage = {
   canvas?: OffscreenCanvas
   size?: number
   paused?: boolean
+  wireframe?: boolean
   visible?: boolean
   drag?: number
 }
@@ -19,6 +20,8 @@ let elapsed = 0,
   frame = 0,
   settleUntil = 0
 const aim = { x: 0, y: 0, spin: 0 }
+const meshMix = { value: 0 }
+let wireframe = false
 const scene = new Scene()
 const camera = new PerspectiveCamera(36, 1, 0.1, 100)
 camera.position.z = 12.6
@@ -29,13 +32,16 @@ function render(now: number) {
   const dt = Math.min((now - last) / 1000, 0.05)
   last = now
   if (!paused) elapsed += dt
+  updateMesh(meshMix, wireframe, dt)
   rotateKnot(object.rotation, aim, dt, elapsed)
   renderer.render(scene, camera)
   if (!ready) {
     self.postMessage('ready')
     ready = true
   }
-  if (!paused || now < settleUntil) frame = requestAnimationFrame(render)
+  if (!paused || now < settleUntil || meshMix.value !== Number(wireframe)) {
+    frame = requestAnimationFrame(render)
+  }
 }
 
 self.onmessage = ({ data }: MessageEvent<DrawMessage>) => {
@@ -45,7 +51,7 @@ self.onmessage = ({ data }: MessageEvent<DrawMessage>) => {
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true })
     object = new Mesh(
       createKnot(true),
-      new ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment }),
+      new ShaderMaterial({ uniforms: { meshMix }, vertexShader: vertex, fragmentShader: fragment }),
     )
     object.rotation.set(0.1, -0.14, 0.52)
     scene.add(object)
@@ -56,6 +62,7 @@ self.onmessage = ({ data }: MessageEvent<DrawMessage>) => {
     settleUntil = performance.now() + 850
   }
   paused = data.paused ?? paused
+  wireframe = data.wireframe ?? wireframe
   visible = data.visible ?? visible
   if (!frame && visible && renderer) frame = requestAnimationFrame(render)
 }

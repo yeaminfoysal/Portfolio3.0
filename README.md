@@ -25,4 +25,6 @@ Set `NEXT_PUBLIC_SITE_URL` to the final origin including https in the hosting bu
 
 ## Artwork
 
+The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers share the shader for both the solid surface and its wireframe view. The interactive Code Lab displays the actual drawing functions from `sketches/`. Each function takes a position and layer between 0 and 1, a time in radians, and a frequency. The static build embeds its source code with the page.
+
 The original monogram, dashboard graphic, particle system and interactive trefoil are built with SVG, Canvas, and Three.js. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for the source images. The live shader approximates refraction with studio reflections. The static art remains visible with reduced motion or unavailable WebGL.

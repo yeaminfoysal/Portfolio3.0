@@ -3,7 +3,7 @@
 export const profile = {
   name: 'YF',
   role: 'Design & Development Portfolio',
-  intro: 'I design and build digital experiences with a focus on clarity, motion, and detail.',
+  intro: 'I build interactive websites with code, motion, and real-time 3D graphics.',
   about:
     'I like the space between design and code. I sketch interfaces, build them in the browser, and refine the small interactions that make a page feel natural.',
   interests: 'Exploring light, glass, and motion on the web.',
@@ -21,6 +21,7 @@ export const profile = {
 export const sections = [
   { id: 'home', label: 'Home' },
   { id: 'projects', label: 'Projects' },
+  { id: 'lab', label: 'Code Lab' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
@@ -164,6 +165,14 @@ export const questions = [
       .filter(Boolean)
       .join(' '),
     section: 'contact',
+  },
+  {
+    prompt: 'How does the Code Lab work?',
+    keywords:
+      'lab animation animations javascript canvas generative code sketches sketch math helix wave bloom',
+    answer:
+      'Code Lab draws curves with JavaScript. Switch between Wave, Helix and Bloom, change the frequency, or pause the preview and copy the function.',
+    section: 'lab',
   },
   {
     prompt: 'What services do you offer?',

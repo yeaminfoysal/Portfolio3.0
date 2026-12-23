@@ -23,6 +23,9 @@ export function createKnot(compact = false) {
     sides = compact ? 48 : 80
   const tube = new TubeGeometry(curve, rings, 0.82, sides, true)
   const { position, uv } = tube.attributes
+  // Preserve the original parametric coordinates for the inspection grid.
+  // The sculpted surface repurposes uv for its material blend and occlusion.
+  tube.setAttribute('surface', uv.clone())
   const centers = Array.from({ length: 60 }, (_, i) => curve.getPointAt(i / 60))
   const p = new Vector3()
   for (let i = 0; i <= rings; i++) {
@@ -61,10 +64,13 @@ export function createKnot(compact = false) {
 }
 
 export const vertex = `
+attribute vec2 surface;
+varying vec2 vGrid;
 varying vec3 vN, vP;
 varying vec2 vUV;
 void main(){
   vUV=uv;
+  vGrid=surface;
   vN=normalMatrix*normal;
   vec4 view=modelViewMatrix*vec4(position,1.);
   vP=view.xyz;
@@ -74,6 +80,8 @@ void main(){
 // Analytic studio lights and a second, refracted environment sample give
 // a polished glass appearance without transmission buffers or an HDR fetch.
 export const fragment = `
+uniform float meshMix;
+varying vec2 vGrid;
 varying vec3 vN, vP;
 varying vec2 vUV;
 float panel(float x,float center,float width,float edge){
@@ -114,11 +122,29 @@ void main(){
   vec3 col=mix(blue,chrome,silver);
   col*=.24+.76*vUV.y;
   col+=vec3(.32,.54,.99)*pow(1.-facing,10.);
+  // Filter the grid in screen pixels so it stays clean along the silhouette.
+  if(meshMix>0.) {
+    vec2 grid=vGrid*vec2(108.,18.);
+    vec2 px=max(fwidth(grid),vec2(.0001));
+    vec2 d=abs(fract(grid-.5)-.5)/px;
+    float wire=(1.-smoothstep(.12,1.05,min(d.x,d.y)))
+        * (1.-smoothstep(.42,1.6,max(px.x,px.y)));
+    vec3 ink=mix(vec3(.04,.18,1.),vec3(.38,.92,1.),.24+.76*facing);
+    vec3 mesh=vec3(.002,.009,.052)+vec3(.01,.16,.75)*rim+ink*wire*(.42+.58*vUV.y);
+    float scan=vP.y+vP.x*.24+mix(-4.8,4.8,meshMix);
+    col=mix(col,mesh,smoothstep(-.13,.13,scan))
+        +vec3(.16,.76,1.)*(1.-smoothstep(.02,.2,abs(scan)));
+  }
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
 }`
 
 export type Aim = { x: number; y: number; spin: number }
+
+export function updateMesh(mix: { value: number }, enabled: boolean, dt: number) {
+  const step = dt * 1.4
+  mix.value = enabled ? Math.min(1, mix.value + step) : Math.max(0, mix.value - step)
+}
 
 export function rotateKnot(r: Euler, a: Aim, dt: number, t: number) {
   r.x = MathUtils.damp(r.x, 0.1 + 0.2 * a.y + 0.15 * Math.sin(0.32 * t), 5, dt)

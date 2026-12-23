@@ -3,11 +3,12 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import type { Mesh } from 'three'
-import { createKnot, rotateKnot, vertex, fragment, type Aim } from './knot'
+import type { Mesh, ShaderMaterial } from 'three'
+import { createKnot, rotateKnot, updateMesh, vertex, fragment, type Aim } from './knot'
 
 interface Props {
   paused: boolean
+  wireframe: boolean
   onReady: (value: boolean) => void
   onFail: (value: boolean) => void
 }
@@ -27,17 +28,21 @@ class Boundary extends Component<{ children: ReactNode; onFail: Props['onFail'] 
 
 function Knot({
   paused,
+  wireframe,
   aim,
   onReady,
-}: Pick<Props, 'paused' | 'onReady'> & { aim: React.RefObject<Aim> }) {
+}: Pick<Props, 'paused' | 'wireframe' | 'onReady'> & { aim: React.RefObject<Aim> }) {
   const knot = useRef<Mesh>(null)
+  const material = useRef<ShaderMaterial>(null)
   const geometry = useMemo(() => createKnot(), [])
+  const uniforms = useMemo(() => ({ meshMix: { value: 0 } }), [])
   const clock = useRef(0)
   const started = useRef(false)
   useFrame((_, delta) => {
     if (!knot.current) return
     const dt = Math.min(delta, 0.05)
     if (!paused) clock.current += dt
+    if (material.current) updateMesh(material.current.uniforms.meshMix, wireframe, dt)
     rotateKnot(knot.current.rotation, aim.current, dt, clock.current)
     if (!started.current) {
       started.current = true
@@ -46,12 +51,17 @@ function Knot({
   })
   return (
     <mesh geometry={geometry} ref={knot} rotation={[0.1, -0.14, 0.42]}>
-      <shaderMaterial vertexShader={vertex} fragmentShader={fragment} />
+      <shaderMaterial
+        ref={material}
+        uniforms={uniforms}
+        vertexShader={vertex}
+        fragmentShader={fragment}
+      />
     </mesh>
   )
 }
 
-export default function Sculpture({ paused, onReady, onFail }: Props) {
+export default function Sculpture({ paused, wireframe, onReady, onFail }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const aim = useRef({ x: 0, y: 0, spin: 0 })
   const drag = useRef<number | null>(null)
@@ -109,7 +119,7 @@ export default function Sculpture({ paused, onReady, onFail }: Props) {
           }}
         >
           <PerformanceMonitor bounds={() => [32, 55]} onDecline={() => setDpr(1)} />
-          <Knot aim={aim} onReady={onReady} paused={paused} />
+          <Knot aim={aim} onReady={onReady} paused={paused} wireframe={wireframe} />
         </Canvas>
       </Boundary>
     </div>

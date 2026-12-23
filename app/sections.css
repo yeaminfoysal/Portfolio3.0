@@ -21,6 +21,44 @@ h2 {
 h2 span {
   color: #548aff;
 }
+h2 .word-clip,
+h2 .reveal-word {
+  display: inline-block;
+  color: inherit;
+  vertical-align: bottom;
+}
+.word-clip {
+  overflow: clip;
+  padding: 0.04em 0.08em 0.12em;
+  margin: -0.04em -0.08em -0.12em;
+}
+.word-clip:not(:last-child) {
+  margin-right: 0.12em;
+}
+.circuit {
+  display: block;
+  width: 100%;
+  height: clamp(36px, 4vw, 54px);
+  stroke: #1f345c;
+  stroke-width: 1.6px;
+  fill: none;
+  margin-bottom: 8px;
+}
+.signal-line {
+  stroke: #679fff;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 4px #246cff);
+}
+.signal-node {
+  fill: #bfefff;
+  stroke: #4a85ff;
+  filter: drop-shadow(0 0 5px #3d84ff);
+}
+@media (max-width: 767px) {
+  .circuit {
+    display: none;
+  }
+}
 h3,
 .project-info strong {
   display: flex;

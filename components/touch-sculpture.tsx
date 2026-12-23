@@ -5,13 +5,14 @@ import type { DrawMessage } from './knot.worker'
 
 type Props = {
   paused: boolean
+  wireframe: boolean
   onReady: (ready: boolean) => void
   onFallback: (failed: boolean) => void
 }
 
 // Give touch devices the same scene without compiling the shaders or
 // animating geometry on the thread that handles page scrolling.
-export function TouchSculpture({ paused, onReady, onFallback }: Props) {
+export function TouchSculpture({ paused, wireframe, onReady, onFallback }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const worker = useRef<Worker | null>(null)
   const drag = useRef<number | null>(null)
@@ -61,8 +62,8 @@ export function TouchSculpture({ paused, onReady, onFallback }: Props) {
     }
   }, [onFallback, onReady])
   useEffect(() => {
-    worker.current?.postMessage({ paused })
-  }, [paused])
+    worker.current?.postMessage({ paused, wireframe })
+  }, [paused, wireframe])
   return (
     <div
       className="webgl"
