@@ -216,26 +216,35 @@ export const education: Milestone = {
   sample: true,
 }
 
-export const recommendations = [
+export const testimonials = [
   {
     name: 'Mira Shah',
     role: 'Product Lead, Northline Software',
+    portrait: '/testimonials/mira.webp',
+    color: '#80b5ff',
     quote:
-      'YF noticed our customers were switching tabs just to compare two reports. A week later, we had a working split view. It’s the first thing I show in every demo.',
+      'Yeamin noticed our customers kept switching tabs to compare reports. A week later, we had a split view.',
+    highlight: 'It’s the first thing I show in every demo.',
     sample: true,
   },
   {
     name: 'Julian Park',
     role: 'Design Director, Forma Studio',
+    portrait: '/testimonials/julian.webp',
+    color: '#bf9dff',
     quote:
-      'We wanted the photography to lead. YF gave the images room to breathe and made the transition from a floor plan to a finished room feel effortless.',
+      'Open a house, flip through the photos, then go back. You’re exactly where you left off in the gallery.',
+    highlight: 'Yeamin got those little details right.',
     sample: true,
   },
   {
     name: 'Nadia Rahman',
     role: 'Engineering Manager, Pixelwave Systems',
+    portrait: '/testimonials/nadia.webp',
+    color: '#67e3d0',
     quote:
-      'YF brought a keyboard to our checkout review and walked us through the entire flow without a mouse. That changed how our team tests every release.',
+      'Yeamin walked us through checkout using only the keyboard. We caught an issue we’d missed for months.',
+    highlight: 'Now we do that before every release.',
     sample: true,
   },
 ]
@@ -250,7 +259,7 @@ export const sections = [
   { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
-  ...(recommendations.length ? [{ id: 'feedback', label: 'Recommendations' }] : []),
+  ...(testimonials.length ? [{ id: 'feedback', label: 'Testimonials' }] : []),
   { id: 'assistant', label: 'Ask YF' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -340,11 +349,11 @@ export const questions = [
     section: 'stats',
   },
   {
-    prompt: 'Can I read your recommendations?',
-    keywords: 'feedback reviews recommendations recommendation say testimonials references',
-    answer: recommendations.every((item) => item.sample)
-      ? 'The recommendations currently show sample feedback.'
-      : 'You can read feedback from people I’ve worked with in Recommendations.',
+    prompt: 'Can I read your testimonials?',
+    keywords: 'feedback reviews recommendations recommendation say testimonial testimonials references',
+    answer: testimonials.every((item) => item.sample)
+      ? 'The Testimonials section shows sample quotes and fictional profiles.'
+      : 'You can read feedback from people I’ve worked with in Testimonials.',
     section: 'feedback',
   },
 ].filter((q) => sections.some((s) => s.id === q.section))

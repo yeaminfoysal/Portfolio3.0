@@ -343,10 +343,6 @@ header:not(.scrolled) + .backdrop {
 .floating-cap {
   animation: suspend 5s ease-in-out infinite;
 }
-.turntable {
-  transform-origin: 180px 180px;
-  animation: turn 21s linear infinite;
-}
 footer {
   position: relative;
   isolation: isolate;

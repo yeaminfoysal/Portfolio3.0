@@ -16,7 +16,8 @@ Edit [content/portfolio.ts](content/portfolio.ts).
 - Replace entries in `projects` to personalize the six web project examples. The `group` field controls filtering. Set it to `Web apps`, `E-commerce` or `Websites`. Each card shows its `category`, `summary` and `tags`. Use a light accent for `color` so the label stays readable on dark cards.
 - Put 5:3 website screenshots in `public/projects/` and update `cover`, `alt` and the optional smaller `mobileCover`. Set `concept` to false for actual work. Add `website` and `source` for the live and repository links.
 - Replace the totals in `statistics` with whole numbers for clients, projects delivered, and coding hours. The site adds thousands separators and a plus sign. Set `statistics.sample` to `false` when all three totals are ready.
-- Edit the two positions in `experience`, the university entry in `education`, and the quotes in `recommendations`. Set each entry's `sample` to `false` after replacing it with verified information. Get permission to share each quote. Setting `profile.email` also enables a feedback link that opens the visitor's email app.
+- Edit the two positions in `experience` and the university entry in `education`. Set each entry's `sample` to `false` after replacing it with verified information.
+- The three entries in `testimonials` use fictional profiles and generated portraits. Replace the name, role, portrait, quote and highlighted closing sentence together. Get permission to share each quote and photo before setting `sample` to `false`. An empty list hides the section. Setting `profile.email` also enables a feedback link that opens the visitor's email app.
 - Change `profile.tools` to update the moving tech stack and the assistant together. The first half of the list runs left and the second runs right. Adjust the logo map in [components/technology.tsx](components/technology.tsx) for new brands. Unmapped tools get a code icon.
 - Update the suggested questions and keywords as needed. Use the palette with Ctrl+K on Windows or Command+K on macOS.
 
@@ -32,6 +33,6 @@ The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers shar
 
 The banner displays a rotating [Three.js trefoil knot](components/knot.ts). Drag or swipe to rotate it, pause it, or switch to wireframe. With reduced motion or unavailable WebGL, the banner shows a static image of the knot. The alternate YF emblem is commented out in the desktop and touch renderers. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for both sets of images.
 
-The technology marks come from Simple Icons and are bundled locally. The orbit trails, commit graph, service sketches, graduation cap, and quote graphic use inline SVG. The moving wave and rotating wireframes use Canvas 2D. Edit their geometry and speeds in [components/geometry.ts](components/geometry.ts).
+The technology marks come from Simple Icons and are bundled locally. The orbit trails, commit graph, service sketches and graduation cap use inline SVG. The moving wave and rotating wireframes use Canvas 2D. Edit their geometry and speeds in [components/geometry.ts](components/geometry.ts).
 
 Use **Pause ambient effects** in the footer or command palette to stop the decorative loops. The hero rotation, tech stack, and Code Lab have their own controls. The hero pause button also freezes its orbit and wave. With reduced motion enabled, the illustrations stay still, the technology rows wrap to show all items, and the statistics appear at their final values.

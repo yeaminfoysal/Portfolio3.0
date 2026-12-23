@@ -5,6 +5,7 @@
 @import './profile.css';
 @import './projects.css';
 @import './ambient.css';
+@import './testimonials.css';
 
 :root {
   --bg: #050508;

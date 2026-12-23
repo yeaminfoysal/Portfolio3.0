@@ -205,14 +205,6 @@ export default function PageMotion({ locked }: { locked: boolean }) {
             scrollTrigger: { trigger: '#education', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
           },
         )
-        const rings = document.querySelector('.quote-rings')
-        if (rings)
-          gsap.to(rings, {
-            rotation: 65,
-            transformOrigin: 'center',
-            ease: 'none',
-            scrollTrigger: { trigger: '#feedback', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-          })
         gsap.to('.contours', {
           yPercent: 18,
           ease: 'none',

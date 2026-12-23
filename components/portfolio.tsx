@@ -11,7 +11,8 @@ import Hero from '@/components/hero'
 import { About, Contact, Services } from '@/components/sections'
 import Projects from '@/components/projects'
 import { Statistics, TechStack } from '@/components/technology'
-import { Background, Feedback } from '@/components/background'
+import { Background } from '@/components/background'
+import Testimonials from '@/components/testimonials'
 import Assistant, { Sphere } from '@/components/assistant'
 import Overlay, { type Panel } from '@/components/overlay'
 
@@ -119,7 +120,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           <TechStack />
           <Services />
           <Background />
-          <Feedback />
+          <Testimonials />
           <Assistant openProject={setPanel} />
         </main>
         <Contact toggleEffects={toggleEffects} />

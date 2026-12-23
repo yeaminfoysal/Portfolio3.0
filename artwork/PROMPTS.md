@@ -10,6 +10,24 @@ The original knot image appears in the social preview. The banner uses renders o
 
 The alternate YF emblem posters in `artwork/emblem.webp` and `artwork/emblem-small.webp` are renders of the opening frame from `components/emblem.ts` at 1200 and 640 pixels respectively.
 
+## Testimonial portraits
+
+The three people and their quotes are fictional samples. The built-in image generator used the following shared brief followed by the individual subject description for each portrait. The site serves 800 × 800 WebP versions.
+
+> Use case: photorealistic-natural. A single premium photographic studio portrait for a fictional testimonial in a designer portfolio. Square image. Chest-up framing at eye level, camera a little further back than a headshot, entire head and hair visible with 12% headroom and both shoulders included, eyes around 42% image height. Centered subject. 85mm lens, beautiful soft diffused key light from upper right, cool subtle rim light, natural skin texture and realistic stray hairs, nuanced shadows, crisp eyes. Minimal, contemporary, editorial art direction, candid and welcoming. No type, no logos, no watermarks, no border, no objects, no UI.
+
+### `public/testimonials/mira.webp`
+
+> A fictional South Asian woman in her early thirties, Mira, an approachable product lead with warm brown skin, dark expressive eyes, a genuine open smile, long loose wavy black hair over one shoulder, small gold hoop earrings, tailored dark navy jacket and ivory crew neck. Soft periwinkle-blue studio background with a pool of deeper cornflower blue on the left. Face turned very slightly to the viewer’s right, making eye contact.
+
+### `public/testimonials/julian.webp`
+
+> A fictional Korean man in his mid thirties, Julian, a thoughtful design director with short side-parted softly swept dark hair, thin dark round glasses, a friendly smile and a charcoal crew neck sweater under a textured black overshirt. Desaturated lavender studio backdrop with a soft pool of deeper violet at the left edge. Shoulders angled slightly to the right, face toward the viewer.
+
+### `public/testimonials/nadia.webp`
+
+> A fictional Bangladeshi woman in her late thirties, Nadia, an engineering lead with deep brown eyes, brown skin, softly curled dark hair in a chin-length bob, a warm confident smile with smile lines, wearing an understated dark teal collared shirt and delicate silver studs. Muted aquamarine studio backdrop fading to deeper teal on one side. Facing forward with a slight natural tilt of the head.
+
 ## forma.png
 
 Landscape 3:2 photoreal editorial cover photo for a design portfolio. Dramatic low angle of a sculptural minimalist brutalist house with cantilevered warm ivory travertine slabs, a curved courtyard, a long dark glass strip and a wispy olive tree. Raking afternoon sunlight, sharp geometric shadows, soft grey sky, neutral beige limestone landscape. Frame filled with the architecture. No people, text, logos or frames.

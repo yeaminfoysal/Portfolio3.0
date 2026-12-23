@@ -67,7 +67,7 @@ export default function Overlay({ panel, open, toggleEffects }: Props) {
       name: s.label,
       kind: 'Section',
       run: () => jump(s.id),
-      aliases: s.id === 'feedback' ? 'feedback testimonials reviews' : s.id,
+      aliases: s.id === 'feedback' ? 'feedback recommendations reviews' : s.id,
     })),
     ...projects.map((p) => ({ name: p.name, kind: 'Project', run: () => open(p) })),
     ...(reduced

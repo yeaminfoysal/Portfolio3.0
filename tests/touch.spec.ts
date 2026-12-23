@@ -31,14 +31,14 @@ test('swiping over the sculpture preserves vertical page scrolling', async ({ pa
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40)
 })
 
-test('swiping between recommendations leaves vertical scrolling available', async ({ page }) => {
+test('swiping between testimonials leaves vertical scrolling available', async ({ page }) => {
   await page.goto('/#feedback')
   const frame = page.locator('.review-frame')
   await expect(frame).toBeInViewport()
   await expect(frame).toHaveCSS('opacity', '1')
   const client = await page.context().newCDPSession(page)
   const box = await frame.boundingBox()
-  if (!box) throw new Error('Missing recommendation')
+  if (!box) throw new Error('Missing testimonial')
   const x = box.x + box.width * 0.75
   const y = box.y + box.height * 0.4
   await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
