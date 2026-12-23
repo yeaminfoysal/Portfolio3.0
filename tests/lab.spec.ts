@@ -58,7 +58,7 @@ test('mobile lab remains usable without animation and redraws after a parameter 
   expect(await page.locator('.source pre').evaluate((p) => p.scrollWidth <= p.clientWidth)).toBe(true)
 })
 
-test('inspect the knot mesh on a paused model', async ({ page }) => {
+test('inspect the YF emblem mesh on a paused model', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('Pause rotation').click()
   const toggle = page.getByRole('button', { name: 'Wireframe' })

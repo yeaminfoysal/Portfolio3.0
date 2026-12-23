@@ -30,7 +30,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the final origin including https in the hosting bu
 
 The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers share the shader for both the solid surface and its wireframe view. The interactive Code Lab displays the actual drawing functions from `sketches/`. Each function takes a position and layer between 0 and 1, a time in radians, and a frequency. The static build embeds its source code with the page.
 
-The original monogram, dashboard graphic, particle system and interactive trefoil are built with SVG, Canvas, and Three.js. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for the source images. The live shader approximates refraction with studio reflections. The static art remains visible with reduced motion or unavailable WebGL.
+The interactive banner uses the same [letter outlines](components/geometry.ts) as the navigation mark. [The Three.js scene](components/emblem.ts) adds polished edges, counter-rotating rings and moving highlights. Drag or swipe to inspect the emblem. Release to let it turn back toward you, or pause to hold the angle. With reduced motion or unavailable WebGL, the banner shows a static render of the opening frame. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for the artwork sources.
 
 The technology marks come from Simple Icons and are bundled locally. The orbit trails, commit graph, service sketches, graduation cap, and quote graphic use inline SVG. The moving wave and rotating wireframes use Canvas 2D. Edit their geometry and speeds in [components/geometry.ts](components/geometry.ts).
 

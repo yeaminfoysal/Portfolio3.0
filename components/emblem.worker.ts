@@ -1,5 +1,5 @@
-import { Mesh, PerspectiveCamera, Scene, ShaderMaterial, WebGLRenderer } from 'three'
-import { createKnot, fragment, rotateKnot, updateMesh, vertex } from './knot'
+import { PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import { createEmblem } from './emblem'
 
 export type DrawMessage = {
   canvas?: OffscreenCanvas
@@ -8,19 +8,18 @@ export type DrawMessage = {
   wireframe?: boolean
   visible?: boolean
   drag?: number
+  dragging?: boolean
 }
 
 let renderer: WebGLRenderer
-let object: Mesh
+const emblem = createEmblem(true)
 let visible = true,
   paused = false,
   ready = false
-let elapsed = 0,
-  last = 0,
+let last = 0,
   frame = 0,
   settleUntil = 0
-const aim = { x: 0, y: 0, spin: 0 }
-const meshMix = { value: 0 }
+const aim = { x: 0, y: 0, spin: 0, dragging: false }
 let wireframe = false
 const scene = new Scene()
 const camera = new PerspectiveCamera(36, 1, 0.1, 100)
@@ -31,15 +30,13 @@ function render(now: number) {
   if (!visible || !renderer) return
   const dt = Math.min((now - last) / 1000, 0.05)
   last = now
-  if (!paused) elapsed += dt
-  updateMesh(meshMix, wireframe, dt)
-  rotateKnot(object.rotation, aim, dt, elapsed)
+  emblem.update(aim, dt, paused, wireframe)
   renderer.render(scene, camera)
   if (!ready) {
     self.postMessage('ready')
     ready = true
   }
-  if (!paused || now < settleUntil || meshMix.value !== Number(wireframe)) {
+  if (!paused || now < settleUntil || emblem.meshMix.value !== Number(wireframe)) {
     frame = requestAnimationFrame(render)
   }
 }
@@ -49,14 +46,10 @@ self.onmessage = ({ data }: MessageEvent<DrawMessage>) => {
     const canvas = data.canvas
     canvas.addEventListener('webglcontextlost', () => self.postMessage('fallback'))
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true })
-    object = new Mesh(
-      createKnot(true),
-      new ShaderMaterial({ uniforms: { meshMix }, vertexShader: vertex, fragmentShader: fragment }),
-    )
-    object.rotation.set(0.1, -0.14, 0.52)
-    scene.add(object)
+    scene.add(emblem.root)
   }
   if (data.size) renderer.setSize(data.size, data.size, false)
+  aim.dragging = data.dragging ?? aim.dragging
   if (data.drag) {
     aim.spin += data.drag * 0.012
     settleUntil = performance.now() + 850

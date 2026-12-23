@@ -1,7 +1,7 @@
 // Edit this module to personalize the site and its local assistant.
 // Leave unknown links empty. Only configured destinations are shown.
 export const profile = {
-  name: 'YF',
+  name: 'Yeamin Foysal',
   role: 'Design & Development Portfolio',
   intro: 'I build interactive websites with code, motion, and real-time 3D graphics.',
   about:

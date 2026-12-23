@@ -1,9 +1,7 @@
 import { useId } from 'react'
+import { markOutlines } from './geometry'
 
-const letters = [
-  'M0 3h11l6.9 14.4L31.8 3H45L22 26.3 18.3 41H8l4.2-16z',
-  'M48 3H66l-2.1 8.7H44L42.4 18H59l-2 8.4H40.2L36.6 41h-10L32 19.3z',
-]
+const letters = markOutlines.map((points) => 'M' + points.join('L') + 'Z')
 
 export default function Mark({ width = 54 }: { width?: number }) {
   const id = useId()

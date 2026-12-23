@@ -289,9 +289,12 @@ h1 {
   letter-spacing: -0.073em;
 }
 h1.long-name {
-  font-size: clamp(58px, 6.8vw, 102px);
+  font-size: min(6.5vw, 98px);
   white-space: normal;
   overflow-wrap: anywhere;
+}
+h1.long-name span {
+  display: block;
 }
 h1 span,
 .contact-copy h2 span {
@@ -382,10 +385,12 @@ h1 span,
 .hero-depth:before {
   content: '';
   position: absolute;
-  inset: 10%;
+  inset: 1%;
   border-radius: 50%;
-  background: #1046fe33;
-  filter: blur(75px);
+  background:
+    radial-gradient(ellipse at 53% 45%, #106bff59, #032aa52e 43%, transparent 63%),
+    radial-gradient(circle, transparent 40%, #1654f32b 58%, transparent 70%);
+  filter: blur(12px);
   pointer-events: none;
 }
 .sculpture,
@@ -399,8 +404,6 @@ h1 span,
 }
 .poster {
   object-fit: contain;
-  scale: 0.886;
-  rotate: 5deg;
   pointer-events: none;
   transition: opacity 0.5s;
   filter: drop-shadow(0 24px 46px #00155754);
@@ -525,10 +528,10 @@ h1 span,
   position: absolute;
   display: grid;
   place-items: center;
-  width: clamp(44px, 4.3vw, 66px);
+  width: clamp(38px, 3.7vw, 58px);
   aspect-ratio: 1;
-  top: 18%;
-  left: 5%;
+  top: 13%;
+  left: 3%;
   rotate: var(--angle);
   background: linear-gradient(140deg, #a3c5ff42, #244b9d50 44%, #0e2149a3 70%, #92b5ff35);
   border: 1px solid #b6dcff56;
@@ -548,8 +551,8 @@ h1 span,
   --angle: 13deg;
   width: clamp(38px, 3.65vw, 58px);
   left: auto;
-  top: 63%;
-  right: 2%;
+  top: 74%;
+  right: 0;
 }
 @keyframes bob {
   0%,
@@ -734,20 +737,23 @@ h1 span,
     text-align: left;
   }
   .code-orbit i {
-    width: 40px;
-    left: 8%;
-    top: 15%;
+    width: 35px;
+    left: 4%;
+    top: 10%;
   }
   .code-orbit i + i {
-    width: 34px;
-    right: 3%;
+    width: 31px;
+    right: 2%;
     left: auto;
-    top: 60%;
+    top: 75%;
   }
   h1 {
     font-size: clamp(56px, 15vw, 92px);
     margin: 15px 0 16px;
     line-height: 1.15;
+  }
+  h1.long-name {
+    font-size: min(13.75vw, 76px);
   }
   .intro {
     margin: auto;

@@ -95,9 +95,9 @@ export default function Hero() {
                 <source media="(max-width: 760px)" srcSet="/hero-small.webp" />
                 <Image
                   src="/hero.webp"
-                  width={1080}
-                  height={1080}
-                  alt="A trefoil knot of liquid chrome and sapphire glass"
+                  width={1200}
+                  height={1200}
+                  alt="The silver and sapphire YF monogram suspended inside two rotating rings"
                   loading="eager"
                   fetchPriority="high"
                   className="poster"

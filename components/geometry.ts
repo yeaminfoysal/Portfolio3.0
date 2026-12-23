@@ -1,3 +1,15 @@
+// Shared 66 × 44 outlines for the SVG wordmark and the extruded banner letters.
+export const markOutlines = [
+  [
+    [0, 3], [11, 3], [17.9, 17.4], [31.8, 3], [45, 3],
+    [22, 26.3], [18.3, 41], [8, 41], [12.2, 25],
+  ],
+  [
+    [48, 3], [66, 3], [63.9, 11.7], [44, 11.7], [42.4, 18], [59, 18],
+    [57, 26.4], [40.2, 26.4], [36.6, 41], [26.6, 41], [32, 19.3],
+  ],
+] as const
+
 export type Solid = 'globe' | 'layers' | 'twist'
 type Point = [number, number, number]
 const tau = Math.PI * 2
