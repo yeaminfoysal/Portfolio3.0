@@ -31,7 +31,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the final origin including https in the hosting bu
 
 The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers share the shader for both the solid surface and its wireframe view. The interactive Code Lab displays the actual drawing functions from `sketches/`. Each function takes a position and layer between 0 and 1, a time in radians, and a frequency. The static build embeds its source code with the page.
 
-The banner displays a rotating [Three.js trefoil knot](components/knot.ts). Drag or swipe to rotate it, pause it, or switch to wireframe. With reduced motion or unavailable WebGL, the banner shows a static image of the knot. The alternate YF emblem is commented out in the desktop and touch renderers. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for both sets of images.
+[Pathfinder](components/pathfinder.tsx) animates A* and breadth-first search on the same grid. Drag the mouse or tap a cell to add or remove walls. Keyboard users can move with the arrow keys and press Space to edit. The animation pauses offscreen, and reduced motion shows the result immediately. The [search functions and maze generator](components/pathfinding.ts) run locally.
+
+The banner displays a rotating [Three.js trefoil knot](components/knot.ts). Choose Glass, Wireframe or Particles to change its surface. The [shared 3D scene](components/knot-scene.ts) draws light trails around the knot and uses fewer points on touch devices. Pausing freezes the motion while still allowing style changes and rotation by drag or swipe. With reduced motion or unavailable WebGL, the banner shows a static image of the knot. The alternate YF emblem is commented out in the desktop and touch renderers. See [artwork/PROMPTS.md](artwork/PROMPTS.md) for both sets of images.
 
 The technology marks come from Simple Icons and are bundled locally. The orbit trails, commit graph, service sketches and graduation cap use inline SVG. The moving wave and rotating wireframes use Canvas 2D. Edit their geometry and speeds in [components/geometry.ts](components/geometry.ts).
 

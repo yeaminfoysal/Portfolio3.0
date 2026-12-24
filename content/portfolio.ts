@@ -1,7 +1,7 @@
 // Edit this module to personalize the site and its local assistant.
 // Leave unknown links empty. Only configured destinations are shown.
 export const profile = {
-  name: 'Yeamin Foysal',
+  name: 'Hello World',
   role: 'Design & Development Portfolio',
   intro: 'I build interactive websites with code, motion, and real-time 3D graphics.',
   about:
@@ -255,6 +255,7 @@ export const sections = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'lab', label: 'Code Lab' },
+  { id: 'pathfinder', label: 'Pathfinder' },
   { id: 'stack', label: 'Tech stack' },
   { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
@@ -310,6 +311,13 @@ export const questions = [
     answer:
       'Code Lab draws curves with JavaScript. Switch between Wave, Helix and Bloom, change the frequency, or pause the preview and copy the function.',
     section: 'lab',
+  },
+  {
+    prompt: 'How does Pathfinder work?',
+    keywords: 'pathfinder pathfinding algorithms algorithm search bfs maze grid shortest route walls',
+    answer:
+      'Draw walls in Pathfinder to change the route from A to B. Compare A* with breadth-first search to see how many cells each visits on the same grid.',
+    section: 'pathfinder',
   },
   {
     prompt: 'What services do you offer?',

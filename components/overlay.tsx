@@ -11,6 +11,10 @@ export type Panel = 'menu' | 'palette' | Project | null
 
 // Keep the two most common destinations first when the search field is empty.
 const quickLinks = ['home', 'projects']
+const aliases: Record<string, string> = {
+  feedback: 'feedback recommendations reviews',
+  pathfinder: 'pathfinder pathfinding algorithms a* bfs breadth-first search maze',
+}
 const paletteSections = [
   ...sections.filter((s) => quickLinks.includes(s.id)),
   ...sections.filter((s) => !quickLinks.includes(s.id)),
@@ -67,7 +71,7 @@ export default function Overlay({ panel, open, toggleEffects }: Props) {
       name: s.label,
       kind: 'Section',
       run: () => jump(s.id),
-      aliases: s.id === 'feedback' ? 'feedback recommendations reviews' : s.id,
+      aliases: aliases[s.id] ?? s.id,
     })),
     ...projects.map((p) => ({ name: p.name, kind: 'Project', run: () => open(p) })),
     ...(reduced

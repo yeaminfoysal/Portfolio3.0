@@ -137,7 +137,7 @@ export function About() {
 export function Services() {
   return (
     <section id="services" className="section wrap" data-reveal>
-      <Heading index="05" label="Expertise" title="What I do" />
+      <Heading index="06" label="Expertise" title="What I do" />
       <svg className="circuit" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden>
         <defs>
           <path
@@ -196,7 +196,7 @@ export function Contact({ toggleEffects }: { toggleEffects: () => void }) {
       <div className="wrap">
         <div className="contact-copy">
           <p className="kicker" data-enter>
-            08 <i /> Contact
+            09 <i /> Contact
           </p>
           <h2>
             Let’s build something <span>together.</span>

@@ -132,7 +132,7 @@ export function TechStack() {
   return (
     <section id="stack" className="wrap section" data-reveal>
       <div className="stack-top">
-        <Heading index="04" label="Technologies" title="My tech stack" />
+        <Heading index="05" label="Technologies" title="My tech stack" />
         <button
           className="stack-toggle"
           aria-label={paused ? 'Play tech stack' : 'Pause tech stack'}

@@ -77,7 +77,7 @@ export default function Hero() {
             <b>Design + Engineering</b>
           </p>
           <h1 className={profile.name.length > 4 ? 'long-name' : ''}>
-            Hi, I’m <span>{profile.name}.</span>
+            Lo, O’m <span>{profile.name}.</span>
           </h1>
           <p className="intro">{profile.intro}</p>
           <div className="buttons flex flex-wrap">

@@ -31,6 +31,49 @@ test('swiping over the sculpture preserves vertical page scrolling', async ({ pa
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40)
 })
 
+test('the sculpture styles and pause button stay usable on narrow phones', async ({ page }) => {
+  await page.goto('/')
+  const particles = page.getByRole('button', { name: 'Particles' })
+  await particles.tap({ timeout: 15000 })
+  await expect(particles).toHaveAttribute('aria-pressed', 'true')
+  const pause = page.getByRole('button', { name: 'Pause rotation' })
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    const controls = await page.getByRole('group', { name: 'Sculpture style' }).boundingBox()
+    const button = await pause.boundingBox()
+    const assistant = await page.locator('.ask-float').boundingBox()
+    if (!controls || !button || !assistant) throw new Error('Missing hero controls')
+    expect(controls.x).toBeGreaterThanOrEqual(0)
+    expect(button.x + button.width).toBeLessThan(assistant.x)
+  }
+  await pause.tap()
+  await expect(page.getByRole('button', { name: 'Resume rotation' })).toBeVisible()
+})
+
+test('tapping a maze tile toggles a wall without disabling vertical scrolling', async ({ page }) => {
+  await page.goto('/#pathfinder')
+  await expect(page.locator('html')).toHaveClass(/lenis/)
+  await expect(page.locator('.maze-panel')).toHaveCSS('opacity', '1')
+  const tile = page.getByLabel('Wall at row 1, column 1', { exact: true })
+  await expect(tile).toHaveCSS('touch-action', 'pan-y pinch-zoom')
+  await tile.tap()
+  await expect(tile).toHaveAttribute('aria-pressed', 'true')
+  await tile.tap()
+  await expect(tile).toHaveAttribute('aria-pressed', 'false')
+  const board = page.locator('.maze-board')
+  await board.scrollIntoViewIfNeeded()
+  const box = await board.boundingBox()
+  if (!box) throw new Error('Missing maze')
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  const before = await page.evaluate(() => scrollY)
+  const client = await page.context().newCDPSession(page)
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 120 }] })
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 40)
+})
+
 test('swiping between testimonials leaves vertical scrolling available', async ({ page }) => {
   await page.goto('/#feedback')
   const frame = page.locator('.review-frame')

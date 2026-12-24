@@ -8,6 +8,7 @@ import { AmbientPaused, Backdrop } from './ambient'
 import { sections } from '@/content/portfolio'
 import dynamic from 'next/dynamic'
 import Hero from '@/components/hero'
+import Pathfinder from '@/components/pathfinder'
 import { About, Contact, Services } from '@/components/sections'
 import Projects from '@/components/projects'
 import { Statistics, TechStack } from '@/components/technology'
@@ -19,7 +20,7 @@ import Overlay, { type Panel } from '@/components/overlay'
 const PageMotion = dynamic(() => import('@/components/page-motion'), { ssr: false })
 
 const navItems = sections.filter(({ id }) =>
-  ['home', 'about', 'projects', 'lab', 'stack', 'experience'].includes(id),
+  ['home', 'about', 'projects', 'lab', 'pathfinder', 'stack', 'experience'].includes(id),
 )
 const navGroup: Record<string, string> = {
   stats: 'home',
@@ -117,6 +118,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           <About />
           <Projects open={setPanel} />
           {children}
+          <Pathfinder />
           <TechStack />
           <Services />
           <Background />

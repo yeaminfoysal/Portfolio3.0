@@ -69,7 +69,7 @@ function Milestone({ item }: { item: typeof education }) {
 export function Background() {
   return (
     <section id="experience" className="section wrap" data-reveal>
-      <Heading index="06" label="Experience" title="Work & education" />
+      <Heading index="07" label="Experience" title="Work & education" />
       <div className="journey">
         <div className="career">
           <p className="journey-label" data-enter>

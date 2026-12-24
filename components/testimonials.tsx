@@ -63,7 +63,7 @@ export default function Testimonials() {
         }
       }}
     >
-      <Heading index="07" label="In their words" title="Testimonials" />
+      <Heading index="08" label="In their words" title="Testimonials" />
       <div
         className="review-frame"
         style={{ '--review-color': testimonials[index].color } as CSSProperties}

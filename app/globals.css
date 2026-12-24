@@ -3,6 +3,7 @@
 @import './dialogs.css';
 @import './lab.css';
 @import './profile.css';
+@import './pathfinder.css';
 @import './projects.css';
 @import './ambient.css';
 @import './testimonials.css';
@@ -107,7 +108,7 @@ header.scrolled {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: clamp(26px, 3vw, 52px);
+  gap: clamp(22px, 2.5vw, 46px);
 }
 .bar nav a {
   white-space: nowrap;
@@ -656,13 +657,15 @@ h1 span,
     opacity: 0.22;
   }
 }
+@media (min-width: 901px) and (max-width: 1290px) {
+  .bar nav {
+    left: 43%;
+    gap: clamp(12px, 2.1vw - 6px, 22px);
+  }
+}
 @media (max-width: 1120px) {
   .wrap {
     width: 89%;
-  }
-  .bar nav {
-    left: 43%;
-    gap: 20px;
   }
   .bar-actions {
     gap: 15px;

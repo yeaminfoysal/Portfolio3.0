@@ -469,7 +469,7 @@ h3 {
   }
 }
 /* Keep the assistant clear of the lab controls, education card and carousel. */
-header:has(nav a:is([href='#lab'], [href='#experience'])[aria-current]) ~ .ask-float {
+header:has(nav a:is([href='#lab'], [href='#pathfinder'], [href='#experience'])[aria-current]) ~ .ask-float {
   opacity: 0;
   visibility: hidden;
 }
