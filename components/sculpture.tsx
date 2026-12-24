@@ -1,24 +1,15 @@
 'use client'
 
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import type { Mesh, ShaderMaterial } from 'three'
-import {
-  createKnot,
-  fragment,
-  knotCamera,
-  knotRotation,
-  rotateKnot,
-  updateMesh,
-  vertex,
-  type Aim,
-} from './knot'
+import { knotCamera, type Aim, type Finish } from './knot'
+import { createKnotScene } from './knot-scene'
 // import { createEmblem, type Aim as EmblemAim } from './emblem'
 
 interface Props {
   paused: boolean
-  wireframe: boolean
+  finish: Finish
   onReady: (value: boolean) => void
   onFail: (value: boolean) => void
 }
@@ -38,37 +29,25 @@ class Boundary extends Component<{ children: ReactNode; onFail: Props['onFail'] 
 
 function Knot({
   paused,
-  wireframe,
+  finish,
   aim,
   onReady,
-}: Pick<Props, 'paused' | 'wireframe' | 'onReady'> & { aim: React.RefObject<Aim> }) {
-  const knot = useRef<Mesh>(null)
-  const material = useRef<ShaderMaterial>(null)
-  const geometry = useMemo(() => createKnot(), [])
-  const uniforms = useMemo(() => ({ meshMix: { value: 0 } }), [])
-  const clock = useRef(0)
+}: Pick<Props, 'paused' | 'finish' | 'onReady'> & { aim: React.RefObject<Aim> }) {
+  const knot = useMemo(() => createKnotScene(), [])
+  const invalidate = useThree((state) => state.invalidate)
   const started = useRef(false)
+  useEffect(() => knot.dispose, [knot])
+  useEffect(() => invalidate(), [invalidate, finish, paused])
   useFrame((_, delta) => {
-    if (!knot.current) return
     const dt = started.current ? Math.min(delta, 0.05) : 0
-    if (!paused) clock.current += dt
-    if (material.current) updateMesh(material.current.uniforms.meshMix, wireframe, dt)
-    rotateKnot(knot.current.rotation, aim.current, dt, clock.current)
+    const moving = knot.update(aim.current, dt, paused, finish)
+    if (paused && moving) invalidate()
     if (!started.current) {
       started.current = true
       onReady(true)
     }
   })
-  return (
-    <mesh geometry={geometry} ref={knot} rotation={knotRotation}>
-      <shaderMaterial
-        ref={material}
-        uniforms={uniforms}
-        vertexShader={vertex}
-        fragmentShader={fragment}
-      />
-    </mesh>
-  )
+  return <primitive object={knot.root} />
 }
 
 /* Alternate YF banner. Enable the renderer in emblem.ts alongside this component.
@@ -92,10 +71,11 @@ function Emblem({
 }
 */
 
-export default function Sculpture({ paused, wireframe, onReady, onFail }: Props) {
+export default function Sculpture({ paused, finish, onReady, onFail }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const aim = useRef({ x: 0, y: 0, spin: 0, dragging: false })
   const drag = useRef<number | null>(null)
+  const redraw = useRef<() => void>(null)
   const [active, setActive] = useState(true)
   const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, innerWidth < 760 ? 1.2 : 1.65))
   useEffect(() => {
@@ -137,6 +117,7 @@ export default function Sculpture({ paused, wireframe, onReady, onFail }: Props)
         if (drag.current === null || !e.isPrimary) return
         aim.current.spin += (e.clientX - drag.current) * 0.012
         drag.current = e.clientX
+        if (paused) redraw.current?.()
       }}
       onLostPointerCapture={() => {
         drag.current = null
@@ -145,16 +126,17 @@ export default function Sculpture({ paused, wireframe, onReady, onFail }: Props)
     >
       <Boundary onFail={onFail}>
         <Canvas
-          frameloop={active ? 'always' : 'never'}
+          frameloop={!active ? 'never' : paused ? 'demand' : 'always'}
           gl={{ alpha: true, antialias: true }}
           dpr={dpr}
           camera={knotCamera}
-          onCreated={({ gl }) => {
+          onCreated={({ gl, invalidate }) => {
+            redraw.current = invalidate
             gl.domElement.addEventListener('webglcontextlost', () => onFail(true), { once: true })
           }}
         >
           <PerformanceMonitor bounds={() => [32, 55]} onDecline={() => setDpr(1)} />
-          <Knot aim={aim} onReady={onReady} paused={paused} wireframe={wireframe} />
+          <Knot aim={aim} onReady={onReady} paused={paused} finish={finish} />
           {/* <Emblem aim={aim} onReady={onReady} paused={paused} wireframe={wireframe} /> */}
         </Canvas>
       </Boundary>

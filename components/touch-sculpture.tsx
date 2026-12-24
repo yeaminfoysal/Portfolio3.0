@@ -1,19 +1,20 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import type { Finish } from './knot'
 import type { DrawMessage } from './knot.worker'
 // import type { DrawMessage } from './emblem.worker'
 
 type Props = {
   paused: boolean
-  wireframe: boolean
+  finish: Finish
   onReady: (ready: boolean) => void
   onFallback: (failed: boolean) => void
 }
 
 // Give touch devices the same scene without compiling the shaders or
 // animating geometry on the thread that handles page scrolling.
-export function TouchSculpture({ paused, wireframe, onReady, onFallback }: Props) {
+export function TouchSculpture({ paused, finish, onReady, onFallback }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const worker = useRef<Worker | null>(null)
   const drag = useRef<number | null>(null)
@@ -64,8 +65,8 @@ export function TouchSculpture({ paused, wireframe, onReady, onFallback }: Props
     }
   }, [onFallback, onReady])
   useEffect(() => {
-    worker.current?.postMessage({ paused, wireframe })
-  }, [paused, wireframe])
+    worker.current?.postMessage({ paused, finish } satisfies DrawMessage)
+  }, [paused, finish])
   return (
     <div
       className="webgl"

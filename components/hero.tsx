@@ -11,28 +11,35 @@ import {
   Play,
   Braces,
   CodeXml,
+  Droplet,
   Grid3X3,
+  Sparkles,
   Terminal,
 } from 'lucide-react'
-import { useReducedMotion } from 'framer-motion'
 import { profile } from '@/content/portfolio'
 import { Magnetic } from './motion'
 import { TouchSculpture } from './touch-sculpture'
-import { MotionCanvas, Orbits } from './ambient'
+import { MotionCanvas, Orbits, useMotionPreference } from './ambient'
+import type { Finish } from './knot'
 
 const Sculpture = dynamic(() => import('./sculpture'), { ssr: false })
+const finishes = [
+  { id: 'glass', name: 'Glass', icon: Droplet, alt: 'A trefoil knot of liquid chrome and sapphire glass' },
+  { id: 'wireframe', name: 'Wireframe', icon: Grid3X3, alt: 'A cyan wireframe trefoil knot' },
+  { id: 'particles', name: 'Particles', icon: Sparkles, alt: 'A trefoil knot of blue and violet particles' },
+] as const
 
 export default function Hero() {
-  const reduced = useReducedMotion()
+  const reduced = useMotionPreference()
   const [ready, setReady] = useState(false)
   const [paused, setPaused] = useState(false)
-  const [wireframe, setWireframe] = useState(false)
+  const [finish, setFinish] = useState<Finish>('glass')
   const [failed, setFailed] = useState(false)
   const [enabled, setEnabled] = useState(false)
   const [worker, setWorker] = useState(false)
   const [fallback, setFallback] = useState(false)
   useEffect(() => {
-    if (reduced || !window.WebGL2RenderingContext) return
+    if (reduced || enabled || (worker && !fallback) || !window.WebGL2RenderingContext) return
     // Keep GPU initialization off the initial React commit.
     function enable() {
       if (
@@ -56,8 +63,9 @@ export default function Hero() {
     }
     const id = setTimeout(enable, 100)
     return () => clearTimeout(id)
-  }, [reduced, fallback])
+  }, [reduced, enabled, worker, fallback])
   const live = ready && !failed && !reduced
+  const style = finishes.find(({ id }) => live && id === finish) ?? finishes[0]
   return (
     <section id="home" className="hero" data-paused={paused}>
       <div className="sky loop" aria-hidden />
@@ -81,7 +89,7 @@ export default function Hero() {
             </Magnetic>
           </div>
         </div>
-        <div className="hero-stage">
+        <div className="hero-stage" data-finish={live ? finish : undefined}>
           <div className="hero-depth">
             <div className="orbit-plane" aria-hidden>
               <Orbits />
@@ -96,7 +104,7 @@ export default function Hero() {
                   src="/hero.webp"
                   width={1080}
                   height={1080}
-                  alt="A trefoil knot of liquid chrome and sapphire glass"
+                  alt={style.alt}
                   loading="eager"
                   fetchPriority="high"
                   className="poster"
@@ -105,13 +113,13 @@ export default function Hero() {
               {!reduced && worker && !fallback && (
                 <TouchSculpture
                   paused={paused}
-                  wireframe={wireframe}
+                  finish={finish}
                   onReady={setReady}
                   onFallback={setFallback}
                 />
               )}
               {enabled && !failed && !reduced && (!worker || fallback) && (
-                <Sculpture paused={paused} wireframe={wireframe} onReady={setReady} onFail={setFailed} />
+                <Sculpture paused={paused} finish={finish} onReady={setReady} onFail={setFailed} />
               )}
             </div>
             <Orbits front />
@@ -130,15 +138,18 @@ export default function Hero() {
                 <MoveHorizontal size={16} /> <span className="desktop-only">Drag</span>
                 <span className="touch-only">Swipe</span> to rotate
               </span>
-              <button
-                className="mesh-toggle"
-                aria-pressed={wireframe}
-                onClick={() => setWireframe((value) => !value)}
-              >
-                <Grid3X3 size={17} aria-hidden />
-                Wireframe
-                <span className="mesh-switch" aria-hidden />
-              </button>
+              <div className="finishes" role="group" aria-label="Sculpture style">
+                {finishes.map(({ id, name, icon: Icon }) => (
+                  <button
+                    key={id}
+                    aria-pressed={finish === id}
+                    onClick={() => setFinish(finish === id ? 'glass' : id)}
+                  >
+                    <Icon size={15} aria-hidden />
+                    {name}
+                  </button>
+                ))}
+              </div>
               <button
                 onClick={() => setPaused((v) => !v)}
                 aria-label={paused ? 'Resume rotation' : 'Pause rotation'}

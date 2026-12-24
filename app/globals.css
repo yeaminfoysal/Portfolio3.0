@@ -388,9 +388,16 @@ h1 span,
   position: absolute;
   inset: 10%;
   border-radius: 50%;
-  background: #1046fe33;
+  background: radial-gradient(ellipse at 60% 38%, #226aff73, #194af644 49%, #5539f733);
   filter: blur(75px);
   pointer-events: none;
+  transition: opacity 0.65s;
+}
+.hero-stage[data-finish='particles'] .hero-depth:before {
+  opacity: 0.55;
+}
+.hero-stage[data-finish] .orbit-rails {
+  opacity: 0.55;
 }
 .sculpture,
 .webgl,
@@ -460,12 +467,12 @@ h1 span,
 }
 .object-controls {
   position: absolute;
-  bottom: -22px;
+  bottom: -26px;
   width: max-content;
   color: #c3cde1;
   font-size: 10px;
   letter-spacing: 0.1em;
-  gap: 10px;
+  gap: 12px;
   border-radius: 99px;
   background: #050919a8;
   box-shadow: 0 0 12px 6px #05091999;
@@ -476,62 +483,49 @@ h1 span,
   vertical-align: middle;
   margin-right: 5px;
 }
-.object-controls button {
+.object-controls button,
+.finishes {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  border-radius: 99px;
+}
+.object-controls > button,
+.finishes {
+  border: 1px solid #91adff54;
+  background: linear-gradient(#101d3df5, #080e21fa);
+  box-shadow: inset 0 1px #c6e5ff18, 0 4px 18px #0204164a;
+}
+.finishes {
+  padding: 3px;
+}
+.object-controls button {
   min-width: 44px;
   height: 44px;
-  border: 1px solid #91adff61;
-  border-radius: 99px;
-  background: #101a32;
-  color: #fff;
-  transition: transform 0.18s, box-shadow 0.2s, border-color 0.2s;
+  gap: 7px;
+  color: #e9f2ff;
+  transition: transform 0.18s, box-shadow 0.2s, color 0.2s, background-color 0.2s;
 }
-.object-controls .mesh-toggle {
-  padding: 0 13px 0 16px;
-  background: linear-gradient(#234eac, #12317b);
-  border-color: #709eff;
-  box-shadow: inset 0 1px #c6e5ff57, 0 4px 18px #1256ff36;
-  font: 700 14px 'Manrope Variable', sans-serif;
+.finishes button {
+  height: 38px;
+  padding: 0 13px;
+  font: 650 13px 'Manrope Variable', sans-serif;
   letter-spacing: -0.01em;
+  color: #b9c9e7;
 }
-.mesh-switch {
-  width: 32px;
-  height: 18px;
-  padding: 3px;
-  margin-left: 2px;
-  background: #071534;
-  border-radius: 99px;
-  box-shadow: inset 0 0 0 1px #b1ccff91;
-  transition: background-color 0.2s;
+.finishes button[aria-pressed='true'] {
+  background: linear-gradient(165deg, #447bf2, #2148af);
+  box-shadow: inset 0 1px 2px #c6ebff99, 0 2px 14px #1256ff42;
+  color: white;
 }
-.mesh-switch::before {
-  content: '';
-  display: block;
-  width: 12px;
-  height: 12px;
-  background: white;
-  border-radius: 50%;
-  transition: transform 0.2s, background-color 0.2s;
-}
-.object-controls .mesh-toggle[aria-pressed='true'] {
-  background: linear-gradient(#295feb, #163db3);
-  border-color: #75e4ff;
-}
-.mesh-toggle[aria-pressed='true'] .mesh-switch {
-  background: #8af2ff;
-}
-.mesh-toggle[aria-pressed='true'] .mesh-switch::before {
-  background: #062056;
-  transform: translateX(14px);
+.finishes button:focus-visible {
+  outline-offset: 1px;
 }
 @media (hover: hover) {
-  .object-controls button:hover {
-    transform: translateY(-2px);
-    border-color: #cbe8ff;
-    box-shadow: inset 0 1px #e3f4ff80, 0 4px 22px #357aff70;
+  .object-controls button:not([aria-pressed='true']):hover {
+    background-color: #639cff24;
+    box-shadow: inset 0 0 0 1px #a6caff55;
+    color: white;
   }
 }
 .object-controls button:active {
@@ -734,7 +728,7 @@ h1 span,
     display: flex;
     flex-direction: column;
     min-height: 0;
-    padding: calc(var(--bar) + clamp(48px, 8svh, 72px)) 0 68px;
+    padding: calc(var(--bar) + clamp(30px, 4.5svh, 52px)) 0 68px;
     align-items: center;
   }
   .hero {
@@ -831,12 +825,12 @@ h1 span,
     gap: 8px;
   }
 }
-@media (max-width: 500px), (min-width: 761px) and (max-width: 900px) {
+@media (max-width: 1160px) {
   .object-controls {
     display: grid;
     grid-template-columns: auto auto;
     bottom: -48px;
-    gap: 10px;
+    gap: 9px;
     background: none;
     box-shadow: none;
     backdrop-filter: none;
@@ -847,12 +841,23 @@ h1 span,
     justify-self: center;
   }
 }
+@media (max-width: 520px), (min-width: 761px) and (max-width: 970px) {
+  .finishes button {
+    padding: 0 10px;
+    font-size: 12px;
+    height: 42px;
+  }
+  .finishes svg {
+    display: none;
+  }
+}
 @media (max-width: 500px) {
   .hero-layout {
     padding-bottom: 92px;
   }
   .object-controls {
     bottom: -65px;
+    gap: 8px;
   }
 }
 @media (max-width: 400px) {
@@ -868,13 +873,19 @@ h1 span,
     width: 90%;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 430px) {
   /* Leave space for the floating assistant beside the rotation controls. */
   .object-controls {
-    padding-right: max(0px, 360px - 100vw);
+    padding-right: max(0px, 421px - 100vw);
   }
-  .mesh-toggle svg {
-    display: none;
+}
+@media (max-width: 365px) {
+  .object-controls {
+    padding-right: min(70px, 390px - 100vw);
+    gap: 5px;
+  }
+  .finishes button {
+    padding: 0 6px;
   }
 }
 @media (max-width: 350px) {

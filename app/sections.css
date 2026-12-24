@@ -457,7 +457,7 @@ h3 {
   }
 }
 /* Keep the banner controls accessible on short landscape screens. */
-@media (min-width: 761px) and (max-width: 1299px) and (max-height: 760px) {
+@media (min-width: 761px) and (max-width: 1550px) and (max-height: calc(45vw + 245px)) {
   header:has(nav a[href='#home'][aria-current]) ~ .ask-float {
     right: 8px;
     padding: 5px;

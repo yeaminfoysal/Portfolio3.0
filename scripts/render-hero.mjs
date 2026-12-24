@@ -37,7 +37,7 @@ try {
       const mesh = new Mesh(
         createKnot(compact),
         new ShaderMaterial({
-          uniforms: { meshMix: { value: 0 } },
+          uniforms: { meshMix: { value: 0 }, scatter: { value: 0 }, time: { value: 0 } },
           vertexShader: vertex,
           fragmentShader: fragment,
         }),

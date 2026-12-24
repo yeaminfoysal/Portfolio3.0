@@ -85,6 +85,8 @@ void main(){
 // a polished glass appearance without transmission buffers or an HDR fetch.
 export const fragment = `
 uniform float meshMix;
+uniform float scatter;
+uniform float time;
 varying vec2 vGrid;
 varying vec3 vN, vP;
 varying vec2 vUV;
@@ -107,6 +109,9 @@ vec3 studio(vec3 r){
   return c;
 }
 void main(){
+  // A moving edge exposes the particles in the same depth buffer.
+  float edge=vP.y+.24*vP.x+mix(-4.8,4.8,scatter);
+  if(edge>0.) discard;
   vec3 V=normalize(-vP), N=normalize(vN);
   float facing=clamp(dot(N,V),0.,1.);
   float rim=pow(1.-facing,3.);
@@ -126,6 +131,9 @@ void main(){
   vec3 col=mix(blue,chrome,silver);
   col*=.24+.76*vUV.y;
   col+=vec3(.32,.54,.99)*pow(1.-facing,10.);
+  // Chase a narrow pool of light along the seam between glass and chrome.
+  float pulse=pow(.5+.5*cos(18.849556*vGrid.x-2.1*time),12.);
+  col+=vec3(.07,.62,1.3)*pulse*panel(wave,.05,.025,.33)*smoothstep(0.,1.,time);
   // Filter the grid in screen pixels so it stays clean along the silhouette.
   if(meshMix>0.) {
     vec2 grid=vGrid*vec2(108.,18.);
@@ -139,20 +147,20 @@ void main(){
     col=mix(col,mesh,smoothstep(-.13,.13,scan))
         +vec3(.16,.76,1.)*(1.-smoothstep(.02,.2,abs(scan)));
   }
+  col+=vec3(.15,.65,1.)*smoothstep(-.28,0.,edge);
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
 }`
 
 export type Aim = { x: number; y: number; spin: number }
-
-export function updateMesh(mix: { value: number }, enabled: boolean, dt: number) {
-  const step = dt * 1.4
-  mix.value = enabled ? Math.min(1, mix.value + step) : Math.max(0, mix.value - step)
-}
+export type Finish = 'glass' | 'wireframe' | 'particles'
 
 export function rotateKnot(r: Euler, a: Aim, dt: number, t: number) {
   const [x, y, z] = knotRotation
-  r.x = MathUtils.damp(r.x, x + 0.2 * a.y + 0.15 * Math.sin(0.32 * t), 5, dt)
-  r.y = MathUtils.damp(r.y, y + 0.32 * a.x + 0.26 * Math.sin(0.27 * t) + a.spin, 6, dt)
+  const pitch = x + 0.2 * a.y + 0.15 * Math.sin(0.32 * t)
+  const yaw = y + 0.32 * a.x + 0.26 * Math.sin(0.27 * t) + a.spin
+  r.x = MathUtils.damp(r.x, pitch, 5, dt)
+  r.y = MathUtils.damp(r.y, yaw, 6, dt)
   r.z = z + 0.061 * t
+  return Math.abs(pitch - r.x) + Math.abs(yaw - r.y) > 0.0001
 }

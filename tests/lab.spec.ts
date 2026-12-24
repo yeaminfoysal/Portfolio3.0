@@ -70,6 +70,25 @@ test('inspect the knot mesh on a paused model', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
   await toggle.press('Space')
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByRole('button', { name: 'Glass' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('change the sculpture into particles while paused and follow reduced motion', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Pause rotation').click({ timeout: 15000 })
+  const styles = page.getByRole('group', { name: 'Sculpture style' })
+  const art = page.locator('.webgl canvas')
+  const glass = await art.screenshot()
+  await styles.getByRole('button', { name: 'Particles' }).press('Enter')
+  await expect(styles.getByRole('button', { pressed: true })).toHaveText('Particles')
+  await expect.poll(async () => glass.equals(await art.screenshot())).toBe(false)
+  await expect(page.getByLabel('Resume rotation')).toBeVisible()
+  await styles.getByRole('button', { name: 'Wireframe' }).click()
+  await expect(styles.getByRole('button', { pressed: true })).toHaveText('Wireframe')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(art).toHaveCount(0)
+  await expect(styles).toHaveCount(0)
+  await expect(page.locator('.poster')).toHaveCSS('opacity', '1')
 })
 
 test('the YF mark replays on focus and the terminal line fits', async ({ page }) => {

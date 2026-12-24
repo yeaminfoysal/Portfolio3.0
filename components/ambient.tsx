@@ -1,9 +1,25 @@
 'use client'
 
-import { createContext, useContext, useEffect, useRef } from 'react'
+import { createContext, useContext, useEffect, useRef, useSyncExternalStore } from 'react'
 import { solidRenderer, waveRenderer, type Solid } from './geometry'
 
 export const AmbientPaused = createContext(false)
+
+const reducedMotion = '(prefers-reduced-motion: reduce)'
+function watchMotion(update: () => void) {
+  const query = window.matchMedia(reducedMotion)
+  query.addEventListener('change', update)
+  return () => query.removeEventListener('change', update)
+}
+
+// Match the static HTML during hydration and follow changes while the page is open.
+export function useMotionPreference() {
+  return useSyncExternalStore(
+    watchMotion,
+    () => window.matchMedia(reducedMotion).matches,
+    () => true,
+  )
+}
 
 export function MotionCanvas({ shape, paused = false }: { shape: Solid | 'wave'; paused?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -13,7 +29,7 @@ export function MotionCanvas({ shape, paused = false }: { shape: Solid | 'wave';
     const el = canvas.current!
     const ctx = el.getContext('2d')
     if (!ctx) return
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduce = matchMedia(reducedMotion)
     let draw: ((seconds: number) => void) | undefined
     let frame = 0
     let last = 0
