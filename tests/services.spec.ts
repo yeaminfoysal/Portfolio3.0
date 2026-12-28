@@ -14,7 +14,15 @@ async function visit(page: Page) {
   await bench(page).evaluate((el) =>
     scrollTo({ top: el.getBoundingClientRect().top + scrollY - 100, behavior: 'instant' }),
   )
-  await expect(page.locator('.service').last()).toHaveCSS('opacity', '1')
+  // The entrance moves the handles. It starts a moment after the page has loaded, and only in view.
+  const opacity = () =>
+    page.locator('.service').evaluateAll((cards) => {
+      const inView = cards.filter((card) => card.getBoundingClientRect().top < innerHeight / 2)
+      return Math.min(...inView.map((card) => +getComputedStyle(card).opacity))
+    })
+  const still = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if (!still) await expect.poll(opacity, { intervals: [50] }).toBeLessThan(1)
+  await expect.poll(opacity, { intervals: [50] }).toBe(1)
 }
 async function drag(page: Page, name: string, dx: number, dy: number) {
   const box = (await handle(page, name).boundingBox())!

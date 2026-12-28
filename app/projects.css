@@ -20,7 +20,7 @@
   width: min(33%, 340px);
 }
 .project-toolbar {
-  margin: clamp(24px, 2.4vw, 36px) 0 26px;
+  margin: clamp(24px, 2.4vw, 36px) 0 clamp(30px, 2.8vw, 42px);
   gap: 24px;
 }
 .project-toolbar::after {
@@ -37,9 +37,11 @@
   text-transform: uppercase;
 }
 .project-filters {
+  isolation: isolate;
   gap: 6px;
 }
 .project-filters button {
+  position: relative;
   justify-content: center;
   gap: 8px;
   padding: 0 17px;
@@ -53,101 +55,205 @@
     background 0.25s,
     color 0.25s;
 }
-.project-filters button:hover {
+.project-filters button:is(:hover, [aria-pressed='true']) {
   color: white;
+}
+.project-filters button:hover {
   background: #ffffff0d;
 }
-.project-filters button[aria-pressed='true'] {
-  color: white;
+.project-filters i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 30px;
   background: linear-gradient(135deg, #437eff, #2259ed);
   box-shadow: inset 0 1px 2px #dbeeff7a, 0 4px 22px #1a57ff36;
 }
+
+/* One large project with two beside it, then rows of three. Two large ones share a row. */
 .project-grid {
+  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(324px, 1fr));
-  gap: clamp(18px, 1.75vw, 26px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 3.4vw, 50px) clamp(16px, 1.95vw, 28px);
 }
 .project {
-  container-type: inline-size;
-}
-.project article {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: radial-gradient(
-    ellipse 90% 70% at 90% 10%,
-    color-mix(in srgb, var(--tone) 15%, transparent),
-    transparent
-  );
-}
-.project-image {
-  display: grid;
-  place-items: center;
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.64;
-  background:
-    radial-gradient(ellipse 80% 90% at 76% -10%, color-mix(in srgb, var(--tone) 86%, white), transparent),
-    linear-gradient(
-      125deg,
-      color-mix(in srgb, var(--tone) 55%, #050929),
-      color-mix(in srgb, var(--tone) 35%, #050929)
-    );
+  grid-column: span 4;
 }
-.project-image::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(#ffffff50 0.8px, transparent 1px) 0 0 / 12px 12px;
-  mask-image: linear-gradient(120deg, black, transparent 60%, #0006);
+.project[data-large='true'] {
+  grid-column: span 8;
+  grid-row: span 2;
 }
+.project-grid:has([data-large='true'] ~ [data-large='true']) .project {
+  grid-column: span 6;
+  grid-row: auto;
+}
+
 .project-art,
 .project-art img {
   display: block;
   width: 100%;
   height: auto;
 }
-.project-image .project-art {
-  width: 85%;
+
+/* How much of a cover has lit up, and how wide the lens is. */
+@property --lit {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --lens {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+.screen {
+  --edge: calc(var(--lit) * 118% - 9%);
+  --x: 0px;
+  --y: 0px;
   position: relative;
-  overflow: hidden;
-  border-radius: clamp(6px, 0.75vw, 12px);
-  box-shadow:
-    0 0 0 1px #ffffff30,
-    0 8px 14px -5px #03031c40,
-    0 18px 48px -9px #02041a91;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: --lens 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.screen[data-state='waiting'] {
+  --lit: 0;
+}
+/* The light moves on from one column to the next. */
+.screen[data-state='lighting'] {
+  transition: --lit 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) var(--wait, 0s);
+}
+.project:nth-child(3n + 2) {
+  --wait: 0.2s;
+}
+.project:nth-child(3n) {
+  --wait: 0.4s;
+}
+.screen[data-state='on'][data-lens] {
+  --lens: clamp(56px, 6.2vw, 88px);
+}
+.screen-frame {
+  position: relative;
+  border-radius: clamp(9px, 1.05vw, 15px);
+  background: #070b1a;
+}
+.screen-frame .project-art {
+  overflow: clip;
+  border-radius: inherit;
+}
+.screen-frame .project-art img {
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+.screen-frame::after,
+.screen-lines,
+.screen-light {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.screen-frame::after {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, #ffffff30);
+  opacity: calc(1 - var(--lit) * 0.6);
+}
+.screen-lines {
+  background: #070b1a;
+  mask-image: linear-gradient(105deg, transparent var(--edge), black calc(var(--edge) + 3%));
+}
+.screen-light {
+  background: linear-gradient(
+    105deg,
+    transparent calc(var(--edge) - 15%),
+    color-mix(in srgb, var(--tone) 45%, transparent) calc(var(--edge) - 1.4%),
+    white var(--edge),
+    transparent calc(var(--edge) + 2.6%)
+  );
+  mix-blend-mode: screen;
+}
+.screen[data-state='waiting'] .screen-light {
+  visibility: hidden;
+}
+.screen[data-state='on'] :is(.screen-lines, .screen-light) {
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
+}
+.screen[data-state='on'][data-lens] :is(.screen-lines, .screen-light) {
+  visibility: visible;
+  transition: none;
+}
+.screen[data-state='on'] .screen-lines {
+  mask-image: radial-gradient(circle at var(--x) var(--y), black var(--lens), transparent calc(var(--lens) + 1px));
+}
+.screen[data-state='on'] .screen-light {
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    transparent calc(var(--lens) - 14px),
+    color-mix(in srgb, var(--tone) 34%, transparent) calc(var(--lens) - 1px),
+    color-mix(in srgb, var(--tone) 55%, white) var(--lens),
+    transparent calc(var(--lens) + 1.5px)
+  );
+}
+/* The light a cover throws on the page. It stays behind the text of every project. */
+.screen-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  translate: 0 5%;
+  filter: blur(clamp(22px, 2.9vw, 42px)) saturate(1.5);
+  opacity: calc(var(--lit) * 0.5);
+}
+
 .project-info {
+  /* The whole width in a narrow card, which puts an element on its own line. Otherwise nothing. */
+  --narrow: clamp(0px, (246px - 100%) * 999, 100%);
   display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: clamp(18px, 6cqw, 28px);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 20px;
+  padding-top: clamp(13px, 1.4vw, 20px);
 }
+.project[data-large='true'] .project-info {
+  gap: 9px 20px;
+  padding-top: clamp(16px, 1.8vw, 26px);
+}
+/* The dot sits before the second part, so it is cut off when that part starts a new line. */
 .project-meta {
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  overflow: clip;
+  gap: 1px 27px;
   color: var(--tone);
-  gap: 12px;
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: 0.1em;
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .project-meta span {
+  flex: 0 0 var(--narrow);
+  position: relative;
   color: #9fa8be;
-  display: flex;
-  align-items: center;
-  gap: inherit;
 }
 .project-meta span::before {
   content: '';
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: -15px;
   width: 3px;
   height: 3px;
   background: #8189a2;
   border-radius: 50%;
 }
 .project h3 {
-  margin: 8px 0;
-  font-size: clamp(25px, 7.1cqw, 32px);
-  justify-content: space-between;
+  flex: 1 0 auto;
+  gap: 0.35em;
+  font-size: clamp(18px, 1.75vw, 25px);
+}
+.project[data-large='true'] h3 {
+  font-size: clamp(28px, 2.9vw, 42px);
+  letter-spacing: -0.05em;
 }
 .project h3 button {
   text-align: left;
@@ -159,19 +265,34 @@
   inset: 0;
   z-index: 1;
 }
-.project .circle-arrow {
+.project h3 button:focus-visible {
+  outline: none;
+}
+.project h3 button:focus-visible::after {
+  border-radius: 16px;
+  outline: 2px solid #95cfff;
+  outline-offset: 7px;
+}
+.project h3 svg {
   flex: none;
-  margin-top: -24px;
+  width: 0.8em;
+  height: 0.8em;
+  color: #8f9ab4;
+  transition:
+    color 0.25s,
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project:is(:hover, :focus-within) h3 svg {
+  color: var(--tone);
+  translate: 3px -3px;
 }
 .project-info p {
-  font-size: 15px;
+  order: 1;
+  flex: 0 0 100%;
+  font-size: clamp(15px, 1.2vw, 17px);
   line-height: 1.6;
   color: #b3bbce;
   letter-spacing: -0.01em;
-  margin-bottom: 22px;
-}
-.project .project-tags {
-  margin-top: auto;
 }
 .project-tags span {
   gap: 7px;
@@ -183,76 +304,44 @@
   width: 15px;
   height: 15px;
 }
-.project .glass:is(:hover, :focus-within) .circle-arrow {
-  background: var(--tone);
-  color: #070a15;
+/* Small projects only have room for the logos. */
+.project[data-large='false'] p {
+  display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .project .glass:is(:hover, :focus-within) .project-art {
-    transform: scale(1.055);
-  }
-  .project {
-    transition: opacity 0.32s, translate 0.32s;
-    @starting-style {
-      opacity: 0;
-      translate: 0 12px;
-    }
-  }
+.project[data-large='false'] .project-tags {
+  flex: 0 0 var(--narrow);
+  flex-wrap: nowrap;
+  gap: 10px;
 }
-@container (max-width: 370px) {
-  .project-tags {
-    gap: 6px;
-  }
-  .project-meta {
-    font-size: 10px;
-    gap: 9px;
-  }
-  .project-info p {
-    font-size: 14px;
-    margin-bottom: 18px;
-  }
-  .project .circle-arrow {
-    width: 38px;
-    height: 38px;
-    margin-top: -12px;
+.project[data-large='false'] .project-tags span {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0;
+}
+
+@media (max-width: 1120px) {
+  .project-grid:has([data-large='true'] ~ [data-large='true']) p {
+    order: 0;
   }
 }
-@container (max-width: 399px) {
-  .project-tags span {
-    font-size: 11px;
-    gap: 5px;
-    padding: 6px 8px;
+@media (max-width: 900px) {
+  .project[data-large='true'] {
+    grid-column: span 12;
+    grid-row: auto;
   }
-  .project-tags svg {
-    width: 13px;
-    height: 13px;
-  }
-}
-@container (max-width: 330px) {
-  .project-tags {
-    gap: 4px;
-  }
-  .project-tags span {
-    padding-inline: 6px;
-    gap: 4px;
-    font-size: 10px;
-  }
-  .project-tags svg {
-    width: 12px;
-    height: 12px;
+  .project[data-large='false']:nth-child(-n + 3 of :not([hidden])) {
+    grid-column: span 6;
   }
 }
 @media (max-width: 760px) {
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
   .project-heading > div:last-child,
   .project-toolbar::after {
     display: none;
   }
   .project-toolbar {
-    margin: 21px 0 22px;
+    margin: 21px 0 26px;
   }
   .project-toolbar [role='status'] {
     position: absolute;
@@ -269,11 +358,107 @@
     font-size: clamp(12px, 3.3vw, 14px);
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .project-filters svg {
     display: none;
   }
-  .project .glass {
-    border-radius: 20px;
+  /* Every third project gets the full width: one, two, one, two. */
+  .project-grid .project {
+    grid-column: span 6;
+  }
+  .project-grid .project:is([data-large='true'], :nth-child(3n + 1 of :not([hidden]))) {
+    grid-column: span 12;
+  }
+  .project-meta {
+    font-size: 10px;
+    letter-spacing: clamp(0px, 2vw - 6.4px, 0.08em);
+  }
+  .project-info p {
+    order: 0;
+    margin-bottom: 8px;
+  }
+}
+
+/* Cards glide to their new places when the filter changes. The page around them stays live. */
+::view-transition {
+  pointer-events: none;
+}
+[data-morph='glide'] {
+  view-transition-name: none;
+}
+[data-morph='glide'] .screen {
+  view-transition-name: var(--screen);
+}
+[data-morph='glide'] .project-info {
+  view-transition-name: var(--words);
+  view-transition-class: words;
+}
+[data-morph='glide'] #projects + section {
+  view-transition-name: next-section;
+}
+[data-morph='glide'] header {
+  view-transition-name: header;
+}
+[data-morph='glide'] .ask-float {
+  view-transition-name: ask;
+}
+/* The blur behind the button would otherwise fill a square. */
+[data-morph='glide']::view-transition-group(ask) {
+  border-radius: 38px;
+}
+[data-morph]::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Two sizes of the same text are hard to read on top of each other. */
+[data-morph='glide']::view-transition-old(.words) {
+  animation-duration: 0.1s;
+}
+[data-morph='glide']::view-transition-new(.words) {
+  animation-duration: 0.3s;
+  animation-delay: 0.1s;
+}
+[data-morph='glide']::view-transition-new(*):only-child {
+  animation: card-in 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-morph='glide']::view-transition-old(*):only-child {
+  animation: card-in 0.25s reverse both;
+}
+[data-morph='glide']::view-transition-old(.words):only-child {
+  animation-duration: 0.12s;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+/* The cover of a project grows into its case study and returns to its place. */
+[data-morph='case'] .project-modal {
+  view-transition-name: case;
+}
+[data-morph='case'] [data-grows] {
+  view-transition-name: cover;
+}
+[data-morph='case'] .project-modal .dismiss {
+  view-transition-name: dismiss;
+}
+[data-morph='case']::view-transition-group(cover) {
+  z-index: 1;
+}
+[data-morph='case']::view-transition-group(dismiss) {
+  z-index: 2;
+}
+[data-morph='case']::view-transition-new(case) {
+  animation: case-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-morph='case']::view-transition-old(case) {
+  animation: case-in 0.22s ease-out reverse both;
+}
+@keyframes case-in {
+  from {
+    opacity: 0;
+    translate: 0 44px;
   }
 }

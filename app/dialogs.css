@@ -30,10 +30,24 @@ dialog::backdrop {
   width: min(92vw, 720px);
   overflow: hidden;
 }
+.project-modal .dismiss {
+  top: 22px;
+  right: 22px;
+}
 .case {
   max-height: calc(88dvh - 2px);
+  background: radial-gradient(ellipse 110% 460px at 50% 0, color-mix(in srgb, var(--tone) 24%, transparent), transparent);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.case .project-art {
+  overflow: clip;
+  width: auto;
+  margin: 12px 12px 0;
+  border-radius: 14px;
+}
+.case .kicker {
+  color: var(--tone);
 }
 .case-content {
   padding: clamp(20px, 4vw, 36px);

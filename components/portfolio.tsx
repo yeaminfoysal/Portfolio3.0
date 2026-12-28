@@ -5,7 +5,7 @@ import Mark from './mark'
 import { ArrowUpRight, Command, Menu, Search } from 'lucide-react'
 import { MotionConfig } from 'framer-motion'
 import { AmbientPaused, Backdrop } from './ambient'
-import { sections } from '@/content/portfolio'
+import { sections, type Project } from '@/content/portfolio'
 import dynamic from 'next/dynamic'
 import Hero from '@/components/hero'
 import Pathfinder from '@/components/pathfinder'
@@ -20,6 +20,7 @@ import { Background } from '@/components/background'
 import Testimonials from '@/components/testimonials'
 import Assistant, { Sphere } from '@/components/assistant'
 import Overlay, { type Panel } from '@/components/overlay'
+import { morphCase } from '@/components/morph'
 
 const PageMotion = dynamic(() => import('@/components/page-motion'), { ssr: false })
 
@@ -98,6 +99,11 @@ export default function Portfolio({ children, graph }: { children: React.ReactNo
   const [panel, setPanel] = useState<Panel>(null)
   const [still, setStill] = useState(false)
   const toggleEffects = () => setStill((value) => !value)
+  const open = (next: Panel) => {
+    const project = [next, panel].find((value) => typeof value === 'object' && value)
+    if (project) morphCase(project as Project, () => setPanel(next))
+    else setPanel(next)
+  }
   useEffect(() => {
     const shortcut = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -115,21 +121,21 @@ export default function Portfolio({ children, graph }: { children: React.ReactNo
           Skip to work
         </a>
         <PageMotion locked={!!panel} />
-        <Header open={setPanel} />
+        <Header open={open} />
         <Backdrop />
         <main>
           <Hero />
           <Statistics />
           <About />
-          <Projects open={setPanel} />
+          <Projects open={open} />
           {children}
           <Pixels />
           <Pathfinder />
-          <TechStack graph={graph} open={setPanel} />
+          <TechStack graph={graph} open={open} />
           <Services />
           <Background />
           <Testimonials />
-          <Assistant openProject={setPanel} />
+          <Assistant openProject={open} />
         </main>
         <Contact toggleEffects={toggleEffects} />
         <a
@@ -143,7 +149,7 @@ export default function Portfolio({ children, graph }: { children: React.ReactNo
           <Overlay
             key={typeof panel === 'string' ? panel : panel.name}
             panel={panel}
-            open={setPanel}
+            open={open}
             toggleEffects={toggleEffects}
           />
         )}

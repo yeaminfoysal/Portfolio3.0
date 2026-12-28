@@ -13,7 +13,7 @@ Edit [content/portfolio.ts](content/portfolio.ts).
 - Replace the starter name, introduction, about text, services, and skills. Set a city and IANA timezone together to display a clock.
 - Set a public email to enable mail and copy actions. Add public profiles to `socials`, for example `{ name: 'GitHub', href: 'https://github.com/your-handle' }`. An empty value keeps that link hidden.
 - Use only files intended for publication in `public`. Set `portrait` and `resume` to approved paths starting with `/`. The existing local portrait files are excluded from the static export by the postbuild script. A local Next development server can still serve files in `public` directly.
-- Replace entries in `projects` to personalize the six web project examples. The `group` field controls filtering. Set it to `Web apps`, `E-commerce` or `Websites`. Each card shows its `category`, `summary` and `tags`. Use a light accent for `color` so the label stays readable on dark cards.
+- Replace entries in `projects` to personalize the six web project examples. The first one gets the large place. The `group` field controls filtering. Set it to `Web apps`, `E-commerce` or `Websites`. Each project shows its `category` and the logos of its `tags`, and a large one adds its `summary`. Use a light accent for `color`. It tints the label, the line drawing of the cover and the case study.
 - Put 5:3 website screenshots in `public/projects/` and update `cover`, `alt` and the optional smaller `mobileCover`. Set `concept` to false for actual work. Add `website` and `source` for the live and repository links.
 - Replace the totals in `statistics` with whole numbers for clients, projects delivered, and coding hours. The site adds thousands separators and a plus sign. Set `statistics.sample` to `false` when all three totals are ready.
 - Edit the two positions in `experience` and the university entry in `education`. Set each entry's `sample` to `false` after replacing it with verified information.
@@ -30,6 +30,8 @@ Set `NEXT_PUBLIC_SITE_URL` to the final origin including https in the hosting bu
 ## Artwork
 
 The YF mark uses inline SVG paths and GSAP. The desktop and touch renderers share the shader for both the solid surface and its wireframe view. The interactive Code Lab displays the actual drawing functions from `sketches/`. Each function takes a position and layer between 0 and 1, a time in radians, and a frequency. The static build embeds its source code with the page.
+
+[Web projects](components/projects.tsx) shows each cover as a line drawing until a light passes over it and turns it into the finished screen. The mouse carries a lens that brings the lines back. [line-drawing.ts](components/line-drawing.ts) draws them from the screenshot itself, so a new cover needs no extra files. The projects glide to new places when the filter changes, and a cover grows into its case study. [morph.ts](components/morph.ts) uses the view transitions of the browser for both. With reduced motion or an older browser, the page changes at once.
 
 [Code to pixels](components/pixels.tsx) follows one card through four layers: HTML, the DOM tree, layout and paint. The stack uses CSS 3D transforms. [layers.ts](components/layers.ts) measures the rendered card to draw its layout boxes and connect each element across the layers. Edit the CSS rule to see which layers run again, or choose a layer to view it flat. The animation pauses offscreen. With reduced motion enabled, the stack stays still and changes appear immediately.
 

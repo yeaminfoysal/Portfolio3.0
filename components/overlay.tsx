@@ -1,7 +1,8 @@
 'use client'
 
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { AmbientPaused } from './ambient'
+import { canMorph } from './morph'
 import { ProjectCover, ProjectTags } from './projects'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ArrowRight, X, CornerDownLeft, Search, Github } from 'lucide-react'
@@ -23,7 +24,7 @@ const paletteSections = [
 
 function ProjectDetails({ project: p }: { project: Project }) {
   return (
-    <article className="case">
+    <article className="case" style={{ '--tone': p.color } as CSSProperties}>
       <ProjectCover project={p} />
       <div className="case-content">
         <p className="kicker">
@@ -166,7 +167,7 @@ export default function Overlay({ panel, open, toggleEffects }: Props) {
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={(typeof panel === 'string' || !canMorph()) && { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24 }}
       >

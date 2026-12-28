@@ -169,24 +169,6 @@ header:not(.scrolled) + .backdrop {
     opacity: 1;
   }
 }
-.project .circle-arrow {
-  position: relative;
-}
-.project .circle-arrow:before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border: 1px solid transparent;
-  border-top-color: var(--tone);
-  border-radius: inherit;
-  animation: turn 6s linear infinite;
-}
-.project:nth-child(2) .circle-arrow:before {
-  animation-delay: -1.4s;
-}
-.project:nth-child(3) .circle-arrow:before {
-  animation-delay: -3.6s;
-}
 @keyframes turn {
   to {
     transform: rotate(360deg);

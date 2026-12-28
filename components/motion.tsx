@@ -5,7 +5,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, useReducedMotion 
 
 type HoverProps = { children: ReactNode; className?: string }
 
-export function Tilt({ children, className = '', reveal = true }: HoverProps & { reveal?: boolean }) {
+export function Tilt({ children, className = '' }: HoverProps) {
   const reduce = useReducedMotion()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -27,7 +27,7 @@ export function Tilt({ children, className = '', reveal = true }: HoverProps & {
   return (
     <div
       className={'tilt-space ' + className}
-      data-enter={reveal || undefined}
+      data-enter
       onPointerEnter={move}
       onPointerMove={move}
       onPointerLeave={() => {
