@@ -244,7 +244,7 @@ export default function TechStack({ graph, open }: { graph: Graph; open: (projec
 
   return (
     <section id="stack" className="wrap section" data-reveal>
-      <div className="stack-top">
+      <div className="section-top">
         <div>
           <Heading index="06" label="Technologies" title="My tech stack" />
           <p className="muted" data-enter>
@@ -252,7 +252,7 @@ export default function TechStack({ graph, open }: { graph: Graph; open: (projec
           </p>
         </div>
         <button
-          className="stack-toggle"
+          className="section-toggle"
           aria-label={paused ? 'Play tech stack' : 'Pause tech stack'}
           onClick={() => setPaused(!paused)}
           data-enter

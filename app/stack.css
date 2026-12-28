@@ -1,37 +1,3 @@
-.stack-top {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(30px, 3.4vw, 50px);
-}
-.stack-top .section-head {
-  margin: 0;
-}
-.stack-top .muted {
-  margin-top: 18px;
-  max-width: 90ch;
-  font-size: clamp(16px, 1.24vw, 19px);
-}
-.stack-toggle {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-  width: 105px;
-  height: 44px;
-  background: linear-gradient(#ffffff0f, #ffffff04);
-  color: #d2dbee;
-  font-size: 14px;
-  transition: background-color 0.3s;
-}
-.stack-toggle:hover {
-  background-color: #233974;
-}
-
 .stack-stage {
   position: relative;
   isolation: isolate;
@@ -310,19 +276,6 @@
   }
 }
 @media (max-width: 760px) {
-  .stack-top h2 {
-    font-size: clamp(30px, 9.2vw, 44px);
-  }
-  .stack-top .muted {
-    margin-top: 12px;
-  }
-  .stack-toggle {
-    width: 42px;
-    height: 42px;
-  }
-  .stack-toggle span {
-    display: none;
-  }
   .stack-stage {
     grid-template-columns: 21% minmax(0, 1fr) 33% minmax(0, 1fr) 21%;
   }
@@ -389,7 +342,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stack-toggle,
   .stack-lines [data-lit] > .stack-pulse {
     display: none;
   }

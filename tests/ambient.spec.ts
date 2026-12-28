@@ -67,7 +67,7 @@ test('reduced motion keeps the illustrations still and the new effects out of th
     .toBe(true)
   expect(await pixelsChange(globe)).toBe(false)
   await expect(page.locator('.effects')).toBeHidden()
-  for (const selector of ['.halo i', '.comet', '.dust', '.floating-cap', '.plane', '.horizon i']) {
+  for (const selector of ['.halo i', '.comet', '.dust', '.floating-cap', '.trails', '.horizon i']) {
     await expect(page.locator(selector).first()).toHaveCSS('animation-name', 'none')
   }
 })

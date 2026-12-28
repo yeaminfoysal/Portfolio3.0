@@ -1,0 +1,881 @@
+/* Three demos share one card. Its corner and color reach each of them as --radius and --hue. */
+/* These change on every frame of a run. Without inheritance, only their own element is updated. */
+@property --p {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --heat {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+.services {
+  user-select: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 18px;
+}
+.service {
+  --pad: clamp(20px, 2vw, 28px);
+  --tone: oklch(0.72 0.17 var(--hue));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 18px;
+  padding: var(--pad);
+  border: 1px solid #96b7ff30;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #10172c, #080b16 60%, #0b0f1f);
+  box-shadow: inset 0 1px #ced5ff14;
+}
+.service::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 72% 60% at 50% 78%, oklch(0.5 0.19 var(--hue) / 0.42), transparent);
+}
+.service-copy {
+  user-select: text;
+}
+.service h3 {
+  margin-bottom: 8px;
+}
+.service .muted {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.service-1 .service-copy {
+  display: flex;
+  align-items: first baseline;
+  justify-content: space-between;
+  gap: 32px;
+}
+.service-1 .muted {
+  max-width: 45ch;
+}
+.service-1 h3 {
+  flex: none;
+}
+.service-2 {
+  grid-column: 1 / -1;
+  grid-template: 'copy plot move' auto 'presets plot move' auto 'code plot move' 1fr / minmax(0, 272px) 212px minmax(0, 1fr);
+  gap: 14px 36px;
+}
+
+/* A white dot marks everything that can be dragged. */
+.grip {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 50%;
+}
+.grip:active {
+  cursor: grabbing;
+}
+.grip:focus-visible {
+  outline-offset: -6px;
+}
+.grip::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 0 0 3px #3f7bff, 0 2px 12px #0008;
+  transition: scale 0.2s;
+}
+.grip:is(:hover, :active)::after {
+  scale: 1.25;
+}
+.grip i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px #7fb0ff;
+  animation: grip-pulse 2.6s ease-out infinite;
+}
+@keyframes grip-pulse {
+  0% { opacity: 0.9; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.7); }
+}
+
+/* The card. It is sized in em, so every copy keeps the same proportions. */
+.show {
+  --r: calc(var(--radius) * 0.0625em);
+  box-sizing: border-box;
+  position: relative;
+  width: 14.5em;
+  height: 13em;
+  padding: 0.625em;
+  border-radius: var(--r);
+  background: oklch(0.96 0.018 var(--hue));
+  color: oklch(0.26 0.09 var(--hue));
+  font: 500 16px / 1.3 'Manrope Variable', sans-serif;
+  letter-spacing: -0.02em;
+}
+:is(.mini, .move-card) .show {
+  outline: 1.5px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.3s;
+}
+.services:is([data-holding='draw'], :has(.draw :is(.grip, input):is(:active, :focus-visible)))
+  :is(.mini, .move-card)
+  .show {
+  outline-color: #a98dff;
+}
+.show-art {
+  overflow: hidden;
+  height: 8.1em;
+  border-radius: max(0.15em, var(--r) - 0.625em);
+}
+.night {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.night-high { stop-color: oklch(0.22 0.1 var(--hue)); }
+.night-low { stop-color: oklch(0.5 0.2 calc(var(--hue) + 18)); }
+.globe-light { stop-color: oklch(0.97 0.05 calc(var(--hue) + 70)); }
+.globe-tone { stop-color: oklch(0.8 0.15 calc(var(--hue) + 56)); }
+.globe-shade { stop-color: oklch(0.38 0.17 calc(var(--hue) + 26)); }
+.night-stars {
+  stroke: #fff;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.ring {
+  fill: none;
+  stroke: oklch(0.93 0.09 calc(var(--hue) + 60) / 0.85);
+  stroke-width: 3.4;
+}
+.glow { fill: oklch(0.85 0.13 calc(var(--hue) + 50) / 0.2); }
+.craters {
+  stroke: oklch(0.45 0.16 calc(var(--hue) + 30) / 0.35);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.hill { fill: oklch(0.2 0.09 var(--hue)); }
+.hill.far { fill: oklch(0.33 0.14 calc(var(--hue) + 8)); }
+.show-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  height: 3.65em;
+  padding: 0.55em 0.5em 0;
+  white-space: nowrap;
+}
+.show-text b {
+  display: block;
+  font-size: 1.18em;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+.show-text i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.35em;
+  height: 2.35em;
+  border-radius: min(50%, var(--r) * 0.62);
+  background: oklch(0.55 0.21 var(--hue));
+  color: white;
+}
+.show-text svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* 1. The card on a design canvas. */
+.draw {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 40px;
+  position: relative;
+  margin: 0 calc(var(--pad) * -1) calc(var(--pad) * -1);
+  padding: 26px var(--pad) var(--pad);
+}
+.draw::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#a9c4ff3d 1px, transparent 1.4px) 50% 0 / 18px 18px;
+  mask-image: linear-gradient(transparent, #000 60px);
+}
+.draw-card {
+  --edge: calc(var(--radius) * 1px);
+  position: relative;
+  place-self: center;
+  width: 232px;
+  height: 208px;
+}
+.draw-name,
+.draw-size {
+  position: absolute;
+  color: #b9a4ff;
+  font: 500 12px / 1 var(--mono);
+}
+.draw-name {
+  left: 0;
+  bottom: calc(100% + 9px);
+}
+.draw-name::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  background: currentColor;
+  rotate: 45deg;
+}
+.draw-size {
+  left: 50%;
+  top: calc(100% + 9px);
+  translate: -50%;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #3f7bff;
+  color: white;
+}
+.draw-outline {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid #6ea1ff;
+}
+.draw-outline::before {
+  --dot: linear-gradient(#fff, #fff);
+  --rim: linear-gradient(#3f7bff, #3f7bff);
+  --in: calc(100% - 1.5px);
+  content: '';
+  position: absolute;
+  inset: -5px;
+  background:
+    var(--dot) 1.5px 1.5px / 6px 6px,
+    var(--dot) var(--in) 1.5px / 6px 6px,
+    var(--dot) 1.5px var(--in) / 6px 6px,
+    var(--dot) var(--in) var(--in) / 6px 6px,
+    var(--rim) 0 0 / 9px 9px,
+    var(--rim) 100% 0 / 9px 9px,
+    var(--rim) 0 100% / 9px 9px,
+    var(--rim) 100% 100% / 9px 9px;
+  background-repeat: no-repeat;
+}
+.draw-arc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--edge) * 2);
+  height: calc(var(--edge) * 2);
+  border: 1px dashed #4f8bff;
+  border-radius: 50%;
+}
+.draw-arc.inner {
+  top: 10px;
+  right: 10px;
+  width: calc(max(0px, var(--edge) - 10px) * 2);
+  height: calc(max(0px, var(--edge) - 10px) * 2);
+  opacity: 0.6;
+}
+.draw-corner {
+  top: max(14px, var(--edge));
+  left: calc(100% - max(14px, var(--edge)));
+}
+.draw-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #96b7ff33;
+  border-radius: 14px;
+  background: #0a1122e6;
+  color: #9fb0d4;
+  font: 500 13px var(--mono);
+  white-space: nowrap;
+}
+.draw-bar b {
+  display: inline-block;
+  width: 2ch;
+  color: white;
+  font-weight: 500;
+}
+.draw-bar label {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.draw-bar input {
+  touch-action: pan-y;
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.draw-bar input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9px;
+  background: var(--wheel);
+}
+.draw-bar input::-moz-range-track {
+  height: 6px;
+  border-radius: 9px;
+  background: var(--wheel);
+}
+.draw-bar {
+  --wheel: linear-gradient(
+    90deg,
+    oklch(0.7 0.17 0),
+    oklch(0.7 0.17 45),
+    oklch(0.7 0.17 90),
+    oklch(0.7 0.17 135),
+    oklch(0.7 0.17 180),
+    oklch(0.7 0.17 225),
+    oklch(0.7 0.17 270),
+    oklch(0.7 0.17 315),
+    oklch(0.7 0.17 360)
+  );
+}
+.draw-bar input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 2px #3f7bff, 0 2px 10px #0008;
+}
+.draw-bar input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+/* 2. The page in a window that can be made narrower. One em is 16 pixels of the page. */
+.build {
+  --ems: 80;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-height: 384px;
+  container-type: inline-size;
+  margin-right: 14px;
+}
+.build-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  font-size: calc(100cqw / var(--ems));
+}
+.build-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 12px 12px 0 0;
+  background: #1c2540;
+  font: 500 11px var(--mono);
+}
+.build-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6477a8;
+}
+.build-bar span {
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 0 10px;
+  color: #a9b9de;
+}
+.mini {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+  background: oklch(0.925 0.035 var(--hue));
+  color: oklch(0.24 0.09 var(--hue));
+  font-family: 'Manrope Variable', sans-serif;
+  letter-spacing: -0.02em;
+}
+.mini > * {
+  position: absolute;
+}
+.mini .show {
+  height: auto;
+  padding: 0;
+  font-size: inherit;
+}
+.mini .show > * {
+  position: absolute;
+  height: auto;
+  padding: 0;
+}
+.mini .show-text {
+  font-size: 1em;
+}
+.mini-nav {
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  height: 5.25em;
+  padding: 0 4em;
+  font-weight: 600;
+}
+.mini-nav > b {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-right: auto;
+  font-size: 1.5em;
+  font-weight: 780;
+  letter-spacing: -0.05em;
+}
+.mini-nav > b i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  box-shadow: inset -0.24em 0.08em 0 oklch(0.55 0.21 var(--hue));
+}
+.mini-nav > svg {
+  display: none;
+  width: 1.9em;
+  height: 1.9em;
+}
+.mini em {
+  width: fit-content;
+  padding: 0.62em 1.2em;
+  border-radius: min(2em, var(--radius) * 0.05em);
+  background: oklch(0.55 0.21 var(--hue));
+  color: white;
+  font-style: normal;
+  font-weight: 700;
+}
+.mini[data-device='0'] .mini-nav {
+  padding: 0 1.5em;
+}
+.mini[data-device='1'] .mini-nav {
+  padding: 0 2.5em;
+}
+.mini[data-device='0'] .mini-nav :is(span, em),
+.mini[data-device='1'] .mini-nav span {
+  display: none;
+}
+.mini[data-device='0'] .mini-nav > svg {
+  display: block;
+}
+.mini-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8em;
+}
+.mini-copy b {
+  max-width: 6.2em;
+  font-weight: 780;
+  line-height: 0.98;
+  letter-spacing: -0.062em;
+}
+.mini-copy p {
+  font-size: 1.2em;
+}
+.mini-copy em {
+  font-size: 1.2em;
+}
+.mini-art {
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 0.075em);
+  background: linear-gradient(oklch(0.2 0.1 var(--hue)), oklch(0.46 0.19 calc(var(--hue) + 16)) 90%);
+}
+.mini-banner {
+  display: grid;
+  align-items: center;
+  padding: 0 2.6em;
+  border-radius: calc(var(--radius) * 0.075em);
+  background: oklch(0.55 0.21 var(--hue));
+  color: white;
+}
+.mini-banner b {
+  font-size: 2em;
+  font-weight: 740;
+  letter-spacing: -0.04em;
+}
+.trails {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 40em;
+  height: 40em;
+  margin: -20em 0 0 -20em;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  animation: turn 160s linear infinite;
+}
+.trails circle {
+  stroke: oklch(calc(0.94 - var(--i) * 0.06) calc(0.03 + var(--i) * 0.035) calc(var(--hue) + var(--i) * 26));
+}
+.dome {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 56%;
+  overflow: visible;
+}
+.dome-roof { fill: oklch(0.42 0.13 var(--hue)); }
+.dome-wall { fill: oklch(0.3 0.11 var(--hue)); }
+.dome-slit,
+.dome-light { fill: oklch(0.9 0.13 calc(var(--hue) + 150)); }
+.build-edge {
+  left: 100%;
+  top: 50%;
+  height: 80px;
+  margin-top: -40px;
+  cursor: ew-resize;
+}
+.build-edge:active {
+  cursor: ew-resize;
+}
+.build-edge::after,
+.build-edge i {
+  width: 9px;
+  height: 46px;
+}
+.build-width {
+  position: absolute;
+  right: 0;
+  bottom: 42px;
+  color: #a9bce6;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: right;
+}
+.build-width b {
+  display: block;
+  color: transparent;
+  background: linear-gradient(var(--tone), oklch(0.5 0.19 var(--hue) / 0.35));
+  background-clip: text;
+  font-size: min(23cqw, 160px);
+  font-weight: 720;
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+}
+.build-ruler {
+  position: relative;
+  height: 24px;
+  font-size: calc(100cqw / var(--ems));
+  background: repeating-linear-gradient(90deg, #8fb0ff52 0 1px, transparent 1px 2.5em) 0 0 / 100% 5px no-repeat;
+}
+.build-ruler span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid #8fb0ff80;
+}
+.build-ruler b {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  color: #7f8fb5;
+  font: 500 12px / 1 var(--mono);
+  transition: color 0.3s;
+}
+.build-ruler [data-on='true'] b {
+  color: white;
+}
+
+/* 3. The card in motion. Every frame gets the same time, so the gaps between them show the speed. */
+.plot {
+  grid-area: plot;
+  align-self: center;
+  position: relative;
+  aspect-ratio: 200 / 216;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.plot-grid {
+  stroke: #8fb0ff2b;
+}
+.plot-arm {
+  stroke: #7fa8ff;
+  stroke-width: 1.3;
+}
+.plot-curve {
+  stroke: var(--tone);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.plot-dot {
+  fill: white;
+}
+.plot-presets {
+  grid-area: presets;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.plot-code {
+  grid-area: code;
+  color: #a9bce6;
+  font: 500 13px var(--mono);
+}
+.plot-presets button {
+  height: 38px;
+  border: 1px solid #96b7ff2e;
+  border-radius: 11px;
+  color: #b2bfdb;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.plot-presets button:hover {
+  color: white;
+  background: #9bb7ff14;
+}
+.plot-presets button[aria-pressed='true'] {
+  color: white;
+  border-color: #6f99ff85;
+  background: linear-gradient(155deg, #2354ce88, #16347766);
+}
+.move {
+  --card: 9.6px;
+  grid-area: move;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  container-type: inline-size;
+}
+/* The frames and the card have a space each, so that the card always passes in front. */
+.move-space {
+  grid-area: 1 / 1;
+  position: relative;
+  perspective: 900px;
+  perspective-origin: 50% 35%;
+}
+.move-ghost,
+.move-card {
+  --turn: calc(var(--p) * 360deg - 26deg);
+  --arc: calc(var(--p) * (1 - var(--p)) * 4);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14.5em;
+  height: 13em;
+  margin-top: -6.5em;
+  font-size: var(--card);
+  border-radius: calc(var(--radius) * 0.0625em);
+  transform:
+    translate3d(
+      calc(var(--p) * (100cqw - 14.5em) - var(--p) * 3em),
+      calc(var(--arc) * -2.4em),
+      calc(var(--arc) * 13em)
+    )
+    rotate3d(0.18, 1, 0.05, var(--turn));
+}
+/* A frame that is seen from its edge would be a jagged line, so it fades. */
+.move-ghost {
+  opacity: calc((0.12 + 0.88 * max(cos(var(--turn)), -1 * cos(var(--turn)))) * (0.5 + var(--heat) * 0.5));
+  border: 1.5px solid oklch(0.85 0.12 var(--hue) / 0.95);
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      oklch(0.85 0.13 calc(var(--hue) + 50) / 0.24) 26%,
+      oklch(0.85 0.13 calc(var(--hue) + 50) / 0.9) 27% 28%,
+      transparent 29%
+    ),
+    oklch(0.7 0.17 var(--hue) / 0.17);
+}
+.move-card {
+  transform-style: preserve-3d;
+}
+.move-card > * {
+  position: absolute;
+  inset: 0;
+  font-size: inherit;
+}
+.move-card > i {
+  border-radius: inherit;
+  background: oklch(0.6 0.17 var(--hue));
+  transform: translateZ(calc(var(--i) * -0.13em));
+}
+.move-card .show {
+  backface-visibility: hidden;
+  transform: translateZ(0.05em);
+}
+.move-ticks {
+  position: relative;
+  height: 14px;
+  border-top: 1px solid #8fb0ff52;
+}
+.move-ticks i {
+  position: absolute;
+  top: 0;
+  left: calc(var(--p) * 100%);
+  width: 1px;
+  height: 9px;
+  background: var(--tone);
+}
+/* It lies under the middle of the card. */
+.move-ticks .move-light {
+  left: calc(var(--p) * (100% - 17.5em) + 7.25em);
+  width: 15em;
+  height: 26px;
+  margin: -13px 0 0 -7.5em;
+  font-size: var(--card);
+  background: radial-gradient(50% 50%, oklch(0.8 0.15 var(--hue) / 0.55), transparent);
+}
+
+.services-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+/* It waits until the panels have arrived. */
+.services-cursor[data-on='true'] {
+  opacity: 1;
+  transition-delay: 0.8s;
+}
+.services-cursor svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: -3px 0 0 -3px;
+  overflow: visible;
+  fill: #2f6bff;
+  stroke: white;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 6px #0008);
+  transform-origin: 3px 3px;
+  transition: scale 0.18s, translate 0.35s;
+}
+.services-cursor b {
+  position: absolute;
+  left: 17px;
+  top: 19px;
+  padding: 3px 9px;
+  border-radius: 3px 10px 10px;
+  background: #2f6bff;
+  color: white;
+  font-size: 12px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #0006;
+  transition: translate 0.35s;
+}
+.services-cursor[data-holding='true'] svg {
+  scale: 0.84;
+}
+/* The visitor has reached a control. */
+.services-cursor[data-aside='true'] :is(svg, b) {
+  translate: 26px 22px;
+}
+
+@media (max-width: 1100px) {
+  .service-1 .service-copy {
+    display: block;
+  }
+  .service-2 {
+    grid-template: 'copy plot' auto 'presets plot' auto 'code plot' 1fr 'move move' 250px / minmax(0, 1fr) 220px;
+  }
+  .plot-presets {
+    max-width: 320px;
+  }
+}
+@media (max-width: 900px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-0 {
+    grid-template: 'copy draw' / minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .draw {
+    margin: calc(var(--pad) * -1) calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+    padding: 52px var(--pad) var(--pad);
+  }
+  .draw::before {
+    mask-image: linear-gradient(90deg, transparent, #000 80px);
+  }
+}
+@media (max-width: 760px) {
+  .services {
+    gap: 14px;
+  }
+  .service {
+    border-radius: 22px;
+  }
+  .service-0 {
+    grid-template: auto auto / minmax(0, 1fr);
+  }
+  .draw {
+    margin: 0 calc(var(--pad) * -1) calc(var(--pad) * -1);
+    padding-top: 30px;
+  }
+  .draw::before {
+    mask-image: linear-gradient(transparent, #000 60px);
+  }
+  .build {
+    --ems: 41;
+    min-height: 420px;
+    margin-right: 10px;
+  }
+  .build-ruler {
+    display: none;
+  }
+  .build-width {
+    bottom: 12px;
+    font-size: 15px;
+  }
+  .service-2 {
+    grid-template: 'copy' auto 'move' 190px 'plot' auto 'presets' auto 'code' auto / minmax(0, 1fr);
+    gap: 16px;
+  }
+  .move {
+    --card: 6.6px;
+  }
+  .move-card > i:nth-child(even) {
+    display: none;
+  }
+  .plot {
+    justify-self: center;
+    width: 216px;
+  }
+  .plot-presets {
+    max-width: none;
+  }
+  .plot-presets button {
+    height: 44px;
+  }
+}

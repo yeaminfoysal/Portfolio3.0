@@ -241,74 +241,6 @@ header:not(.scrolled) + .backdrop {
 .now .loop {
   animation: turn 10s linear infinite;
 }
-.flowing-signal {
-  stroke: #cbf7ff;
-  stroke-width: 3;
-  stroke-dasharray: 0.047 0.953;
-  filter: drop-shadow(0 0 5px #419dff);
-  animation: signal-flow 5.7s linear infinite;
-}
-@keyframes signal-flow {
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-.services .sketch-icon {
-  position: absolute;
-  top: clamp(14px, 1.75vw, 30px);
-  right: clamp(16px, 2.3vw, 38px);
-  width: min(40%, 142px);
-  opacity: 0.9;
-  overflow: visible;
-  color: #72adff;
-}
-.pen-cursor {
-  transform: translate(22px, 56px);
-  animation: plot 4s ease-in-out infinite;
-}
-@keyframes plot {
-  0%,
-  100% {
-    transform: translate(21px, 58px);
-  }
-  38% {
-    transform: translate(69px, 42px);
-  }
-  78% {
-    transform: translate(116px, 25px);
-  }
-}
-.typing-lines {
-  stroke-dasharray: 100;
-  animation: typing 5s steps(20) infinite;
-}
-@keyframes typing {
-  0%,
-  7% {
-    stroke-dashoffset: 100;
-  }
-  67%,
-  86% {
-    stroke-dashoffset: 0;
-  }
-  98%,
-  100% {
-    stroke-dashoffset: 100;
-  }
-}
-.terminal-cursor {
-  animation: cursor 1.1s step-end infinite;
-}
-.plane {
-  animation: suspend 3.8s ease-in-out infinite;
-}
-.sketch-icon g:nth-child(2) .plane {
-  animation-delay: -0.6s;
-}
-.sketch-icon g:nth-child(3) .plane {
-  animation-delay: -1.2s;
-  stroke: #c1edff;
-}
 @keyframes suspend {
   0%,
   100% {
@@ -387,10 +319,6 @@ footer {
   .traces.right {
     display: none;
   }
-  .services .sketch-icon {
-    width: 98px;
-    top: 9px;
-  }
   .end {
     flex-wrap: wrap;
     gap: 22px;
@@ -403,8 +331,7 @@ footer {
   .effects {
     display: none;
   }
-  .packet,
-  .flowing-signal {
+  .packet {
     opacity: 0;
   }
 }

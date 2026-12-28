@@ -158,22 +158,6 @@ export default function PageMotion({ locked }: { locked: boolean }) {
                   })
                 },
               })
-              const circuit = group.querySelector('.circuit')
-              if (circuit) {
-                const wire = gsap.timeline({
-                  scrollTrigger: { trigger: circuit, start: 'top 87%', end: 'top 37%', scrub: 0.3 },
-                })
-                wire.from(circuit.querySelector('.signal-line'), {
-                  strokeDashoffset: 1,
-                  duration: 1,
-                  ease: 'none',
-                })
-                wire.from(
-                  circuit.querySelectorAll('.signal-node'),
-                  { opacity: 0, scale: 0, transformOrigin: 'center', duration: 0.09, stagger: 0.33 },
-                  0.13,
-                )
-              }
               const progress = group.querySelector('.timeline-progress')
               if (progress) {
                 gsap.from(progress, {

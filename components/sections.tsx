@@ -2,18 +2,13 @@
 
 import { useContext, useEffect, useState } from 'react'
 import { AmbientPaused } from './ambient'
-import { Sketch } from './diagrams'
 import Image from 'next/image'
 import {
   ArrowUpRight,
   ArrowUp,
   Download,
-  Layers,
   Globe2,
   GraduationCap,
-  CodeXml,
-  Box,
-  PencilRuler,
   Copy,
   Check,
   Sparkle,
@@ -22,7 +17,7 @@ import {
 } from 'lucide-react'
 import { Tilt } from './motion'
 import Mark from './mark'
-import { profile, services } from '@/content/portfolio'
+import { profile } from '@/content/portfolio'
 
 export function Heading({ index, label, title }: { index: string; label: string; title: string }) {
   return (
@@ -129,44 +124,6 @@ export function About() {
             <p className="muted">{profile.interests}</p>
           </div>
         </Tilt>
-      </div>
-    </section>
-  )
-}
-
-export function Services() {
-  return (
-    <section id="services" className="section wrap" data-reveal>
-      <Heading index="07" label="Expertise" title="What I do" />
-      <svg className="circuit" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden>
-        <defs>
-          <path
-            id="signal"
-            d="M0 16H158L180 38H213L235 16H554L576 38H624L646 16H965L987 38H1020L1042 16H1200"
-            pathLength="1"
-          />
-        </defs>
-        <use href="#signal" />
-        <use href="#signal" className="signal-line" />
-        <use href="#signal" className="flowing-signal loop" />
-        {[196, 600, 1004].map((x) => (
-          <circle className="signal-node" key={x} cx={x} cy="38" r="5" />
-        ))}
-      </svg>
-      <div className="services grid md:grid-cols-3 gap-5">
-        {services.map((s, i) => {
-          const Icon = [PencilRuler, CodeXml, Box][i] ?? Layers
-          return (
-            <Tilt key={s.name}>
-              <div>
-                <Icon size={30} strokeWidth={1.5} />
-                <Sketch index={i} />
-                <h3>{s.name}</h3>
-                <p className="muted">{s.text}</p>
-              </div>
-            </Tilt>
-          )
-        })}
       </div>
     </section>
   )
