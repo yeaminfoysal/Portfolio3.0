@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './sections.css';
+@import './about.css';
 @import './dialogs.css';
 @import './lab.css';
 @import './profile.css';

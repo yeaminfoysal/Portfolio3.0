@@ -2,20 +2,7 @@
 
 import { useContext, useEffect, useState } from 'react'
 import { AmbientPaused } from './ambient'
-import Image from 'next/image'
-import {
-  ArrowUpRight,
-  ArrowUp,
-  Download,
-  Globe2,
-  GraduationCap,
-  Copy,
-  Check,
-  Sparkle,
-  Pause,
-  Play,
-} from 'lucide-react'
-import { Tilt } from './motion'
+import { ArrowUpRight, ArrowUp, Copy, Check, Pause, Play } from 'lucide-react'
 import Mark from './mark'
 import { profile } from '@/content/portfolio'
 
@@ -38,94 +25,6 @@ export function Heading({ index, label, title }: { index: string; label: string;
         ))}
       </h2>
     </div>
-  )
-}
-
-function Location() {
-  const [time, setTime] = useState('')
-  useEffect(() => {
-    if (!profile.timezone) return
-    const format = new Intl.DateTimeFormat('en', {
-      timeZone: profile.timezone,
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-    const update = () => setTime(format.format(new Date()))
-    update()
-    const timer = setInterval(update, 15000)
-    return () => clearInterval(timer)
-  }, [])
-  return (
-    <p className="inline-flex items-center gap-2">
-      <Globe2 size={17} />
-      {profile.location} {time}
-    </p>
-  )
-}
-
-export function About() {
-  return (
-    <section id="about" className="section wrap" data-reveal>
-      <Heading index="01" label="About" title="A little about me" />
-      <div className={profile.portrait ? 'bento with-portrait' : 'bento'}>
-        {profile.portrait && (
-          <Tilt className="portrait">
-            <span className="halo" aria-hidden>
-              {[0, 1, 2, 3, 4].map((i) => (
-                <i key={i} className="loop" style={{ animationDelay: -i * 1.55 + 's' }} />
-              ))}
-            </span>
-            <Image
-              className="headshot"
-              src={profile.portrait}
-              width={840}
-              height={1119}
-              alt={'Portrait of ' + profile.name}
-            />
-            <Image className="photo-mark" src="/yf.svg" width={45} height={30} alt="" />
-          </Tilt>
-        )}
-        <Tilt className="bio">
-          <div>
-            {!profile.portrait && (
-              <div className="avatar">
-                <Image src="/yf.svg" width={46} height={30} alt="YF" />
-              </div>
-            )}
-            <h3>{profile.name}</h3>
-            <p className="muted">{profile.about}</p>
-            <div className="flex flex-wrap items-center gap-5 mt-6">
-              {profile.location && <Location />}
-              {profile.availability && <span>{profile.availability}</span>}
-              {profile.resume && (
-                <a href={profile.resume} className="text-link" download>
-                  Download résumé <Download size={16} />
-                </a>
-              )}
-            </div>
-          </div>
-        </Tilt>
-        <Tilt className="tools">
-          <div>
-            <h3>
-              <GraduationCap size={23} /> My background
-            </h3>
-            <p className="muted">Computer Science and Engineering</p>
-            <a className="text-link" href="#education">
-              Education <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </Tilt>
-        <Tilt className="now">
-          <div>
-            <h3>
-              <Sparkle className="loop" size={20} /> Right now
-            </h3>
-            <p className="muted">{profile.interests}</p>
-          </div>
-        </Tilt>
-      </div>
-    </section>
   )
 }
 

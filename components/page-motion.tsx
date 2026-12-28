@@ -116,7 +116,7 @@ export default function PageMotion({ locked }: { locked: boolean }) {
               })
               gsap.set(cards, {
                 y: mobile ? 15 : 32,
-                x: (_, el) => (el.matches('.timeline article, .tools, .now') ? (mobile ? 12 : 38) : 0),
+                x: (_, el) => (el.matches('.timeline article') ? (mobile ? 12 : 38) : 0),
                 scale: (_, el) =>
                   el.matches(
                     '.metric, .lab-frame, .portrait, .orb-wrap, .stack-stage, .review-frame',

@@ -220,7 +220,7 @@ header:not(.scrolled) + .backdrop {
     transform: scale(1);
   }
 }
-.now .loop {
+.about dt .loop {
   animation: turn 10s linear infinite;
 }
 @keyframes suspend {

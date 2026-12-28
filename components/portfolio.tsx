@@ -10,7 +10,8 @@ import dynamic from 'next/dynamic'
 import Hero from '@/components/hero'
 import Pathfinder from '@/components/pathfinder'
 import Pixels from '@/components/pixels'
-import { About, Contact } from '@/components/sections'
+import About from '@/components/about'
+import { Contact } from '@/components/sections'
 import Services from '@/components/services'
 import Projects from '@/components/projects'
 import { Statistics } from '@/components/technology'
@@ -95,7 +96,9 @@ function Header({ open }: { open: (next: Panel) => void }) {
   )
 }
 
-export default function Portfolio({ children, graph }: { children: React.ReactNode; graph: Graph }) {
+type Props = { children: React.ReactNode; graph: Graph; portrait: string }
+
+export default function Portfolio({ children, graph, portrait }: Props) {
   const [panel, setPanel] = useState<Panel>(null)
   const [still, setStill] = useState(false)
   const toggleEffects = () => setStill((value) => !value)
@@ -126,7 +129,7 @@ export default function Portfolio({ children, graph }: { children: React.ReactNo
         <main>
           <Hero />
           <Statistics />
-          <About />
+          <About code={portrait} />
           <Projects open={open} />
           {children}
           <Pixels />
