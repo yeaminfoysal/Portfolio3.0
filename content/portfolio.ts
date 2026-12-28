@@ -255,6 +255,7 @@ export const sections = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'lab', label: 'Code Lab' },
+  { id: 'pixels', label: 'Code to pixels' },
   { id: 'pathfinder', label: 'Pathfinder' },
   { id: 'stack', label: 'Tech stack' },
   { id: 'services', label: 'Services' },
@@ -311,6 +312,13 @@ export const questions = [
     answer:
       'Code Lab draws curves with JavaScript. Switch between Wave, Helix and Bloom, change the frequency, or pause the preview and copy the function.',
     section: 'lab',
+  },
+  {
+    prompt: 'How does Code to pixels work?',
+    keywords: 'code pixels pixel dom tree paint repaint render rendering browser',
+    answer:
+      'Code to pixels follows one card from its HTML through the DOM tree and layout to the painted result. Change its CSS to see which layers run again.',
+    section: 'pixels',
   },
   {
     prompt: 'How does Pathfinder work?',

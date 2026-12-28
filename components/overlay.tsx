@@ -13,6 +13,7 @@ export type Panel = 'menu' | 'palette' | Project | null
 const quickLinks = ['home', 'projects']
 const aliases: Record<string, string> = {
   feedback: 'feedback recommendations reviews',
+  pixels: 'pixels html css dom tree layout paint browser rendering',
   pathfinder: 'pathfinder pathfinding algorithms a* bfs breadth-first search maze',
 }
 const paletteSections = [

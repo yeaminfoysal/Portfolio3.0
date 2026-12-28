@@ -9,6 +9,7 @@ import { sections } from '@/content/portfolio'
 import dynamic from 'next/dynamic'
 import Hero from '@/components/hero'
 import Pathfinder from '@/components/pathfinder'
+import Pixels from '@/components/pixels'
 import { About, Contact, Services } from '@/components/sections'
 import Projects from '@/components/projects'
 import { Statistics, TechStack } from '@/components/technology'
@@ -24,6 +25,7 @@ const navItems = sections.filter(({ id }) =>
 )
 const navGroup: Record<string, string> = {
   stats: 'home',
+  pixels: 'lab',
   services: 'stack',
   education: 'experience',
   feedback: 'experience',
@@ -118,6 +120,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           <About />
           <Projects open={setPanel} />
           {children}
+          <Pixels />
           <Pathfinder />
           <TechStack />
           <Services />

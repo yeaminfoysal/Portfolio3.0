@@ -1,0 +1,810 @@
+/* The scene is sized in em, so one font size scales every layer and beam together. */
+.pixels-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pixels-layout > * {
+  grid-area: 1 / 1;
+}
+.pixels-intro {
+  width: fit-content;
+  height: fit-content;
+}
+.pixels-intro .section-head {
+  margin-bottom: 20px;
+}
+.pixels-intro .muted {
+  max-width: 34ch;
+  font-size: clamp(16px, 1.24vw, 19px);
+}
+.pixels-stage {
+  --tilt: 50;
+  --spin: -36;
+  --dx: 17.8;
+  --dy: 9.1;
+  --dz: 6.5;
+  --stack: translate3d(0, -0.6em, 0);
+  --face: 10.9em, -9em;
+  --near: 57.5;
+  --zoom: calc(150 / (150 - var(--near)));
+  --beat: 0.32s;
+  --paint-delay: 0.25s;
+  --glide: cubic-bezier(0.22, 0.9, 0.24, 1);
+  --late: cubic-bezier(0.6, 0, 0.15, 1);
+  position: relative;
+  height: 47em;
+  margin-inline: -6%;
+  overflow-x: clip;
+  perspective: 150em;
+  font: 500 min(0.972vw, 14.6px) / 1.4 var(--mono);
+  user-select: none;
+  /* Layers fly in front of the heading, but its text can still be selected. */
+  pointer-events: none;
+}
+.pixels-stage[data-held='true'] {
+  --beat: 0s;
+}
+.pixels-stage[data-run='2'] {
+  --paint-delay: 0.62s;
+}
+.pixels-space {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform-origin 1.35s var(--glide);
+}
+.pixels-stage[data-view] > .pixels-space {
+  transform-origin: 50% 50% calc(var(--near) * 1em);
+}
+.pixels-scene {
+  transform: var(--stack) rotateX(calc(var(--tilt) * 1deg)) rotateZ(calc(var(--spin) * 1deg));
+  transition: transform 1.3s var(--glide);
+}
+.pixels-stage[data-view] .pixels-scene {
+  transform: translate3d(var(--face), calc(var(--near) * 1em)) rotateX(0deg) rotateZ(0deg);
+  transition: transform 1.2s var(--late);
+}
+.pixels-floor {
+  position: absolute;
+  inset: -12em -4em;
+  transform: translateZ(-13em);
+  background:
+    linear-gradient(#7fa5ff30 0.07em, transparent 0.07em) 0 0 / 3.25em 3.25em,
+    linear-gradient(90deg, #7fa5ff30 0.07em, transparent 0.07em) 0 0 / 3.25em 3.25em;
+  mask-image: radial-gradient(ellipse 50% 50%, #000, transparent);
+  transition: opacity 0.6s;
+}
+.pixels-stage[data-view] .pixels-floor {
+  opacity: 0;
+}
+
+/*
+ * Each layer sits one step along from the last and a little closer to the viewer.
+ * The scene moves back before the layers spread out, and they gather again before it comes forward.
+ */
+.layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26em;
+  height: 18em;
+  margin: -9em 0 0 -13em;
+  border: 0.08em solid #a9c6ff4d;
+  border-radius: 1.3em;
+  background: linear-gradient(135deg, #1b2c5ee0, #0a1126f5 64%);
+  box-shadow:
+    inset 0 0.08em #dbe8ff2e,
+    -0.09em 0.13em 0 #3a5da6,
+    -0.18em 0.26em 0 #2b4a8a,
+    -0.27em 0.39em 0 #20386c,
+    -1.6em 2.4em 3.4em #01030a99;
+  transform-style: preserve-3d;
+  transform: translate3d(
+    calc(var(--level) * var(--dx) * 1em),
+    calc(var(--level) * var(--dy) * 1em),
+    calc(var(--level) * var(--dz) * 1em)
+  );
+  transition:
+    transform 1.3s var(--late) calc(var(--n) * 50ms),
+    opacity 0.45s,
+    border-color 0.25s,
+    background-color 0.45s;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.layer:hover {
+  border-color: #b9d2ffb3;
+}
+.pixels-stage[data-view] .layer {
+  transition-duration: 0.9s, 0.35s, 0.25s, 0.45s;
+  transition-timing-function: var(--glide);
+  transition-delay: 0s;
+}
+.layer[data-place='front'] {
+  background-color: #0a1229;
+  transform: none;
+}
+.layer[data-place='below'] {
+  transform: translate3d(0, calc(var(--depth) * -1em), calc(var(--depth) * 6em));
+}
+.layer[data-place='above'] {
+  opacity: 0;
+  transform: translate3d(0, 4em, 16em);
+  pointer-events: none;
+}
+.layer-name {
+  position: absolute;
+  left: 0.9em;
+  top: calc(100% + 0.75em);
+  color: #b9cdf6;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.4s 0.8s;
+}
+.layer-name b {
+  margin-right: 0.35em;
+  color: #6b9cff;
+  font-weight: inherit;
+}
+.layer-name em {
+  margin-left: 0.5em;
+  color: #72dcff;
+  font-style: normal;
+}
+.pixels-stage[data-view] .layer-name {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* A traced element lights up on one layer after another, and goes dark on all of them at once. */
+.pixels-stage [data-node],
+.pixels-stage [data-on] {
+  --wait: 0s;
+}
+.pixels-stage [data-on='true'] {
+  --wait: calc(var(--n) * var(--beat));
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+/* Chrome draws a layer this large at its original size, then zooms in. Larger text stays sharp. */
+.layer[data-place='front'] .sheet {
+  right: auto;
+  width: calc(100% * var(--zoom));
+  scale: calc(1 / var(--zoom));
+  font-size: calc(1em * var(--zoom));
+}
+.sheet p {
+  line-height: 1.74;
+  white-space: nowrap;
+  color: #f0f5ff;
+  transition: background-color 0.3s var(--wait);
+}
+.sheet .sheet-file {
+  margin-bottom: 0.55em;
+  padding: 0.35em 1.05em;
+  border-bottom: 0.08em solid #a9c6ff2b;
+  color: #8fa3cd;
+  font-size: 0.86em;
+}
+.sheet [data-on='true'] {
+  background-color: color-mix(in srgb, var(--tone) 27%, transparent);
+}
+.sheet .tag {
+  color: var(--tone);
+}
+.sheet .bracket {
+  color: #7f90ba;
+}
+.sheet .attribute {
+  color: #b3c2e6;
+}
+.sheet .value {
+  color: #ffbe8c;
+}
+.tree {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1.2s var(--glide);
+}
+.layer[data-place='front'] .tree {
+  transform: translateX(1.7em);
+}
+.tree svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tree g {
+  stroke-width: 0.09;
+  opacity: 0.55;
+  transition: opacity 0.3s var(--wait), stroke-width 0.3s var(--wait);
+}
+.tree g[data-on='true'] {
+  stroke-width: 0.17;
+  opacity: 1;
+}
+.tree button,
+.text-node {
+  position: absolute;
+  white-space: nowrap;
+}
+.tree button {
+  transform: translate3d(-50%, -50%, 0.7em);
+  padding: 0.34em 0.8em;
+  border: 0.08em solid color-mix(in srgb, var(--tone) 75%, transparent);
+  border-radius: 0.65em;
+  background: color-mix(in srgb, var(--tone) 17%, #0a1128);
+  color: var(--tone);
+  font-weight: 600;
+  transition:
+    background-color 0.3s var(--wait),
+    color 0.3s var(--wait),
+    box-shadow 0.3s var(--wait),
+    visibility 0.4s;
+}
+.tree button[data-on='true'] {
+  background: var(--tone);
+  color: #071029;
+  box-shadow: 0 0 1.6em color-mix(in srgb, var(--tone) 70%, transparent);
+}
+.layer:is([data-place='above'], [data-place='below']) button {
+  visibility: hidden;
+}
+.text-node {
+  transform: translate(-50%, -50%) scale(0.76);
+  color: #a4b3d6;
+}
+.layer-2 {
+  background:
+    linear-gradient(#8bb9ff24 0.07em, transparent 0.07em) 0 0 / 1.3em 1.3em,
+    linear-gradient(90deg, #8bb9ff24 0.07em, transparent 0.07em) 0 0 / 1.3em 1.3em,
+    linear-gradient(135deg, #14397fe6, #081741f5);
+}
+.layer-2 [data-node] {
+  position: absolute;
+  border: 0.08em solid var(--tone);
+  border-radius: 0.45em;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  transition:
+    left 0.62s var(--glide),
+    top 0.62s var(--glide),
+    width 0.62s var(--glide),
+    height 0.62s var(--glide),
+    background-color 0.3s var(--wait),
+    box-shadow 0.3s var(--wait);
+}
+.layer-2 [data-node='article'] {
+  border-radius: 1.5em;
+  background-image: repeating-linear-gradient(135deg, #8aadff33 0 0.08em, transparent 0.08em 0.5em);
+}
+.layer-2 [data-node='img'] {
+  --cross: transparent calc(50% - 0.05em), var(--tone) 50%, transparent calc(50% + 0.05em);
+  background-image: linear-gradient(to top right, var(--cross)), linear-gradient(to bottom right, var(--cross));
+}
+.layer-2 [data-node='img'],
+.layer-2 [data-node='div'] {
+  background-color: color-mix(in srgb, var(--tone) 9%, #0b2255);
+}
+.layer-2 [data-on='true'] {
+  background-color: color-mix(in srgb, var(--tone) 38%, #0b2255);
+  box-shadow: 0 0 0 0.08em var(--tone), 0 0 1.8em color-mix(in srgb, var(--tone) 50%, transparent);
+}
+.layer-2 [data-node] span {
+  position: absolute;
+  right: 0.5em;
+  bottom: 0.3em;
+  padding: 0 0.4em;
+  border-radius: 0.3em;
+  background: #071640d9;
+  color: #e4eeff;
+  font-size: 0.66em;
+  font-style: normal;
+  white-space: nowrap;
+}
+.layer-2 [data-node] b {
+  color: var(--tone);
+  font-weight: inherit;
+}
+.layer-2 [data-node='article'] span {
+  right: auto;
+  bottom: 0.05em;
+  left: 1.5em;
+}
+.layer-3 {
+  border-color: #a9c6ff2e;
+  background: linear-gradient(135deg, #22366a3d, #0a112633);
+  box-shadow: none;
+}
+
+/* The painted card is made of separate surfaces that rise once it has settled. */
+.ferry-turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.ferry-turn[data-turned='true'] {
+  transform: rotate(-7deg);
+}
+.ferry-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+.ferry {
+  --paper: #3a1c7c;
+  --accent: #ffb582;
+  --sky: #2a1973, #9440c6 32%, #ff947b 56%;
+  --sun: #ffe7b8;
+  --far: #7a3fae;
+  --near-hills: #452083;
+  --sea: #24115c;
+  display: flex;
+  gap: 1.2em;
+  width: 23.6em;
+  padding: 1em;
+  border-radius: 1.6em;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--paper) 82%, white), var(--paper) 58%);
+  box-shadow:
+    inset 0 0.08em #ffffff52,
+    -0.09em 0.13em 0 color-mix(in srgb, var(--paper) 60%, white),
+    -0.18em 0.26em 0 color-mix(in srgb, var(--paper) 74%, white),
+    -0.27em 0.39em 0 color-mix(in srgb, var(--paper) 88%, white),
+    0 0 6em color-mix(in srgb, var(--accent) 34%, transparent);
+  color: white;
+  font-family: 'Manrope Variable', sans-serif;
+  transform-style: preserve-3d;
+}
+.ferry[data-color='1'] {
+  --paper: #0c3c96;
+  --accent: #8fe3ff;
+  --sky: #0a2c86, #2f86f2 34%, #b9f0ff 56%;
+  --sun: #fbffff;
+  --far: #3a7fdc;
+  --near-hills: #164da8;
+  --sea: #0a2f7c;
+}
+.ferry[data-color='2'] {
+  --paper: #07594f;
+  --accent: #b6f7a6;
+  --sky: #04343f, #12907c 36%, #d3f7a5 56%;
+  --sun: #fbffd9;
+  --far: #1f8f7d;
+  --near-hills: #0b6459;
+  --sea: #063f44;
+}
+.harbor {
+  --lift: 0.35em;
+  position: relative;
+  flex: none;
+  width: 10.4em;
+  height: 12.8em;
+  border-radius: 1em;
+  background: linear-gradient(var(--sky), var(--sea) 60%);
+  transform-style: preserve-3d;
+}
+.harbor > * {
+  position: absolute;
+}
+.harbor-sun {
+  --lift: 0.25em;
+  left: 50%;
+  top: 14%;
+  width: 3em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--sun) 58%);
+  box-shadow: 0 0 2.2em var(--sun);
+}
+.harbor-coast {
+  --lift: 0.5em;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.harbor-coast .glints {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 26 9;
+  opacity: 0.72;
+  animation: glints 5s steps(20) infinite;
+}
+@keyframes glints {
+  to { stroke-dashoffset: -70; }
+}
+.harbor-boat {
+  --lift: 1.1em;
+  left: 10%;
+  bottom: 15%;
+  width: 4.8em;
+  overflow: visible;
+  animation: ferry-crossing 9s ease-in-out infinite alternate;
+}
+@keyframes ferry-crossing {
+  0% { translate: 0 0; rotate: -2deg; }
+  50% { translate: 24% -5%; rotate: 2deg; }
+  100% { translate: 48% 0; rotate: -1deg; }
+}
+.ferry-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 0.75em;
+  transform-style: preserve-3d;
+}
+.ferry-copy b {
+  --lift: 0.36em;
+  font-size: 1.95em;
+  font-weight: 690;
+  line-height: 1.1;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+}
+.ferry-copy span {
+  --lift: 0.5em;
+  color: #ffffffcc;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.ferry-copy i {
+  --lift: 1.3em;
+  margin-top: 0.4em;
+  padding: 0.7em 1.25em;
+  border-radius: 9em;
+  background: var(--accent);
+  color: #14102c;
+  font-size: 0.92em;
+  font-style: normal;
+  font-weight: 720;
+  white-space: nowrap;
+}
+.ferry[data-column='true'] {
+  flex-direction: column;
+  gap: 0.9em;
+  width: 15em;
+}
+.ferry[data-column='true'] .harbor {
+  width: 100%;
+  height: 6.7em;
+}
+.ferry[data-column='true'] .harbor-sun {
+  top: 3%;
+}
+.ferry[data-column='true'] .harbor-boat {
+  bottom: 4%;
+}
+.ferry[data-column='true'] .ferry-copy {
+  gap: 0.5em;
+}
+.ferry [data-node],
+.harbor > * {
+  transition: transform 0.25s, outline-color 0.3s var(--wait);
+}
+.pixels-stage:not([data-view]) .ferry-frame[data-settled='true'] :is(.harbor, .harbor > *, .ferry-copy > *) {
+  transform: translateZ(var(--lift));
+  transition: transform 0.7s var(--glide), outline-color 0.3s var(--wait);
+}
+.ferry-frame [data-node] {
+  outline: 0.13em solid transparent;
+  outline-offset: 0.28em;
+}
+.ferry-frame [data-on='true'] {
+  outline-color: var(--tone);
+}
+
+/* Repaint one diagonal of tiles at a time. The new card replaces the old one along the edge. */
+.ferry-frame:not(:last-of-type) {
+  animation: clear 0.95s steps(16) var(--paint-delay) forwards;
+}
+.ferry-frame[data-painting='true'] {
+  animation: paint 0.95s steps(16) var(--paint-delay) both;
+}
+.paint-edge {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#e4f7ff 0.08em, transparent 0.08em) 0 0 / 10% 14.2857%,
+    linear-gradient(90deg, #e4f7ff 0.08em, transparent 0.08em) 0 0 / 10% 14.2857%,
+    #7ed6ff73;
+  opacity: 0;
+  animation: paint-edge 0.95s steps(16) var(--paint-delay) forwards;
+}
+@keyframes clear {
+  from { clip-path: var(--old-from); }
+  to { clip-path: var(--old-to); }
+}
+@keyframes paint {
+  from { clip-path: var(--new-from); }
+  to { clip-path: var(--new-to); }
+}
+@keyframes paint-edge {
+  from { opacity: 1; clip-path: var(--edge-from); }
+  to { opacity: 1; clip-path: var(--edge-to); }
+}
+
+/* Light sweeps across the layers that had to run again. */
+.layer-run {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: layer-run 1.5s ease-out;
+}
+.layer-3 .layer-run {
+  animation-delay: var(--paint-delay);
+}
+.layer-run::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, #c9efff70 50%, transparent 68%);
+  animation: layer-sweep 0.9s ease-in-out both;
+  animation-delay: inherit;
+}
+@keyframes layer-run {
+  0%, 100% { opacity: 0; box-shadow: inset 0 0 0 0 #8fe0ff; }
+  20% { opacity: 1; box-shadow: inset 0 0 0 0.16em #b8edff, inset 0 0 3em #5cc3ff80; }
+}
+@keyframes layer-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.beams {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+}
+.beam {
+  position: absolute;
+  left: 0;
+  top: -0.05em;
+  height: 0.1em;
+  transform-origin: 0 50%;
+  container-type: inline-size;
+  background: var(--tone);
+  opacity: 0.34;
+  transition:
+    opacity 0.35s var(--wait),
+    transform 0.62s var(--glide),
+    width 0.62s var(--glide);
+  /* Connect the layers once they have reached their places. */
+  animation: beam-in 0.5s 1.1s backwards;
+}
+@keyframes beam-in {
+  from { opacity: 0; }
+}
+.beam[data-on='true'] {
+  opacity: 1;
+  box-shadow: 0 0 0.7em var(--tone);
+}
+.beam b {
+  position: absolute;
+  inset: -0.12em auto -0.12em 0;
+  width: 3.4em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, transparent, var(--tone) 55%, #fff);
+  opacity: 0;
+}
+.beam[data-on='true'] b {
+  animation: beam-climb 2.6s linear var(--wait) infinite;
+}
+@keyframes beam-climb {
+  0% { opacity: 1; transform: translateX(-3.4em); }
+  15% { opacity: 1; }
+  17%, 100% { opacity: 0; transform: translateX(100cqw); }
+}
+.pixels-stage[data-view] .beam {
+  opacity: 0;
+  transition: opacity 0.2s;
+  animation: none;
+}
+
+.pixels-rule {
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 352px);
+  padding: 15px 18px;
+  border: 1px solid #96b7ff40;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #111d38f2, #080e1cf7 48%, #13142bf2);
+  box-shadow: inset 0 1px #ced5ff18, 0 12px 60px #0a3ea126;
+  color: #8e9dc0;
+  font: 500 13px / 1.5 var(--mono);
+}
+.pixels-rule b {
+  color: #ffbe8c;
+  font-weight: inherit;
+}
+.pixels-rule [role='group'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  padding-left: 14px;
+}
+.pixels-rule [role='group'] > span {
+  color: #a9cbff;
+}
+.pixels-rule [role='group'] > div {
+  display: flex;
+  gap: 3px;
+}
+.pixels-rule button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #aab8d8;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.pixels-rule button:hover {
+  color: white;
+  background: #9bb7ff14;
+}
+.pixels-rule button[aria-pressed='true'] {
+  color: white;
+  border-color: #6f99ff85;
+  background: linear-gradient(155deg, #2354ce88, #16347766);
+}
+.pixels-rule button i {
+  width: 18px;
+  height: 18px;
+  margin-inline: -2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff70;
+}
+.pixels-rule [role='status'] {
+  min-height: calc(3em + 12px);
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  color: #c4d3f2;
+  font: 500 13px / 1.5 'Manrope Variable', sans-serif;
+}
+.pixels-views {
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 376px;
+}
+.pixels-views [role='group'] {
+  display: flex;
+  padding: 4px;
+  border: 1px solid #96b7ff38;
+  border-radius: 99px;
+  background: #0a1122e6;
+}
+.pixels-views button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 40px;
+  border-radius: 99px;
+  color: #b2bfdb;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  transition: color 0.2s, background-color 0.2s;
+}
+.pixels-views [role='group'] button {
+  padding: 0 16px;
+}
+.pixels-views button:hover {
+  color: white;
+}
+.pixels-views button[aria-pressed='true'] {
+  color: white;
+  background: linear-gradient(135deg, #437eff, #2259ed);
+  box-shadow: inset 0 1px 2px #dbeeff7a, 0 4px 22px #1a57ff36;
+}
+.pixels-views > button {
+  height: 42px;
+  border: 1px solid #96b7ff38;
+  background: #0a1122e6;
+}
+.pixels-layout[data-paused='true'] .loop {
+  animation-play-state: paused;
+}
+
+/* A taller stage moves the CSS panel clear of the layers. */
+@media (max-width: 1240px) {
+  .pixels-stage {
+    --stack: translate3d(0, -3.1em, 0);
+    --face: 10.9em, -11.5em;
+    height: 52em;
+  }
+}
+@media (max-width: 1120px) {
+  .pixels-layout {
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 12px 24px;
+  }
+  .pixels-layout > * {
+    grid-area: auto;
+  }
+  .pixels-rule {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+  .pixels-stage {
+    --stack: translate3d(0, 1.2em, 0);
+    --face: 0em, -0.8em;
+    --near: 66;
+    grid-column: 1 / -1;
+    height: 44em;
+    font-size: 1.045vw;
+  }
+  .pixels-views {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .pixels-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .pixels-stage {
+    --tilt: 57;
+    --dx: 0;
+    --dy: 0;
+    --dz: 13;
+    --stack: translate3d(0, 0, 0);
+    --near: 27;
+    height: 53em;
+    font-size: min(2.76vw, 15px);
+  }
+  .layer-name {
+    right: 0.9em;
+    left: auto;
+  }
+  .pixels-rule {
+    grid-area: auto;
+    width: 100%;
+  }
+  .pixels-rule button {
+    min-width: 42px;
+    height: 42px;
+  }
+  .pixels-rule [role='group'] {
+    min-height: 46px;
+    padding-left: 6px;
+  }
+  .pixels-views {
+    width: 100%;
+  }
+  .pixels-views [role='group'] {
+    flex: 1;
+  }
+  .pixels-views [role='group'] button {
+    flex: auto;
+    min-width: 0;
+    padding: 0 4px;
+  }
+}

@@ -190,7 +190,7 @@ export default function Pathfinder() {
   return (
     <section id="pathfinder" className="section wrap" data-reveal>
       <div className="maze-intro">
-        <Heading index="04" label="Algorithms" title="Pathfinder" />
+        <Heading index="05" label="Algorithms" title="Pathfinder" />
         <p className="muted" data-enter>
           Draw walls to change the route. Compare how two algorithms find the shortest path from A to B.
         </p>
