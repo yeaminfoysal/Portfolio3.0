@@ -156,6 +156,27 @@ export const projects: Project[] = [
   },
 ]
 
+// This site takes its place among the projects in the tech stack. Clear its tags to hide it.
+export const thisSite: Pick<Project, 'name' | 'category' | 'color' | 'tags'> = {
+  name: 'This site',
+  category: 'You’re here',
+  color: '#699aff',
+  tags: [
+    'Next.js',
+    'React',
+    'TypeScript',
+    'JavaScript',
+    'Tailwind CSS',
+    'Framer Motion',
+    'GSAP',
+    'Three.js',
+    'WebGL',
+    'HTML5',
+    'CSS',
+    'Git',
+  ],
+}
+
 export const services = [
   {
     name: 'Interface design',

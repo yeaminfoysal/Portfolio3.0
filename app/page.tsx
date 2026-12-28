@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import Portfolio from '@/components/portfolio'
 import CodeLab from '@/components/code-lab'
+import { buildGraph } from '@/components/tech-graph'
 import { sketches } from '@/sketches'
 
 export default async function Home() {
@@ -17,7 +18,7 @@ export default async function Home() {
   )
 
   return (
-    <Portfolio>
+    <Portfolio graph={buildGraph()}>
       <CodeLab sources={sources} />
     </Portfolio>
   )

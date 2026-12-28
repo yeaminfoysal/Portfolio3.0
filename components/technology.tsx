@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { CodeXml, Pause, Play } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { CodeXml } from 'lucide-react'
 import {
   siReact,
   siNextdotjs,
@@ -25,8 +25,7 @@ import {
   siStripe,
   type SimpleIcon,
 } from 'simple-icons'
-import { profile, statistics } from '@/content/portfolio'
-import { Heading } from './sections'
+import { statistics } from '@/content/portfolio'
 import { Tilt } from './motion'
 import { MotionCanvas } from './ambient'
 
@@ -102,65 +101,16 @@ const tints: Record<string, string> = {
   Stripe: '#aba5ff',
 }
 
-export function TechnologyIcon({ name, copy }: { name: string; copy?: boolean }) {
-  const icon = icons[name]
-  if (!icon) return <CodeXml aria-hidden />
-
-  // Only the original row in the moving tech stack defines reusable SVG paths.
-  const id = 'tool-' + icon.slug
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden fill={tints[name] || '#' + icon.hex}>
-      {copy ? <use href={'#' + id} /> : <path id={copy === false ? id : undefined} d={icon.path} />}
-    </svg>
-  )
+export function toolTone(name: string) {
+  return tints[name] ?? (icons[name] ? '#' + icons[name].hex : '#a5adbf')
 }
 
-const middle = Math.ceil(profile.tools.length / 2)
-const rows = [profile.tools.slice(0, middle), profile.tools.slice(middle)]
-
-export function TechStack() {
-  const [paused, setPaused] = useState(false)
-  const rails = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = rails.current!
-    const observer = new IntersectionObserver(([entry]) => {
-      el.dataset.visible = String(entry.isIntersecting)
-    })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+export function TechnologyIcon({ name }: { name: string }) {
+  const icon = icons[name]
+  if (!icon) return <CodeXml aria-hidden />
   return (
-    <section id="stack" className="wrap section" data-reveal>
-      <div className="stack-top">
-        <Heading index="06" label="Technologies" title="My tech stack" />
-        <button
-          className="stack-toggle"
-          aria-label={paused ? 'Play tech stack' : 'Pause tech stack'}
-          onClick={() => setPaused((v) => !v)}
-          data-enter
-        >
-          {paused ? <Play size={15} /> : <Pause size={15} />}
-          <span>{paused ? 'Play' : 'Pause'}</span>
-        </button>
-      </div>
-      <div className="stack-stage" data-enter>
-        <div className="stack-rails" ref={rails} data-paused={paused}>
-          {rows.map((names, row) => (
-            <div className="stack-row" key={row}>
-              {[0, 1].map((copy) => (
-                <ul aria-hidden={copy === 1} key={copy}>
-                  {names.map((name) => (
-                    <li key={name}>
-                      <TechnologyIcon name={name} copy={copy === 1} />
-                      {name}
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <svg viewBox="0 0 24 24" aria-hidden fill={toolTone(name)}>
+      <path d={icon.path} />
+    </svg>
   )
 }

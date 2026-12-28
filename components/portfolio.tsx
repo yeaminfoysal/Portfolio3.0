@@ -12,7 +12,9 @@ import Pathfinder from '@/components/pathfinder'
 import Pixels from '@/components/pixels'
 import { About, Contact, Services } from '@/components/sections'
 import Projects from '@/components/projects'
-import { Statistics, TechStack } from '@/components/technology'
+import { Statistics } from '@/components/technology'
+import TechStack from '@/components/tech-stack'
+import type { Graph } from '@/components/tech-graph'
 import { Background } from '@/components/background'
 import Testimonials from '@/components/testimonials'
 import Assistant, { Sphere } from '@/components/assistant'
@@ -91,7 +93,7 @@ function Header({ open }: { open: (next: Panel) => void }) {
   )
 }
 
-export default function Portfolio({ children }: { children: React.ReactNode }) {
+export default function Portfolio({ children, graph }: { children: React.ReactNode; graph: Graph }) {
   const [panel, setPanel] = useState<Panel>(null)
   const [still, setStill] = useState(false)
   const toggleEffects = () => setStill((value) => !value)
@@ -122,7 +124,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           {children}
           <Pixels />
           <Pathfinder />
-          <TechStack />
+          <TechStack graph={graph} open={setPanel} />
           <Services />
           <Background />
           <Testimonials />

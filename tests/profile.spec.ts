@@ -13,15 +13,20 @@ test('stats count up and the tech stack can be paused and resumed', async ({ pag
   await expect(numbers).toHaveText(totals)
   await expect(numbers.first()).toBeInViewport()
   await page.getByRole('link', { name: 'Tech stack' }).click()
-  const track = page.locator('.stack-row ul').first()
-  await expect(page.locator('.stack-rails')).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('.stack-stage')).toBeInViewport()
   await expect(page.locator('html')).not.toHaveClass(/lenis-scrolling/)
-  await expect(track).toHaveCSS('animation-play-state', 'running')
+  // The graph lights up one project after another.
+  const chosen = page.locator('.stack-projects [data-chosen="true"] .stack-name')
+  const shown = await chosen.textContent()
+  await expect(chosen).not.toHaveText(shown!)
+  await expect(page.locator('.stack-pulse:visible')).not.toHaveCount(0)
   await page.getByLabel('Pause tech stack').click()
-  await expect(track).toHaveCSS('animation-play-state', 'paused')
+  const paused = await chosen.textContent()
+  await page.waitForTimeout(3200)
+  await expect(chosen).toHaveText(paused!)
+  await expect(page.locator('.stack-pulse:visible')).toHaveCount(0)
   await page.getByLabel('Play tech stack').click()
-  await expect(track).toHaveCSS('animation-play-state', 'running')
-  await expect(page.locator('#stack').getByRole('listitem')).toHaveText(profile.tools)
+  await expect(chosen).not.toHaveText(paused!)
 })
 
 test('the palette and the assistant point to the new content', async ({ page }) => {
@@ -91,11 +96,13 @@ test('reduced motion shows every technology and mobile headings fit', async ({ p
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#stack')
   await expect(page.getByLabel('Pause tech stack')).toBeHidden()
-  await expect(page.locator('.stack-row ul').first()).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('.stack-stage [data-lit="true"]')).toHaveCount(0)
+  const shown = await page.locator('.stack-tools button:visible').allTextContents()
+  expect(shown.map((text) => text.split(',')[0])).toEqual(expect.arrayContaining(profile.tools))
   for (const width of [320, 390, 761, 768, 920, 1280]) {
     await page.setViewportSize({ width, height: 844 })
     const invalid = await page
-      .locator('#stack li:visible, #feedback h2, .metric, .degree, .reviews, .review-nav, .bar nav a:visible')
+      .locator('#stack button:visible, #feedback h2, .metric, .degree, .reviews, .review-nav, .bar nav a:visible')
       .evaluateAll((els) =>
         els
           .filter((el) => {

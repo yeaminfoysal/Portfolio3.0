@@ -1,0 +1,396 @@
+.stack-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(30px, 3.4vw, 50px);
+}
+.stack-top .section-head {
+  margin: 0;
+}
+.stack-top .muted {
+  margin-top: 18px;
+  max-width: 90ch;
+  font-size: clamp(16px, 1.24vw, 19px);
+}
+.stack-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  width: 105px;
+  height: 44px;
+  background: linear-gradient(#ffffff0f, #ffffff04);
+  color: #d2dbee;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+.stack-toggle:hover {
+  background-color: #233974;
+}
+
+.stack-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) clamp(320px, 27vw, 340px) minmax(0, 1fr) auto;
+}
+.stack-stage::before {
+  content: '';
+  position: absolute;
+  inset: -4% 0;
+  z-index: -1;
+  background: radial-gradient(#aac8ff50 0.8px, transparent 1px) 50% 0 / 14px 14px;
+  mask-image: radial-gradient(ellipse 50% 50%, #000b, transparent);
+}
+.stack-stage ul {
+  display: grid;
+  grid-auto-rows: minmax(56px, 1fr);
+}
+.stack-stage li {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+.stack-tools li {
+  justify-items: end;
+}
+.stack-tools:last-child li {
+  justify-items: start;
+}
+.stack-stage button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border: 1px solid transparent;
+  outline-offset: 3px;
+  transition:
+    color 0.25s,
+    opacity 0.3s,
+    border-color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.3s;
+}
+/* The light reaches the other end of a line a moment after it leaves. */
+.stack-stage [data-lit='true']:not([data-chosen='true']) {
+  transition-delay: 0.18s;
+}
+.stack-tools button {
+  gap: 12px;
+  height: 44px;
+  padding-inline: 14px 18px;
+  border-radius: 13px;
+  color: #c6d0e4;
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+}
+.stack-tools:last-child button {
+  padding-inline: 18px 14px;
+}
+.stack-tools svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+.stack-tools [data-lit='true'] {
+  color: white;
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  background-color: color-mix(in srgb, var(--tone) 13%, #0b1020);
+}
+.stack-tools [aria-pressed='true'] {
+  box-shadow: 0 0 26px -5px var(--tone);
+}
+
+/* The sockets where the lines plug in. */
+.stack-tools [data-linked='true']::after,
+.stack-projects li::before,
+.stack-projects li::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  translate: 50% -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 70%, #0b1020);
+  box-shadow: 0 0 0 3px #080b15;
+  transition: background-color 0.25s;
+}
+.stack-tools:last-child li::after,
+.stack-projects li::before {
+  right: auto;
+  left: 0;
+  translate: -50% -50%;
+}
+.stack-stage li:has([data-lit='true'])::before,
+.stack-stage li:has([data-lit='true'])::after {
+  background: color-mix(in srgb, var(--tone) 60%, white);
+}
+
+.stack-projects,
+.stack-projects li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.stack-projects button {
+  height: 70px;
+  gap: 16px;
+  padding: 6px 18px 6px 6px;
+  border-radius: 16px;
+  border-color: var(--line);
+  background: linear-gradient(120deg, #131826, #0a0c14);
+  box-shadow: inset 0 1px #ffffff0d;
+}
+.stack-projects .project-art {
+  flex: none;
+  display: grid;
+  grid-template-rows: 100%;
+  place-items: center;
+  width: 94px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #3d7bff, #12338f);
+}
+.stack-projects .project-art img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stack-projects .project-art img[src$='.svg'] {
+  width: auto;
+  height: 38%;
+}
+.stack-name,
+.stack-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stack-name {
+  flex: 1;
+  font-size: clamp(16px, 1.32vw, 19px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.stack-name small {
+  display: block;
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--tone) 78%, white);
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.stack-projects button > svg {
+  flex: none;
+  color: #8f9bb8;
+  transition: color 0.25s, translate 0.25s;
+}
+.stack-projects [data-chosen='true'] > svg {
+  color: white;
+  translate: 2px -2px;
+}
+.stack-projects [data-lit='true'] {
+  border-color: color-mix(in srgb, var(--tone) 80%, transparent);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--tone) 24%, #0d1220), #0b0f1b);
+  box-shadow:
+    inset 0 1px #ffffff1a,
+    0 0 34px -6px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+.stack-stage[data-held='true'] button:not([data-lit='true']) {
+  opacity: 0.42;
+}
+
+.stack-lines {
+  position: relative;
+  min-width: 0;
+}
+.stack-lines svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stack-lines[data-mirrored='true'] svg {
+  transform: scaleX(-1);
+}
+.stack-lines path {
+  stroke: var(--tone);
+  stroke-dasharray: 101;
+}
+.stack-line {
+  stroke-width: 1.25;
+  stroke-opacity: calc(0.34 + 0.6 * var(--swing, 0));
+  transition:
+    stroke-dashoffset 1s cubic-bezier(0.3, 0.6, 0.2, 1) calc(var(--i) * 28ms),
+    stroke-opacity 0.2s;
+}
+.stack-stage[data-drawn='false'] .stack-line {
+  stroke-dashoffset: 101;
+}
+.stack-stage[data-held='true'] .stack-line {
+  stroke-opacity: calc(0.13 + 0.6 * var(--swing, 0));
+}
+.stack-light {
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-lit] > .stack-light {
+  opacity: 1;
+  animation: light-up 0.55s cubic-bezier(0.3, 0.5, 0.3, 1);
+}
+[data-lit='tool'] > .stack-light {
+  --from: 101;
+}
+[data-lit='project'] > .stack-light {
+  --from: -101;
+}
+@keyframes light-up {
+  from {
+    stroke-dashoffset: var(--from);
+  }
+}
+.stack-lines .stack-pulse {
+  display: none;
+  stroke: color-mix(in srgb, var(--tone) 22%, white);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 49.99;
+  filter: drop-shadow(0 0 4px var(--tone));
+  animation:
+    light-run 2s linear calc(var(--i) * -0.35s) infinite,
+    light-in 0.3s 0.35s backwards;
+}
+/* Packets on dark lines would cost as much as the ones on show. */
+.stack-lines [data-lit] > .stack-pulse {
+  display: inline;
+}
+[data-lit='project'] > .stack-pulse {
+  animation-direction: reverse, normal;
+}
+.stack-stage[data-paused='true'] .stack-pulse,
+[data-still] .stack-lines .stack-pulse {
+  display: none;
+}
+@keyframes light-run {
+  from {
+    stroke-dashoffset: 50;
+  }
+}
+@keyframes light-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .stack-stage {
+    grid-template-columns: auto minmax(0, 1fr) 250px minmax(0, 1fr) auto;
+  }
+  .stack-projects button {
+    gap: 12px;
+    padding-right: 12px;
+  }
+  .stack-projects .project-art {
+    width: 76px;
+  }
+  .stack-name small {
+    letter-spacing: 0.02em;
+  }
+  .stack-projects button > svg {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .stack-top h2 {
+    font-size: clamp(30px, 9.2vw, 44px);
+  }
+  .stack-top .muted {
+    margin-top: 12px;
+  }
+  .stack-toggle {
+    width: 42px;
+    height: 42px;
+  }
+  .stack-toggle span {
+    display: none;
+  }
+  .stack-stage {
+    grid-template-columns: 21% minmax(0, 1fr) 33% minmax(0, 1fr) 21%;
+  }
+  .stack-stage ul {
+    grid-auto-rows: minmax(58px, 1fr);
+  }
+  .stack-tools button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: 54px;
+    padding-inline: 0;
+    border-radius: 11px;
+    font-size: clamp(10px, 2.85vw, 12px);
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+  }
+  .stack-tools:last-child button {
+    padding-inline: 0;
+  }
+  .stack-tools svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .stack-projects button {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    height: 74px;
+    padding: 4px 4px 6px;
+    border-radius: 12px;
+  }
+  .stack-projects .project-art {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border-radius: 8px;
+  }
+  .stack-projects .project-art img {
+    object-position: 0 0;
+  }
+  .stack-name {
+    flex: none;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .stack-name small {
+    display: none;
+  }
+  /* The lines are so short here that 20 steps a second look smooth. */
+  .stack-lines .stack-pulse {
+    animation-timing-function: steps(40), ease;
+  }
+  .stack-tools [data-linked='true']::after,
+  .stack-projects li::before,
+  .stack-projects li::after {
+    width: 5px;
+    height: 5px;
+    box-shadow: 0 0 0 2px #080b15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-toggle,
+  .stack-lines [data-lit] > .stack-pulse {
+    display: none;
+  }
+}

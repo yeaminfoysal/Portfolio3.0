@@ -18,11 +18,11 @@ const categories = {
 type Filter = 'All' | Project['group']
 const filters: Filter[] = ['All', ...new Set(projects.map((p) => p.group))]
 
-export function ProjectCover({ project }: { project: Project }) {
+export function ProjectCover({ project, alt = project.alt }: { project: Project; alt?: string }) {
   return (
     <picture className="project-art">
       {project.mobileCover && <source media="(max-width: 760px)" srcSet={project.mobileCover} />}
-      <Image width={1200} height={720} src={project.cover} alt={project.alt} />
+      <Image width={1200} height={720} src={project.cover} alt={alt} />
     </picture>
   )
 }
